@@ -1,15 +1,15 @@
 {
- "last_intel_at": "2026-12-13T09:40:15",
- "last_results_update_at": "2026-12-13T09:12:22",
+ "last_intel_at": "2026-12-13T22:27:18",
+ "last_results_update_at": "2026-12-13T22:27:18",
  "last_run": {
-  "csl_linked_count": 15,
-  "csl_open_count": 25,
+  "csl_linked_count": 11,
+  "csl_open_count": 15,
   "fixtures_count": 86,
   "intel_errors": 0,
-  "intel_players_rated": 1988,
+  "intel_players_rated": 1596,
   "odds_api_count": 0,
-  "ran_at": "2026-12-13T09:40:15",
-  "results_updated": false,
+  "ran_at": "2026-12-13T22:27:18",
+  "results_updated": true,
   "settled_count": 0,
   "steam_alerts_count": 0
  }
