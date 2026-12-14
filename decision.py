@@ -20,7 +20,7 @@ MANUAL={'105':'I1_ATA','3263':'I1_GENOA','111':'I1_JUV','4007':'I1_MONZA','306':
         '367':'E0_TOT','88':'SP1_ESPANOL','85':'SP1_CEL','1929':'P1_BENFICA','2994':'P1_SP_BRAGA'}
 
 # Exact team identifiers checked against the league's match history and ESPN.
-REVIEWED={('ger.1','122'):'D1_FC_KOLN',('ned.1','3736'):'N1_CAMBUUR',
+REVIEWED={('por.1','12698'):'P1_FAMALICAO',('ger.1','122'):'D1_FC_KOLN',('ned.1','3736'):'N1_CAMBUUR',
           ('bel.1','5786'):'B1_KORTRIJK',('bel.1','7879'):'B1_MECHELEN',
           ('bel.1','5579'):'B1_OUD_HEVERLEE',('bel.1','938'):'B1_GENK'}
 
