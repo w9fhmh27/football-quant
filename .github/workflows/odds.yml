@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['odds_monitor.py','decision.py','review.py','test_decisions.py','core/**','.github/workflows/odds.yml']
+    paths: ['championship.py','odds_monitor.py','decision.py','review.py','test_decisions.py','core/**','.github/workflows/odds.yml']
 permissions:
   contents: write
 concurrency:
@@ -19,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: main
           fetch-depth: 1
       - name: Check pricing, changes and missing data
         run: |
@@ -45,7 +46,7 @@ jobs:
           assert all(__import__('pathlib').Path('monitor',n).is_file() for n in ('decisions.csv','review.md','performance.json','forecasts.json'))
           ET.parse('monitor/board.svg')
           d=json.load(open('monitor/latest.json'))
-          assert all('decision' in g for g in d['games'])
+          assert all('decision' in g and g['league']=='eng.2' for g in d['games'])
           assert all(g['decision']['pick'] is None or g['decision']['ev'][g['decision']['pick']]>=.05 for g in d['games'])
           assert len(set(m['id'] for m in d['games']))==len(d['games'])
           assert all(m['current'][k]>1 for m in d['games'] for k in m['current'] if k not in ('line','total'))
