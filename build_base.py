@@ -316,7 +316,7 @@ report=['# 足球预测基础数据','',NOW.astimezone(timezone(timedelta(hours=
 for lg,label in leagues.items():
     row=[label+' '+lg]+[str(counts[lg,y]) for y in YEARS]+[max(m['match_date'] for m in finished if m['league']==lg),str(sum(m['league']==lg for m in pending))]
     report.append('| '+' | '.join(row)+' |')
-report+=['','[近期比赛明细](recent.csv) · [球队分赛季统计](team_seasons.csv)','', '球队统计为各赛季截至最后一场完赛的汇总，近五场从左到右由早到晚。仅供复盘，不得用赛季末汇总去预测赛季中的比赛。','', '## 覆盖与限制','',f"- 双方射门和射正齐全 {summary_data['shots']:,} 场，来源提供双方 xG {summary_data['xg']:,} 场。未以模型估算冒充实测字段。",
+report+=['','[九联赛完整度对比](coverage.md) · [近期比赛明细](recent.csv) · [球队分赛季统计](team_seasons.csv)','', '球队统计为各赛季截至最后一场完赛的汇总，近五场从左到右由早到晚。仅供复盘，不得用赛季末汇总去预测赛季中的比赛。','', '## 覆盖与限制','',f"- 双方射门和射正齐全 {summary_data['shots']:,} 场，来源提供双方 xG {summary_data['xg']:,} 场。未以模型估算冒充实测字段。",
          f"- 平均胜平负早盘 {summary_data['opening']:,} 场，收盘 {summary_data['closing']:,} 场。早盘和收盘独立存储，收盘与赛后字段不能作为早盘输入。",
          f'- 近期 ESPN 详情 {len(details)} 场。确认的单队首发名单 {xi} 份，双方均有 11 人首发 {both} 场。替补名单不等于出场。',
          f'- [来源文件、校验值与待核查项](manifest.json) 记录 {len(issues)} 个异常。最近完赛日期不保证该日期之前每场均已返回。',
@@ -325,3 +325,47 @@ report+=['','[近期比赛明细](recent.csv) · [球队分赛季统计](team_se
          'matches 为赛果与比赛统计，teams 为球队，events 为已核对赛事编号的近期场地、阵容和个人统计，pending 为尚未确认的旧赛程。四个文件均为 gzip 压缩的逐行 JSON。event_id 和 match_id 用于关联。缺失值为空或省略，勿按零处理。', '',
          '来源为 [Football-Data](https://www.football-data.co.uk/data.php) 和 [ESPN](https://www.espn.com/soccer/)。仅供个人研究。原 history 目录及 HEAD.json 保持不变。运行 python build_base.py 或在 Actions 手动运行 Refresh football foundation 可重建本批次。']
 (OUT/'README.md').write_text('\n'.join(report)+'\n')
+
+# League audit: counts always use completed fixtures, never repeated price snapshots.
+def coverage_report():
+    basic='fthg ftag ftr hthg htag htr hs as_ hst ast hf af hc ac hy ay hr ar'.split()
+    pair=['avg_'+phase+'_'+side for phase in ('open','close') for side in 'hda']
+    lines=['# 九个联赛的数据覆盖率','',NOW.astimezone(timezone(timedelta(hours=9))).strftime('日本时间 %Y-%m-%d %H:%M')+' · [基础数据](README.md) · [盘口与预测](../monitor/README.md) · [下载明细](coverage.csv)','',
+           '每场完赛只计算一次。以下衡量现有记录的字段完整程度，不能说明所有实际比赛均已收录，也不能代表模型准确率。','',
+           '## 按联赛比较','', '综合齐全要求同一场具备半全场赛果、双方射门、射正、犯规、角球、黄红牌、平均胜平负早盘和收盘、早盘让球线以及大小 2.5 球双边报价。xG 与首发另列。','',
+           '| 联赛 | 已完赛 | 综合齐全 | 其中齐全场次 | 技术统计齐全 | 胜平负早收盘齐全 |','|---|---:|---:|---:|---:|---:|']
+    results=[]
+    def full(m,keys):return all(m.get(k) is not None and m.get(k)!='' for k in keys)
+    def describe(rows):
+        metrics={'统计':basic,'胜平负早收盘':pair,'让球线':['ah_line'],'大小球':['ou25_over','ou25_under'],'双方xG':['h_xg','a_xg'],'裁判':['referee'],
+                 '综合':basic+pair+['ah_line','ou25_over','ou25_under']}
+        v={k:sum(full(m,fields) for m in rows) for k,fields in metrics.items()}
+        v['双方首发']=sum({t['side'] for t in details.get(m['match_id'],{}).get('teams',[]) if t.get('complete')}=={'home','away'} for m in rows)
+        v['完赛']=len(rows);v['综合覆盖率']=format(v['综合']/len(rows),'.3%') if rows else '—'
+        return v
+    summary=[]
+    for lg,title in leagues.items():
+        rows=[m for m in finished if m['league']==lg]
+        for y in ['全部']+YEARS:
+            group=[m for m in rows if m['season']==y or y=='全部']
+            v=describe(group);results.append({'联赛':title,'代码':lg,'赛季':y,**v})
+            if y=='全部': overall=v
+        season=describe([m for m in rows if m['season']==YEARS[-1]])
+        historic=describe([m for m in rows if m['season']!=YEARS[-1]])
+        feeds=describe([m for m in rows if m['source']=='football-data'])
+        summary.append((title,overall,season,historic,feeds))
+    with (OUT/'coverage.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(results[0]));w.writeheader();w.writerows(results)
+    summary.sort(key=lambda a:-a[1]['综合']/a[1]['完赛'])
+    for name,v,season,hist,source in summary:
+        lines.append(f"| {name} | {v['完赛']:,} | {v['综合覆盖率']} | {v['综合']:,} | {v['统计']:,} | {v['胜平负早收盘']:,} |")
+    lines+=['','## 本赛季和历史分开看','','近期先从 ESPN 核实的赛果可能还没有历史市场均价。把当季和前五季分开看，可以区分更新延迟与长期缺失。原始 xG 只计来源提供的值，首发只计主客队各 11 人均已核实的场次。','',
+            '| 联赛 | 前五季综合覆盖 | 本季综合覆盖 | 本季双方 xG | 本季双方首发 | 本季完赛 |','|---|---:|---:|---:|---:|---:|']
+    for name,v,season,hist,source in summary:
+        lines.append(f"| {name} | {hist['综合覆盖率']} | {season['综合覆盖率']} | {season['双方xG']} | {season['双方首发']} | {season['完赛']} |")
+    lines+=['','## 单看历史赛果文件','','只统计来自 Football-Data 的比赛。已由 ESPN 单独确认的近期结果不计入这张表。','',
+            '| 联赛 | 完赛 | 综合齐全 | 缺项场次 | 裁判有记录 |','|---|---:|---:|---:|---:|']
+    for name,v,season,hist,source in summary:
+        lines.append(f"| {name} | {source['完赛']} | {source['综合覆盖率']} | {source['完赛']-source['综合']} | {source['裁判']} |")
+    (OUT/'coverage.md').write_text('\n'.join(lines)+'\n')
+coverage_report()
