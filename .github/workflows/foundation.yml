@@ -1,5 +1,7 @@
 name: Refresh football foundation
 on:
+  schedule:
+    - cron: '23 0 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -45,5 +47,5 @@ jobs:
           git diff --cached --stat
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh validated league results and match statistics'
-            git push origin HEAD:main
+            git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
           fi
