@@ -14,41 +14,21 @@ jobs:
       - name: Compare current club and player coverage
         shell: python
         run: |
-          import gzip,json,collections,pathlib
-          from collections import defaultdict,Counter
-          root=pathlib.Path('.')
-          teams=defaultdict(set);lm=defaultdict(set);club=defaultdict(set);events=defaultdict(list)
-          for m in map(json.loads,gzip.open('foundation/matches.jsonl.gz','rt')):
-              if m['season']!='2627':continue
-              lg=m['league'];lm[lg].add(m['match_id'])
-              for s in ('home','away'):
-                  t=m[s+'_team_id'];teams[lg].add(t);club[t].add(lg)
-          for d in map(json.loads,gzip.open('foundation/events.jsonl.gz','rt')):
-              events[d['match_id'].split('_')[0]].append(d)
-          reg=defaultdict(dict);samples=set();book=defaultdict(set)
-          for p in sorted(pathlib.Path('history').glob('*/*.gz')):
-              for kind,e,provider,stamp,mid,b in json.loads(gzip.decompress(p.read_bytes()))['items']:
-                  if kind not in ('squad','ranking','player','injury','quote','schedule','team','alias'):continue
-                  m=json.loads(b)
-                  if False:
-                      print('FIELD',kind,e,mid,list(m.keys())[:28] if isinstance(m,dict) else type(m).__name__,str(m)[:180]);samples.add(kind)
-                  reg[kind][e]=m
-                  if kind=='quote' and mid:book[mid,provider].add(m.get('snapshot_type') if isinstance(m,dict) else stamp)
-          import sys
-          sys.path.insert(0,str(root.resolve()))
-          from decision import Engine,CODES
-          from odds_monitor import NAMES
-          engine=Engine({});tags=defaultdict(set);snap=defaultdict(set);prices=defaultdict(set)
-          for p in pathlib.Path('monitor/history').glob('*.jsonl'):
-              for s in map(json.loads,p.open()):
-                  for m in s['games']:
-                      k=CODES[m['league']],m['id'];tags[k].add(s['asof']);q=m['current']
-                      if all(t in q for t in 'hda'):
-                          snap[k].add(s['asof']);prices[k].add(tuple(q[t] for t in 'hda'))
-          for lg,ids in sorted(teams.items()):
-              player=[m for m in reg['player'].values() if m.get('team_id') in ids];rated={m['player_id'] for m in player if m.get('rating')!=None};means=[m for m in player if m.get('stats')];playerids={str(x['id']) for x in player}
-              lineups=[t for d in events[lg] for t in d['teams'] if t['complete']];starters={str(p['id']) for t in lineups for p in t['players'] if p['starter']}
-              matches=[m for m in engine.history[lg] if m.get('season')=='2627'];
-              def paired(r,p):return all(r.get(p+'_'+s+'_'+t) for s in ['open','close'] for t in 'hda')
-              print('RANK',lg,len(ids),len({m['team_id'] for m in player}),len(playerids),len(rated),len(means),len(starters & playerids),len(starters),len(matches),sum(paired(m,'avg') for m in matches),sum(paired(m,'bfe') for m in matches),sum(paired(m,'b365') for m in matches),sum(len(snap[k])>=2 for k in tags if k[0]==lg),sum(len(prices[k])>1 for k in tags if k[0]==lg),sorted(ids-{m['team_id'] for m in player}))
-          print('unmapped squad',[(k,len(v.get('ids',[]))) for k,v in reg['squad'].items() if k not in club][:30])
+          from decision import Engine
+          import odds_monitor as om
+          from pathlib import Path
+          from datetime import timedelta
+          import urllib.request,json,gzip,concurrent.futures
+          eng=Engine({});om.end=om.now+timedelta(days=8)
+          def sample(n):
+              try:
+                  url='https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/teams/'+str(n)+'/roster'
+                  doc=json.load(urllib.request.urlopen(url,timeout=14));p=doc.get('athletes',[])
+                  print('TEAM',n,list(doc),doc.get('team',{}).get('displayName'),len(p),list(p[0]) if p else '-')
+                  if p:print('STATS',n,str(p[0].get('statistics'))[:270])
+              except Exception as exc:print('ERR',n,str(exc))
+          for n in (358,352):sample(n)
+          with concurrent.futures.ThreadPoolExecutor(4) as pool:
+              groups=pool.map(om.fetch,[('eng.2',(om.now.date()+timedelta(days=i)).strftime('%Y%m%d')) for i in range(8)])
+              for rows,error in groups:
+                  for m in rows:print('MATCH',m['kick'],m['home_id'],m['home'],eng.resolve(m,'home'),m['away_id'],m['away'],eng.resolve(m,'away'),list(m['current']))
