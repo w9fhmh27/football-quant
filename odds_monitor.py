@@ -125,7 +125,7 @@ def observe():
         if m['current']:
             newstate[k]={x:m[x] for x in ('home_id','away_id','book','kick','current')}
             newstate[k]['asof']=now.isoformat()
-    return dict(asof=now.isoformat(),expires=(now+timedelta(minutes=60)).isoformat(),requests=len(jobs),errors=errors,games=rows),newstate
+    return dict(asof=now.isoformat(),expires=(now+timedelta(minutes=30)).isoformat(),requests=len(jobs),errors=errors,games=rows),newstate
 
 
 NAMES.update({"Frosinone":"弗罗西诺内","Lazio":"拉齐奥","Bayern Munich":"拜仁","Werder Bremen":"不来梅","Lecce":"莱切","Internazionale":"国际米兰","Brentford":"布伦特福德","Newcastle United":"纽卡斯尔","Sevilla":"塞维利亚","Racing Santander":"桑坦德","Sassuolo":"萨索洛","Parma":"帕尔马","SV Elversberg":"埃弗斯堡","Hamburg SV":"汉堡","Mainz":"美因茨","FC Cologne":"科隆","FC Augsburg":"奥格斯堡","SC Paderborn 07":"帕德博恩","Bayer Leverkusen":"勒沃库森","Eintracht Frankfurt":"法兰克福","AFC Bournemouth":"伯恩茅斯","Coventry City":"考文垂","Manchester City":"曼城","Leeds United":"利兹联","Fulham":"富勒姆","Valencia":"巴伦西亚","AC Milan":"AC米兰","Como":"科莫","Liverpool":"利物浦","Osasuna":"奥萨苏纳","Villarreal":"比利亚雷亚尔","RB Leipzig":"莱比锡","Borussia Dortmund":"多特蒙德","AS Roma":"罗马","Barcelona":"巴萨","Real Sociedad":"皇家社会","Fiorentina":"佛罗伦萨","Bologna":"博洛尼亚","Rayo Vallecano":"巴列卡诺","Málaga":"马拉加","Torino":"都灵","Cagliari":"卡利亚里","Venezia":"威尼斯","Sunderland":"桑德兰","Crystal Palace":"水晶宫","Brighton & Hove Albion":"布赖顿","Ipswich Town":"伊普斯","Nottingham Forest":"诺丁汉森林","Everton":"埃弗顿","SC Freiburg":"弗赖堡","VfB Stuttgart":"斯图加特","Atlético Madrid":"马竞","Arsenal":"阿森纳","Manchester United":"曼联","1. FC Union Berlin":"柏林联合","TSG Hoffenheim":"霍芬海姆","Udinese":"乌迪内斯","Getafe":"赫塔费","Levante":"莱万特","Alavés":"阿拉维斯","Elche":"埃尔切","Schalke 04":"沙尔克04","Borussia Mönchengladbach":"门兴","Napoli":"那不勒斯","Deportivo":"拉科鲁尼亚","Real Madrid":"皇马","Burnley":"伯恩利","Southampton":"南安普顿"})
@@ -279,7 +279,7 @@ def multibook_detail(m):
         out+=['',f"**各方向最高价**　{best}"]
     ticks=mb.get('recent_ticks') or []
     if len(ticks)>=2:
-        out+=['','**每 30 分钟打点走势（最近 8 点）**','','| 时间 JST | 机构数 | 尖峰概率 (胜/平/负) | Pinnacle | Bet365 | Unibet | DraftKings |','|---|---:|---|---|---|---|---|']
+        out+=['','**每 10 分钟打点走势（最近 8 点）**','','| 时间 JST | 机构数 | 尖峰概率 (胜/平/负) | Pinnacle | Bet365 | Unibet | DraftKings |','|---|---:|---|---|---|---|---|']
         def _od(om,k):
             v=om.get(k)
             return '/'.join(f"{x:.2f}" for x in v) if v else '—'
@@ -345,7 +345,8 @@ def publish(s,state):
     ROOT.mkdir(exist_ok=True); hist=ROOT/'history';hist.mkdir(exist_ok=True)
     rows=s['games'];asof=s['asof'];expires=s['expires'];err=s['errors'];fresh=[m for m in rows if m['current']]
     day=now.astimezone(JST).strftime('%Y-%m-%d')
-    with (hist/(day+'.jsonl')).open('a',encoding='utf8') as f: f.write(encode(s)+'\n')
+    compact_games=[{k:v for k,v in m.items() if k not in ('source','home_color','away_color','home_abbr','away_abbr','multibook')} for m in rows]
+    with (hist/(day+'.jsonl')).open('a',encoding='utf8') as f: f.write(encode(dict(asof=asof,games=compact_games))+'\n')
     (ROOT/'state.json').write_text(encode(state)+'\n')
     (ROOT/'latest.json').write_text(json.dumps(s,ensure_ascii=False,indent=2)+'\n')
     (ROOT/'board.svg').write_text(artwork(rows,asof,expires,err))
@@ -390,7 +391,7 @@ def publish(s,state):
     for h in highlights[:12]: lines.append('- '+stamp(h['time'])+'　'+('🟠 ' if h['alert'] else '')+h['game']+'　'+h['change'])
     lines+=['','[最近 200 条变化](changes.json)','', '## 采集说明','',
             '- 数据来自 ESPN 展示的 DraftKings 赛前报价。仅代表这一家，时间为抓取时间，来源可能延迟。初盘取来源提供的 open，当前为赛前最新可见报价。',
-            '- 监控未来 7 天内的英超、西甲、意甲、德甲、法甲五大联赛。每小时第 9 和 39 分计划运行，GitHub 可能延迟，需要刷新页面查看最新结果。',
+            '- 监控未来 7 天内的英超、西甲、意甲、德甲、法甲五大联赛。每 10 分钟（每小时第 2/12/22/32/42/52 分）计划运行，GitHub 可能略有延迟，需要刷新页面查看最新结果。',
             '- 同一场让球或总进球线改变，或同盘口十进制赔率较上次变化至少 0.10，标记为重点。缺失用横线表示，不补造。首次、改期或变更球队时重新建立基线。',
             '- 仅在本页显示提示。未连接交易或外部推送。']
     if err:lines+=['','### 本次未返回的请求','']+['- '+html.escape(e) for e in err]
@@ -410,7 +411,7 @@ def export_web(s):
     for m in s.get('games') or []:
         mb=m.get('multibook') or {}
         pts=hist.get(m['id']) or mb.get('recent_ticks') or []
-        series=[dict(t=p['t'],n=p.get('book_count'),sp=p.get('sharp_probs'),om=p.get('odds_map') or {}) for p in pts[-48:]]
+        series=[dict(t=p['t'],n=p.get('book_count'),sp=p.get('sharp_probs'),om=p.get('odds_map') or {}) for p in pts[-72:]]
         d=m.get('decision') or {}
         games.append(dict(
             id=m['id'],league=m['league'],league_name=LG.get(m['league'],m['league']),
@@ -432,11 +433,11 @@ def export_web(s):
     payload=dict(asof=s['asof'],expires=s['expires'],version=s.get('decision_version'),
                  cutoff_hour_cn=19,multibook_meta=s.get('multibook_meta') or {},performance=perf,
                  cn=cn,games=games)
-    # Freeze daily pre-cutoff snapshot around 18:30-19:00 Beijing Time (UTC+8) for honest post-match review
+    # Freeze daily pre-cutoff snapshot around 18:40-19:05 Beijing Time (UTC+8) for honest post-match review
     cn_now=parse(s['asof']).astimezone(timezone(timedelta(hours=8)))
     cutoffs=load(ROOT/'cutoff_1900.json',{})
     cn_day=cn_now.date().isoformat()
-    if (cn_now.hour==18 and cn_now.minute>=30) or (cn_now.hour==19 and cn_now.minute<=5):
+    if (cn_now.hour==18 and cn_now.minute>=40) or (cn_now.hour==19 and cn_now.minute<=5):
         day_utc=parse(s['asof']).date().isoformat()
         today_games=[g for g in games if g['kick'][:10]==day_utc]
         cutoffs[cn_day]=dict(asof=s['asof'],games=today_games)

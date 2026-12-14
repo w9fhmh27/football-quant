@@ -734,6 +734,7 @@ def compute_trend(
         return {
             "samples": 1,
             "since_first": [0.0, 0.0, 0.0],
+            "recent_10m": [0.0, 0.0, 0.0],
             "recent_30m": [0.0, 0.0, 0.0],
             "recent_3h": [0.0, 0.0, 0.0],
             "lead_side": None,
@@ -748,7 +749,18 @@ def compute_trend(
     first_p = first.get("sharp_probs") or cur_p
     since_first = [round(cur_p[i] - first_p[i], 5) for i in range(3)]
     prev_p = series[-1].get("sharp_probs") or first_p
-    recent_30m = [round(cur_p[i] - prev_p[i], 5) for i in range(3)]
+    recent_10m = [round(cur_p[i] - prev_p[i], 5) for i in range(3)]
+    ref_30m = first
+    cutoff_30m = now - timedelta(minutes=30)
+    for pt in series:
+        try:
+            if _parse_iso(pt["t"]) <= cutoff_30m:
+                ref_30m = pt
+            else:
+                break
+        except Exception:
+            continue
+    recent_30m = [round(cur_p[i] - (ref_30m.get("sharp_probs") or first_p)[i], 5) for i in range(3)]
 
     ref_3h = first
     cutoff = now - timedelta(hours=3)
@@ -794,6 +806,7 @@ def compute_trend(
         "samples": len(series) + 1,
         "first_at": first.get("t"),
         "since_first": since_first,
+        "recent_10m": recent_10m,
         "recent_30m": recent_30m,
         "recent_3h": recent_3h,
         "lead_side": j if delta_j >= 0.01 else None,
@@ -953,7 +966,7 @@ def enrich(
         cache["updated_at"] = now.isoformat()
         _save_json(cache_path, cache)
 
-    # Drop expired matches from active time-series history (>2h past kickoff); keep full 7.5-day 30m grid (360 ticks)
+    # Drop expired matches from active time-series history (>2h past kickoff); keep full 7.5-day 10m grid (1080 ticks)
     new_history: Dict[str, List[Dict[str, Any]]] = {}
     for gid, pts in history.items():
         if isinstance(pts, list) and pts:
@@ -961,7 +974,7 @@ def enrich(
             if kick:
                 try:
                     if _parse_iso(kick) > now - timedelta(hours=2):
-                        new_history[gid] = pts[-360:]
+                        new_history[gid] = pts[-1080:]
                 except Exception:
                     pass
 
@@ -1014,7 +1027,7 @@ def enrich(
         if prior_series:
             try:
                 gap_min = (now - _parse_iso(prior_series[-1]["t"])).total_seconds() / 60.0
-                if gap_min < 12.0 and prior_series[-1].get("sharp_probs") == summary["sharp_probs"]:
+                if gap_min < 4.0 and prior_series[-1].get("sharp_probs") == summary["sharp_probs"]:
                     should_append = False
             except Exception:
                 pass
@@ -1029,7 +1042,7 @@ def enrich(
                 "probs_map": summary["_probs_map"],
                 "odds_map": summary["_odds_map"],
             }]
-        new_history[gid] = prior_series[-360:]
+        new_history[gid] = prior_series[-1080:]
 
         tick_batch.append({
             "id": gid,

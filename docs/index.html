@@ -166,7 +166,7 @@
   <div id="matches-area"></div>
 
   <footer>
-    每 30 分钟自动更新（Pinnacle / Polymarket / Unibet / Bet365 / DraftKings）· 仅供模拟参考 ·
+    每 10 分钟自动更新（Pinnacle / Polymarket / Unibet / Bet365 / DraftKings）· 仅供模拟参考 ·
     <a href="https://github.com/w9fhmh27/football-quant/blob/main/monitor/review.md" target="_blank">复盘账本</a>
   </footer>
 </div>
@@ -366,7 +366,7 @@ function render() {
           <span>${esc(d.reason || '')}</span>
         </div>
         <details>
-          <summary>查看 ${mb.book_count || 1} 家机构赔率与 30 分钟打点 ▾</summary>
+          <summary>查看 ${mb.book_count || 1} 家机构赔率与 10 分钟打点 ▾</summary>
           ${bookRows ? `<table><thead><tr><th>机构</th><th>主胜</th><th>平局</th><th>客胜</th></tr></thead><tbody>${bookRows}</tbody></table>` : ''}
           ${(mb.series || []).length >= 2 ? `<table><thead><tr><th>打点时间</th><th>主胜</th><th>平局</th><th>客胜</th></tr></thead><tbody>${tickRows}</tbody></table>` : ''}
         </details>
