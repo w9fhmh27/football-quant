@@ -19,6 +19,11 @@ MAX_REVERSE=.02
 MANUAL={'105':'I1_ATA','3263':'I1_GENOA','111':'I1_JUV','4007':'I1_MONZA','306':'E0_HULL',
         '367':'E0_TOT','88':'SP1_ESPANOL','85':'SP1_CEL','1929':'P1_BENFICA','2994':'P1_SP_BRAGA'}
 
+# Exact team identifiers checked against the league's match history and ESPN.
+REVIEWED={('ger.1','122'):'D1_FC_KOLN',('ned.1','3736'):'N1_CAMBUUR',
+          ('bel.1','5786'):'B1_KORTRIJK',('bel.1','7879'):'B1_MECHELEN',
+          ('bel.1','5579'):'B1_OUD_HEVERLEE',('bel.1','938'):'B1_GENK'}
+
 def parse(t): return datetime.fromisoformat(t.replace('Z','+00:00'))
 def norm(t):
     s=unicodedata.normalize('NFKD',t or '').encode('ascii','ignore').decode().lower()
@@ -82,6 +87,8 @@ class Engine:
                     if m.get(side+'_espn_id'):self.ids[lg,str(m[side+'_espn_id'])].add(m[side+'_team_id'])
 
     def resolve(self,g,side):
+        reviewed=REVIEWED.get((g['league'],g[side+'_id']))
+        if reviewed:return reviewed
         league=CODES[g['league']]; ids=self.ids[league,g[side+'_id']]
         names=self.alias[league,norm(g[side])]
         if len(ids)>1 or (ids and names and ids.isdisjoint(names)):return None
