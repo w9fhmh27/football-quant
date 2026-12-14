@@ -64,3 +64,40 @@ jobs:
           assert not d.get('model_errors'), d.get('model_errors')
           assert len(d['errors'])<d['requests'], 'All feeds unavailable. Board marked as unavailable.'
           PY
+  publish:
+    needs: monitor
+    if: always() && github.ref == 'refs/heads/main' && needs.monitor.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Publish the public match summary
+        shell: python
+        run: |
+          import csv, hashlib, json, os, time, urllib.request, urllib.parse
+          from pathlib import Path
+          payload=json.loads(Path('monitor/daily.json').read_text())
+          s=payload
+          raw=json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
+          print('Daily summary',s['day'],s['matched'],s['singles'],s['ok'])
+          base='https://pitchscan-nine.vrk26r97p8.chatgpt.site'
+          aud=base+'/api/ingest#'+hashlib.sha256(raw).hexdigest()
+          req=urllib.request.Request(os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&'+urllib.parse.urlencode({'audience':aud}),headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+          with urllib.request.urlopen(req,timeout=15) as f: token=json.load(f)['value']
+          print('::add-mask::'+token)
+          for i in range(3):
+              try:
+                  req=urllib.request.Request(base+'/api/ingest',data=raw,headers={'Content-Type':'application/json','X-Board-Identity':token})
+                  with urllib.request.urlopen(req,timeout=20) as f:
+                      assert f.status==200 and json.load(f)['asof']==s['asof']
+                  print('Published',s['asof']);break
+              except Exception as err:
+                  print('Publication error',type(err).__name__,getattr(err,'code',0))
+                  if i==2:raise
+                  time.sleep(4)
