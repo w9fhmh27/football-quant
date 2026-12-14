@@ -1,0 +1,36 @@
+name: Verify public odds feeds
+on:
+  push:
+    branches: [check-odds]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify pricing and timestamps
+        shell: python
+        run: |
+          import concurrent.futures,datetime,urllib.request, json, gzip
+          urls={'csv':'https://www.football-data.co.uk/fixtures.csv',
+                'sport':'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=hhad,had,ttg,crs,hafu&channel=c&clientCode=3001',
+                'espn':'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261214',
+                'espn2':'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261219',
+                'op':'https://www.football-data.co.uk/fixtures.xlsx'}
+          def test(k):
+              try:
+                  req=urllib.request.Request(urls[k],headers={'User-Agent':'Mozilla/5.0'})
+                  f=urllib.request.urlopen(req,timeout=12);raw=f.read(5000000)
+                  if raw.startswith(b'\x1f\x8b'):raw=gzip.decompress(raw)
+                  print(k,len(raw),f.headers.get('Last-Modified'),f.headers.get('Date'))
+                  if k=='csv':
+                      rows=raw.decode('utf-8-sig',errors='replace').splitlines();print('csv',rows[0],rows[1][:180],rows[-1][:90]);return
+                  if k=='op':return
+                  if k=='sport':
+                      print('sport',raw.decode('utf-8',errors='replace')[:2200]);return
+                  for e in json.loads(raw)['events'][:1]:
+                      c=e['competitions'][0];print(k,e['id'],e['name'],str(c.get('odds'))[:1750]);
+                      url='https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event='+e['id']
+                      data=json.load(urllib.request.urlopen(url,timeout=10)); print(k,'pick',str(data.get('pickcenter'))[:1500])
+              except Exception as e:print(k,str(e)[:120])
+          with concurrent.futures.ThreadPoolExecutor(5) as pool:list(pool.map(test,urls))
