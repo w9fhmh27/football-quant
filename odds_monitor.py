@@ -120,8 +120,54 @@ def observe():
     return dict(asof=now.isoformat(),expires=(now+timedelta(minutes=60)).isoformat(),requests=len(jobs),errors=errors,games=rows),newstate
 
 
+from decision import OUT
+from review import run as make_decisions
+
+def action(m):
+    d=m['decision'];j=d['pick']
+    if j is not None:return '模拟选'+OUT[j]+' @ '+format(d['odds'][j],'.2f')
+    return d['status']
+
+def top_summary(s):
+    games=s['games']; picks=[g for g in games if g['decision']['pick'] is not None];n=sum('probs' in m['decision'] for m in games)
+    p=s['performance'];due=p['locked']
+    out=['## 本轮建议','',f"**{len(games)} 场赛程 · {n} 场可评估 · {len(picks)} 场达标**",'']
+    if not picks:out+=['**暂不选择。** '+('当前没有比赛同时满足筛选条件。' if n else '等待完整赛程与报价。'),'']
+    else:
+        for m in picks:
+            d=m['decision'];j=d['pick'];out+=['**'+matchup(m)+'　'+action(m)+'**','',f"模型 {d['probs'][j]:.1%} · 模拟 EV {d['ev'][j]:+.1%} · 赔率低于 {d['threshold']:.2f} 需重新评估。",'']
+    out+=['> 仅供模拟复盘。历史检验中模型未超过市场基准。所有选择只对应本页所列报价，变盘或开赛后失效。','',
+          '[赛后复盘](review.md) · [算法与验证](../MODEL.md) · [决策明细](decisions.csv)','',
+          '| 比赛 · 主队在前 | 概率最高 | 当前判断 |','|---|---|---|']
+    for m in games:
+        d=m['decision'];j=d.get('likely'); likely='—' if j is None else OUT[j]+' '+format(d['probs'][j],'.1%')
+        out.append('| '+html.escape(matchup(m))+' | '+likely+' | **'+action(m)+'** |')
+    out+=['',f"模拟记录已锁定 {due} 场待结算，累计结算 {p['settled']} 场。点击下方比赛可查看全部概率、盘口变化和筛选原因。",'']
+    if s.get('model_errors'):out+=['> 本轮有 '+str(len(s['model_errors']))+' 项计算或赛果待复核。','']
+    return out
+
+def explain(m):
+    d=m['decision'];out=['**'+action(m)+'**　'+d['reason'],'']
+    if m.get('locked'):
+        v=m['locked'];out+=['已锁定的首个模拟记录　'+stamp(v['asof'])+'　'+OUT[v['pick']]+' @ '+format(v['odds'],'.2f')+'。该记录保留用于复盘。','']
+    if 'probs' not in d:return out
+    j=d['best'];out+=['| 方向 | 模型 | 市场去水 | EV |','|---|---:|---:|---:|']
+    for i,k in enumerate(OUT):out.append(f"| {k} | {d['probs'][i]:.1%} | {d['market'][i]:.1%} | {d['ev'][i]:+.1%} |")
+    out+=['',f"EV 最高为{OUT[j]}。当前 {d['odds'][j]:.2f}，按本轮概率推算，过筛价至少 {d['threshold']:.2f}。赔率变化后需重新计算。",'',
+          f"该方向基础模型 {d['base'][j]:.1%}，变盘模型 {d['steam'][j]:.1%}。从开盘到本轮，去水概率变化 {100*d['shift'][j]:+.2f} 个百分点。",'',
+          f"历史样本截至 {d['through']}，主队 {d['samples'][0]} 场，客队 {d['samples'][1]} 场。近六场场均积分差 {d['form_diff']:+.2f}，休息天数差 {d['rest']:+.0f} 天。",'']
+    return out
+
+def export_decisions(s):
+    with (ROOT/'decisions.csv').open('w',newline='',encoding='utf-8-sig') as f:
+        w=csv.writer(f);w.writerow(['快照 JST','开赛 JST','赛事','主队','客队','判断','原因','方向','当前赔率','基础概率','变盘概率','模型概率','市场去水概率','模型EV','开盘以来变化','编号'])
+        for m in s['games']:
+            d=m['decision']
+            for i,label in enumerate(OUT):
+                w.writerow([stamp(s['asof']),stamp(m['kick']),LG[m['league']],name(m['home']),name(m['away']),action(m),d['reason'],label]+[round(d[k][i],6) if k in d else '' for k in ['odds','base','steam','probs','market','ev','shift']]+[m['id']])
+
 def artwork(rows,asof,expires,errors):
-    priced=[m for m in rows if m['current']]; first=sorted(priced,key=lambda m:(not m['alert'],m['kick']))[:6]
+    priced=[m for m in rows if m['current']]; first=sorted(priced,key=lambda m:(m['decision']['pick'] is None,not m['alert'],m['kick']))[:6]
     height=230+len(first)*272
     a=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 {height}" width="700" height="{height}">']
     ink='#edf4fa'; muted='#acbfd2'; green='#6bf0bd'; gold='#ffc56e'; gray='#274358'
@@ -129,7 +175,7 @@ def artwork(rows,asof,expires,errors):
     def text(x,y,s,size=21,color=ink,weight=500,anchor='start'):
         a.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(s))}</text>')
     rect(0,0,700,height,'#0a1826',22);rect(26,30,7,31,green,3)
-    text(46,57,'赛前盘口',31,ink,700);text(675,54,'JST   '+stamp(asof),23,green,'600','end')
+    text(46,57,'赛前决策',31,ink,700);text(675,54,'JST   '+stamp(asof),23,green,'600','end')
     for i,(val,label) in enumerate([(len(priced),'有报价'),(sum(bool(m['moves']) for m in priced),'发生变化'),(sum(m['alert'] for m in priced),'重点变动')]):
         x=28+i*226;text(x,113,val,35,gold if i==2 else ink,700);text(x+61,111,label,21,muted)
     text(28,154,'部分请求失败' if errors else '未来 72 小时',20,gold if errors else muted)
@@ -138,7 +184,7 @@ def artwork(rows,asof,expires,errors):
         y=176+272*i;rect(16,y,668,258,'#11283b',16)
         text(36,y+36,LG[m['league']]+'   '+stamp(m['kick']),22,green,600)
         tag='重点变动' if m['alert'] else '有变化' if m['moves'] else '与上次一致' if m['last'] else '首次采集'
-        text(662,y+36,tag,21,gold if m['alert'] else muted,600,'end')
+        text(662,y+36,action(m)+' · '+tag,20,gold if m['alert'] else green,600,'end')
         title=matchup(m);size=min(30, int(612/max(1,sum(.59 if ord(x)<128 else 1 for x in title))))
         text(36,y+79,title,size,ink,700);rect(36,y+96,628,1,gray)
         for x,label in [(36,'胜 / 平 / 负'),(390,'主队让球'),(557,'大小球')]: text(x,y+130,label,21,muted)
@@ -147,7 +193,7 @@ def artwork(rows,asof,expires,errors):
             text(x,y+168,func(q),26,gold if any(d['key'] in keys for d in m['moves']) else ink,700)
         text(36,y+205,'初盘   '+trio(o),20,muted);text(390,y+205,fmt('line',o.get('line')),20,muted);text(557,y+205,fmt('total',o.get('total')),20,muted)
         text(36,y+237,'上次   '+trio(p),20,muted);text(390,y+237,fmt('line',p.get('line')),20,muted);text(557,y+237,fmt('total',p.get('total')),20,muted)
-    text(28,height-18,'重点变动优先 · 下方可展开全部场次' if first else '本轮没有可用报价，请查看下方采集状态。',19,muted)
+    text(28,height-18,'模拟选择优先 · 下方可展开全部场次' if first else '本轮没有可用报价，请查看下方采集状态。',19,muted)
     a.append('</svg>');return ''.join(a)
 
 def publish(s,state):
@@ -167,8 +213,10 @@ def publish(s,state):
     for m in rows:
         if m['moves']: highlights.insert(0,dict(time=asof,id=m['id'],game=matchup(m),change=changes(m['moves']),alert=m['alert']))
     highlights=highlights[:200];(ROOT/'changes.json').write_text(encode(highlights)+'\n')
-    lines=['# 盘口监控','',f"日本时间 **{stamp(asof)}** 采集 · **{stamp(expires)}** 之后如未更新请视为过期。",'',
+    lines=['# 赛前决策与盘口监控','',f"日本时间 **{stamp(asof)}** 采集 · **{stamp(expires)}** 之后如未更新请视为过期。",'',
            f"[刷新记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/odds.yml) · [盘口表格](prices.csv) · [历史快照](history) · [最新数据](latest.json)",'']
+    lines+=top_summary(s)
+    export_decisions(s)
     if err: lines.extend([f'> ⚠️ {len(err)} / {s["requests"]} 个联赛日期请求失败，以下仅显示本轮成功返回的报价。',''])
     if not fresh: lines.extend(['> 本轮无可用报价。暂无报价不代表没有比赛。',''])
     lines+=['![本轮赛前盘口概览](board.svg)','',f"共 {len(rows)} 场赛程，{len(fresh)} 场有报价。概览最多展示 6 场，下方按日本开球时间排列。",'']
@@ -179,6 +227,7 @@ def publish(s,state):
     for m in rows:
         tag='🟠 ' if m['alert'] else '🔹 ' if m['moves'] else ''
         lines+=['<details>','<summary>'+html.escape(tag+stamp(m['kick'])+' · '+LG[m['league']]+' · '+matchup(m)+(' · 暂无报价' if not m['current'] else ''))+'</summary>','']
+        lines+=explain(m)
         if m['current']:
             lines+=['| 时间点 | 胜 / 平 / 负 |','|---|---|']
             parts=[('初盘',m['opening']),('上次',m['prior']),('当前',m['current'])]
@@ -205,4 +254,4 @@ def publish(s,state):
             print(f"[查看监控页](https://github.com/w9fhmh27/football-quant-data/blob/main/monitor/README.md) · 赛程 {len(rows)} · 报价 {len(fresh)} · 重点变化 {len(alerts)} · 请求失败 {len(err)}",file=f)
 
 if __name__=='__main__':
-    snapshot,state=observe();publish(snapshot,state)
+    snapshot,state=observe();make_decisions(snapshot);publish(snapshot,state)
