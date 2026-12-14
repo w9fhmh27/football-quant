@@ -1,5 +1,9 @@
 # 足球预测与研究
 
+## [五大联赛可视化看板（前端页面）](https://w9fhmh27.github.io/football-quant/) · [本地打开](docs/index.html)
+
+展示欧洲五大联赛 **Pinnacle / Polymarket / Unibet / Bet365 / DraftKings** 五机构实时比价、每 30 分钟打点走势图、跨庄资金趋势雷达、中国竞彩 SP 对照与 CLV 分版本复盘（需在仓库 Settings → Pages 开启 `main` 分支 `/docs` 目录，或直接双击本地 [docs/index.html](docs/index.html) 打开）。
+
 ## [今日建议 · 免登录手机页](https://pitchscan-nine.vrk26r97p8.chatgpt.site)
 
 按北京时间和竞彩销售日，只展示五大联赛中不让球胜平负单关的模拟结论。国内数据为彩票宝公开参考，状态和奖金以体彩终端为准。过期、仅过关或无法核实的场次不列为建议。

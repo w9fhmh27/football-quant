@@ -47,6 +47,7 @@ jobs:
           python3 - <<'PY'
           import json,xml.etree.ElementTree as ET
           assert all(__import__('pathlib').Path('monitor',n).is_file() for n in ('decisions.csv','multibook.csv','review.md','performance.json','forecasts.json'))
+          assert __import__('pathlib').Path('docs','data.json').is_file() and __import__('pathlib').Path('docs','index.html').is_file()
           ET.parse('monitor/board.svg')
           d=json.load(open('monitor/latest.json'))
           from odds_monitor import LG
@@ -58,7 +59,7 @@ jobs:
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- monitor
+          git add -- monitor docs
           git commit -m 'Record pre-match prices and refresh monitor'
           git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
           python3 - <<'PY'

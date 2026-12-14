@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>五大联赛 · 多机构盘口与资金趋势看板</title>
+<style>
+  :root {
+    --bg: #08101c;
+    --panel: #0f1b2d;
+    --panel2: #15253d;
+    --border: #203452;
+    --text: #eaf2ff;
+    --muted: #8ea4c4;
+    --green: #34d399;
+    --blue: #60a5fa;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top right, #112440 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 20px 16px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-bar { width: 6px; height: 34px; border-radius: 3px; background: linear-gradient(180deg, var(--green), var(--blue)); }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.3px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--blue); background: #1a2f4d; }
+  .btn.active { background: #1c3a5e; border-color: var(--green); color: var(--green); }
+  .sources { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px; font-size: 12px;
+    background: rgba(52, 211, 153, .12); color: var(--green); border: 1px solid rgba(52, 211, 153, .3);
+  }
+  .pill.muted { background: rgba(142, 164, 196, .1); color: var(--muted); border-color: var(--border); }
+  .pill.amber { background: rgba(251, 191, 36, .14); color: var(--amber); border-color: rgba(251, 191, 36, .35); }
+  .pill.rose { background: rgba(251, 113, 133, .14); color: var(--rose); border-color: rgba(251, 113, 133, .35); }
+  .pill.blue { background: rgba(96, 165, 250, .14); color: var(--blue); border-color: rgba(96, 165, 250, .35); }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px; margin: 14px 0 18px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi-label { color: var(--muted); font-size: 12px; }
+  .kpi-val { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .kpi-hint { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
+  }
+  .tab.active { background: #16304f; color: var(--text); border-color: var(--blue); }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;
+    align-items: center; margin-bottom: 16px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input[type="search"], select {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 11px; border-radius: 8px; font-size: 13px; outline: none;
+  }
+  input[type="search"]:focus, select:focus { border-color: var(--blue); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(540px, 1fr)); gap: 14px; }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 15px 16px; transition: border-color .15s;
+  }
+  .card:hover { border-color: #32507c; }
+  .card.hot { border-color: rgba(251, 191, 36, .6); }
+  .card-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 12px; color: var(--muted); margin-bottom: 8px;
+  }
+  .match-title {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .teams { font-size: 17px; font-weight: 700; }
+  .vs { color: var(--muted); font-weight: 400; margin: 0 6px; font-size: 14px; }
+  .prob-bar {
+    display: flex; height: 9px; border-radius: 999px; overflow: hidden;
+    background: #1b2a42; margin: 6px 0 4px;
+  }
+  .pb-h { background: var(--green); }
+  .pb-d { background: var(--amber); }
+  .pb-a { background: var(--blue); }
+  .prob-legend {
+    display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px;
+  }
+  .prob-legend b { color: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 6px 6px; text-align: right; border-bottom: 1px solid rgba(32, 52, 82, .65); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 500; font-size: 11.5px; }
+  tr:last-child td { border-bottom: none; }
+  .best-odd { color: var(--green); font-weight: 700; }
+  .neg { color: var(--rose); }
+  .pos { color: var(--green); }
+  .card-footer {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted);
+  }
+  .toggle-link { color: var(--blue); cursor: pointer; user-select: none; font-weight: 500; }
+  .detail-box {
+    display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .detail-box.open { display: block; }
+  .chart-wrap {
+    background: #0a1424; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px; margin-bottom: 10px;
+  }
+  .chart-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .section-panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; overflow-x: auto;
+  }
+  .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-bar"></div>
+      <div>
+        <h1>五大联赛 · 多机构盘口与资金趋势看板</h1>
+        <div class="sub" id="asof-line">正在加载最新 30 分钟打点数据...</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn active" id="tz-cn" onclick="setTZ(8)">北京时间</button>
+      <button class="btn" id="tz-jp" onclick="setTZ(9)">日本时间</button>
+      <button class="btn" onclick="reloadData()">刷新数据</button>
+    </div>
+  </header>
+
+  <div class="sources" id="sources-bar"></div>
+  <div class="kpis" id="kpi-grid"></div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="matches" onclick="switchTab('matches')">实时 5 机构比价</button>
+    <button class="tab" data-tab="radar" onclick="switchTab('radar')">资金趋势雷达</button>
+    <button class="tab" data-tab="cn" onclick="switchTab('cn')">中国竞彩对照</button>
+    <button class="tab" data-tab="review" onclick="switchTab('review')">赛后复盘与 CLV</button>
+  </div>
+
+  <div id="view-matches">
+    <div class="toolbar">
+      <div class="filters" id="league-filters"></div>
+      <div class="controls">
+        <input type="search" id="search-box" placeholder="搜球队名（中/英）..." oninput="renderMatches()" />
+        <select id="sort-select" onchange="renderMatches()">
+          <option value="kick">按开球时间</option>
+          <option value="disp">按跨庄分歧（大→小）</option>
+          <option value="trend">按资金变动（大→小）</option>
+          <option value="ev">按最高模型 EV</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="matches-grid"></div>
+  </div>
+
+  <div id="view-radar" style="display:none">
+    <div class="section-panel" id="radar-panel"></div>
+  </div>
+
+  <div id="view-cn" style="display:none">
+    <div class="section-panel" id="cn-panel"></div>
+  </div>
+
+  <div id="view-review" style="display:none">
+    <div class="section-panel" id="review-panel"></div>
+  </div>
+
+  <footer>
+    <div>每 30 分钟由 GitHub Actions 自动打点采集（Pinnacle / Polymarket / Unibet / Bet365 / DraftKings）· 仅供量化研究与模拟复盘</div>
+    <div>
+      <a href="https://github.com/w9fhmh27/football-quant" target="_blank">GitHub 仓库</a> ·
+      <a href="https://github.com/w9fhmh27/football-quant/actions/workflows/odds.yml" target="_blank">30 分钟打点记录</a> ·
+      <a href="data.json" target="_blank">原始 JSON</a>
+    </div>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const OUT = ['主胜', '平局', '客胜'];
+const LEAGUES = [
+  ['all', '全部五大联赛'],
+  ['eng.1', '英超'],
+  ['esp.1', '西甲'],
+  ['ita.1', '意甲'],
+  ['ger.1', '德甲'],
+  ['fra.1', '法甲'],
+];
+
+let DATA = window.__FQ_DATA__ || null;
+let TZ = 8; // default Beijing Time UTC+8
+let CUR_TAB = 'matches';
+let CUR_LEAGUE = 'all';
+const OPEN_CARDS = new Set();
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function fmtTime(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  const shifted = new Date(d.getTime() + TZ * 3600 * 1000);
+  const mm = String(shifted.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(shifted.getUTCDate()).padStart(2, '0');
+  const hh = String(shifted.getUTCHours()).padStart(2, '0');
+  const mi = String(shifted.getUTCMinutes()).padStart(2, '0');
+  return `${mm}/${dd} ${hh}:${mi}`;
+}
+
+function pct(x, digits=1) { return x == null ? '—' : (x * 100).toFixed(digits) + '%'; }
+function signedPct(x, digits=1) {
+  if (x == null) return '—';
+  const v = x * 100;
+  return (v >= 0 ? '+' : '') + v.toFixed(digits) + '%';
+}
+function signedPP(x, digits=1) {
+  if (x == null) return '—';
+  const v = x * 100;
+  return (v >= 0 ? '+' : '') + v.toFixed(digits) + 'pp';
+}
+
+function setTZ(offset) {
+  TZ = offset;
+  document.getElementById('tz-cn').classList.toggle('active', TZ === 8);
+  document.getElementById('tz-jp').classList.toggle('active', TZ === 9);
+  renderAll();
+}
+
+function switchTab(tab) {
+  CUR_TAB = tab;
+  document.querySelectorAll('.tab').forEach(el => el.classList.toggle('active', el.dataset.tab === tab));
+  ['matches', 'radar', 'cn', 'review'].forEach(t => {
+    document.getElementById('view-' + t).style.display = (t === tab) ? '' : 'none';
+  });
+  renderAll();
+}
+
+function setLeague(lg) {
+  CUR_LEAGUE = lg;
+  renderFilters();
+  renderMatches();
+}
+
+function trendBadge(tag) {
+  if (!tag || tag === '平稳' || tag === '首次建档') return `<span class="pill muted">${esc(tag || '平稳')}</span>`;
+  if (tag === '尖峰联动拉升' || tag === '多庄联动拉升') return `<span class="pill">${esc(tag)}</span>`;
+  if (tag === '温和走强') return `<span class="pill blue">${esc(tag)}</span>`;
+  if (tag === '过热警示') return `<span class="pill rose">${esc(tag)}</span>`;
+  return `<span class="pill amber">${esc(tag)}</span>`;
+}
+
+function decisionBadge(d) {
+  if (!d) return '';
+  if (d.pick !== null && d.pick !== undefined) {
+    return `<span class="pill">模拟选${OUT[d.pick]} @ ${Number(d.odds[d.pick]).toFixed(2)}</span>`;
+  }
+  if (d.status === '观望') return `<span class="pill amber">观望</span>`;
+  return `<span class="pill muted">${esc(d.status || '放弃')}</span>`;
+}
+
+function renderHeader() {
+  if (!DATA) return;
+  const tzName = TZ === 8 ? '北京时间' : '日本时间';
+  document.getElementById('asof-line').innerHTML =
+    `最新打点：<b>${fmtTime(DATA.asof)}</b>（${tzName}）· 有效期至 ${fmtTime(DATA.expires)} · 引擎 v${esc(DATA.version || '1.2')}`;
+
+  const meta = DATA.multibook_meta || {};
+  const srcs = meta.sources || ['DraftKings'];
+  document.getElementById('sources-bar').innerHTML =
+    '<span style="font-size:12px;color:var(--muted)">实时数据源：</span>' +
+    srcs.map(s => `<span class="pill">${esc(s)}</span>`).join('');
+
+  const games = DATA.games || [];
+  const multiN = games.filter(g => g.multibook && g.multibook.book_count >= 2).length;
+  const sharpN = games.filter(g => g.multibook && g.multibook.has_sharp).length;
+  const trendN = games.filter(g => {
+    const t = g.multibook && g.multibook.trend && g.multibook.trend.tag;
+    return t && t !== '平稳' && t !== '首次建档';
+  }).length;
+  const pickN = games.filter(g => g.decision && g.decision.pick !== null && g.decision.pick !== undefined).length;
+  const maxSamples = Math.max(0, ...games.map(g => (g.multibook && g.multibook.trend && g.multibook.trend.samples) || 0));
+
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi"><div class="kpi-label">未来 7 天五大联赛</div><div class="kpi-val">${games.length} 场</div><div class="kpi-hint">每 30 分钟自动打点</div></div>
+    <div class="kpi"><div class="kpi-label">多机构对齐 / 尖峰基准</div><div class="kpi-val" style="color:var(--green)">${multiN} / ${sharpN}</div><div class="kpi-hint">Pinnacle + 交易所 + 欧/美大庄</div></div>
+    <div class="kpi"><div class="kpi-label">跨庄异动 / 趋势信号</div><div class="kpi-val" style="color:var(--amber)">${trendN} 场</div><div class="kpi-hint">当前最长已累计 ${maxSamples} 个打点</div></div>
+    <div class="kpi"><div class="kpi-label">当前达标模拟选择</div><div class="kpi-val" style="color:var(--blue)">${pickN} 场</div><div class="kpi-hint">严格 EV≥+5% 且双模型一致</div></div>
+  `;
+}
+
+function renderFilters() {
+  const games = DATA ? (DATA.games || []) : [];
+  const counts = { all: games.length };
+  games.forEach(g => { counts[g.league] = (counts[g.league] || 0) + 1; });
+  document.getElementById('league-filters').innerHTML = LEAGUES.map(([code, label]) =>
+    `<button class="btn ${CUR_LEAGUE === code ? 'active' : ''}" onclick="setLeague('${code}')">${label} (${counts[code] || 0})</button>`
+  ).join('');
+}
+
+function renderSparklineSVG(series) {
+  if (!series || series.length < 2) {
+    return `<div style="font-size:12px;color:var(--muted);padding:6px 0">当前已采集 ${series ? series.length : 0} 个打点，累计 ≥2 个半小时打点后自动绘制 30 分钟走势曲线。</div>`;
+  }
+  const W = 480, H = 130, padL = 36, padR = 12, padT = 12, padB = 22;
+  const xs = series.map((_, i) => padL + (i / (series.length - 1)) * (W - padL - padR));
+  const allVals = series.flatMap(p => p.sp || []);
+  const minV = Math.max(0, Math.min(...allVals) - 0.03);
+  const maxV = Math.min(1, Math.max(...allVals) + 0.03);
+  const span = Math.max(0.05, maxV - minV);
+  const yOf = v => padT + (1 - (v - minV) / span) * (H - padT - padB);
+  const colors = ['#34d399', '#fbbf24', '#60a5fa'];
+
+  const paths = [0, 1, 2].map(idx => {
+    const d = series.map((p, i) => `${i === 0 ? 'M' : 'L'}${xs[i].toFixed(1)},${yOf((p.sp || [0,0,0])[idx]).toFixed(1)}`).join(' ');
+    return `<path d="${d}" fill="none" stroke="${colors[idx]}" stroke-width="2" />`;
+  }).join('');
+
+  const grid = [minV, (minV + maxV) / 2, maxV].map(v => {
+    const y = yOf(v).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1c2f4a" stroke-dasharray="3,3" />
+            <text x="${padL - 4}" y="${Number(y) + 4}" fill="#8ea4c4" font-size="10" text-anchor="end">${(v * 100).toFixed(0)}%</text>`;
+  }).join('');
+
+  const tStart = fmtTime(series[0].t);
+  const tEnd = fmtTime(series[series.length - 1].t);
+  return `
+    <div class="chart-wrap">
+      <div class="chart-title">
+        <span>尖峰基准概率走势（${series.length} 个打点）</span>
+        <span><b style="color:#34d399">● 主胜</b> <b style="color:#fbbf24">● 平局</b> <b style="color:#60a5fa">● 客胜</b></span>
+      </div>
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="130">
+        ${grid}${paths}
+        <text x="${padL}" y="${H - 5}" fill="#8ea4c4" font-size="10">${tStart}</text>
+        <text x="${W - padR}" y="${H - 5}" fill="#8ea4c4" font-size="10" text-anchor="end">${tEnd}</text>
+      </svg>
+    </div>
+  `;
+}
+
+function toggleCard(id) {
+  if (OPEN_CARDS.has(id)) OPEN_CARDS.delete(id);
+  else OPEN_CARDS.add(id);
+  const el = document.getElementById('detail-' + id);
+  if (el) el.classList.toggle('open', OPEN_CARDS.has(id));
+}
+
+function renderMatches() {
+  if (!DATA) return;
+  const q = (document.getElementById('search-box').value || '').trim().toLowerCase();
+  const sortBy = document.getElementById('sort-select').value;
+  let rows = (DATA.games || []).filter(g => CUR_LEAGUE === 'all' || g.league === CUR_LEAGUE);
+  if (q) {
+    rows = rows.filter(g => [g.home, g.away, g.home_en, g.away_en, g.league_name].join(' ').toLowerCase().includes(q));
+  }
+  rows = rows.slice().sort((a, b) => {
+    if (sortBy === 'disp') {
+      const da = Math.max(...((a.multibook && a.multibook.dispersion) || [0]));
+      const db = Math.max(...((b.multibook && b.multibook.dispersion) || [0]));
+      return db - da;
+    }
+    if (sortBy === 'trend') {
+      const ta = Math.abs((a.multibook && a.multibook.trend && a.multibook.trend.lead_delta) || 0);
+      const tb = Math.abs((b.multibook && b.multibook.trend && b.multibook.trend.lead_delta) || 0);
+      return tb - ta;
+    }
+    if (sortBy === 'ev') {
+      const ea = Math.max(...((a.decision && a.decision.ev) || [-9]));
+      const eb = Math.max(...((b.decision && b.decision.ev) || [-9]));
+      return eb - ea;
+    }
+    return String(a.kick).localeCompare(String(b.kick));
+  });
+
+  if (!rows.length) {
+    document.getElementById('matches-grid').innerHTML = '<div class="empty">没有匹配的比赛</div>';
+    return;
+  }
+
+  document.getElementById('matches-grid').innerHTML = rows.map(g => {
+    const mb = g.multibook;
+    const d = g.decision || {};
+    const tr = (mb && mb.trend) || {};
+    const sp = (mb && mb.sharp_probs) || d.market || [0.333, 0.333, 0.333];
+    const disp = mb && mb.dispersion ? Math.max(...mb.dispersion) : 0;
+    const bestOdds = (mb && mb.best_odds) || [0, 0, 0];
+    const isHot = tr.tag && tr.tag !== '平稳' && tr.tag !== '首次建档';
+    const isOpen = OPEN_CARDS.has(g.id);
+
+    const bookRows = mb && mb.books && mb.books.length ? mb.books.map(b => `
+      <tr>
+        <td>${esc(b.name)}</td>
+        <td class="${b.odds[0] >= bestOdds[0] - 1e-4 ? 'best-odd' : ''}">${b.odds[0].toFixed(2)}</td>
+        <td class="${b.odds[1] >= bestOdds[1] - 1e-4 ? 'best-odd' : ''}">${b.odds[1].toFixed(2)}</td>
+        <td class="${b.odds[2] >= bestOdds[2] - 1e-4 ? 'best-odd' : ''}">${b.odds[2].toFixed(2)}</td>
+        <td style="color:var(--muted)">${b.margin.toFixed(1)}%</td>
+      </tr>
+    `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted)">暂无报价</td></tr>';
+
+    const modelRows = d.probs ? [0, 1, 2].map(i => `
+      <tr>
+        <td>${OUT[i]}</td>
+        <td>${pct(d.probs[i])}</td>
+        <td>${pct(d.market[i])}</td>
+        <td>${Number(d.odds[i]).toFixed(2)}</td>
+        <td class="${d.ev[i] > 0 ? 'pos' : 'neg'}">${signedPct(d.ev[i])}</td>
+      </tr>
+    `).join('') : '';
+
+    const leadTxt = (tr.lead_side !== null && tr.lead_side !== undefined)
+      ? `${OUT[tr.lead_side]} ${signedPP(tr.lead_delta)}（同向 ${tr.breadth_agree}/${tr.breadth_total}）`
+      : `采样 ${tr.samples || 1} 点 · 分歧 ${(disp * 100).toFixed(1)}pp`;
+
+    return `
+      <div class="card ${isHot ? 'hot' : ''}">
+        <div class="card-top">
+          <div><b style="color:var(--blue)">${esc(g.league_name)}</b> · ${fmtTime(g.kick)}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">${trendBadge(tr.tag)}${decisionBadge(d)}</div>
+        </div>
+        <div class="match-title">
+          <div class="teams">${esc(g.home)}<span class="vs">vs</span>${esc(g.away)}</div>
+          <div style="font-size:12px;color:var(--muted)">基准：${esc((mb && mb.sharp_source) || g.book || '—')}（${(mb && mb.book_count) || 0}家）</div>
+        </div>
+        <div class="prob-bar">
+          <div class="pb-h" style="width:${(sp[0]*100).toFixed(1)}%"></div>
+          <div class="pb-d" style="width:${(sp[1]*100).toFixed(1)}%"></div>
+          <div class="pb-a" style="width:${(sp[2]*100).toFixed(1)}%"></div>
+        </div>
+        <div class="prob-legend">
+          <span>主胜 <b>${pct(sp[0])}</b></span>
+          <span>平局 <b>${pct(sp[1])}</b></span>
+          <span>客胜 <b>${pct(sp[2])}</b></span>
+        </div>
+        <table>
+          <thead><tr><th>机构</th><th>主胜</th><th>平局</th><th>客胜</th><th>抽水</th></tr></thead>
+          <tbody>${bookRows}</tbody>
+        </table>
+        <div class="card-footer">
+          <span>${esc(leadTxt)}</span>
+          <span class="toggle-link" onclick="toggleCard('${g.id}')">展开 30 分钟走势与模型 ▾</span>
+        </div>
+        <div class="detail-box ${isOpen ? 'open' : ''}" id="detail-${g.id}">
+          ${renderSparklineSVG(mb && mb.series)}
+          ${d.probs ? `
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px">模型定价诊断（基准：${esc(d.market_source || '—')}）· ${esc(d.reason || '')}</div>
+            <table>
+              <thead><tr><th>方向</th><th>残差模型</th><th>市场基准</th><th>当前价</th><th>模拟 EV</th></tr></thead>
+              <tbody>${modelRows}</tbody>
+            </table>
+          ` : `<div style="font-size:12px;color:var(--muted)">${esc(d.reason || '暂无模型输出')}</div>`}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderRadar() {
+  if (!DATA) return;
+  const games = (DATA.games || []).filter(g => g.multibook);
+  const sorted = games.slice().sort((a, b) => {
+    const ta = Math.abs((a.multibook.trend && a.multibook.trend.lead_delta) || 0);
+    const tb = Math.abs((b.multibook.trend && b.multibook.trend.lead_delta) || 0);
+    if (tb !== ta) return tb - ta;
+    return Math.max(...(b.multibook.dispersion || [0])) - Math.max(...(a.multibook.dispersion || [0]));
+  });
+  document.getElementById('radar-panel').innerHTML = `
+    <div style="margin-bottom:10px;font-size:13px;color:var(--muted)">按跨庄资金累计变动与市场分歧排序。连续打点 ≥2 轮后自动识别「尖峰联动拉升」「温和走强」「过热警示」「单家异动」。</div>
+    <table>
+      <thead><tr><th>开球</th><th>联赛</th><th>比赛</th><th>机构数</th><th>基准</th><th>趋势标签</th><th>主导变动</th><th>30m变动</th><th>同向宽度</th><th>最大分歧</th><th>最高价 (胜/平/负)</th></tr></thead>
+      <tbody>
+        ${sorted.map(g => {
+          const mb = g.multibook, tr = mb.trend || {}, ls = tr.lead_side;
+          const r30 = tr.recent_30m || [0, 0, 0];
+          const disp = Math.max(...(mb.dispersion || [0]));
+          return `<tr>
+            <td>${fmtTime(g.kick)}</td>
+            <td>${esc(g.league_name)}</td>
+            <td style="text-align:left"><b>${esc(g.home)}</b> vs ${esc(g.away)}</td>
+            <td>${mb.book_count}</td>
+            <td>${esc(mb.sharp_source)}</td>
+            <td>${trendBadge(tr.tag)}</td>
+            <td>${ls != null ? OUT[ls] + ' ' + signedPP(tr.lead_delta) : '—'}</td>
+            <td>${ls != null ? signedPP(r30[ls]) : '—'}</td>
+            <td>${tr.breadth_agree || 0}/${tr.breadth_total || mb.book_count}</td>
+            <td>${(disp * 100).toFixed(1)}pp</td>
+            <td>${(mb.best_odds || []).map(x => x.toFixed(2)).join(' / ')}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderCN() {
+  if (!DATA) return;
+  const cn = DATA.cn || {};
+  const entries = cn.entries || [];
+  if (!entries.length) {
+    document.getElementById('cn-panel').innerHTML =
+      '<div class="empty">当前竞彩销售日暂无匹配到五大联赛的在售场次（非比赛日或截售期）。下一轮有五大联赛开售时会自动显示竞彩 SP 与 Pinnacle 尖峰概率对照。</div>';
+    return;
+  }
+  document.getElementById('cn-panel').innerHTML = `
+    <div style="margin-bottom:10px;font-size:13px;color:var(--muted)">竞彩销售日 ${esc(cn.day || '')} · 将国内竞彩胜平负 SP 直接对照 Pinnacle/尖峰去水概率，实时识别抽水与错价。</div>
+    <table>
+      <thead><tr><th>编号</th><th>联赛</th><th>比赛</th><th>截售</th><th>单关</th><th>竞彩 SP (胜/平/负)</th><th>基准概率</th><th>最高真实 EV</th><th>趋势</th></tr></thead>
+      <tbody>
+        ${entries.map(e => `<tr>
+          <td>${esc(e.num)}</td>
+          <td>${esc(e.league)}</td>
+          <td style="text-align:left"><b>${esc(e.home)}</b> vs ${esc(e.away)}</td>
+          <td>${fmtTime(e.until)}</td>
+          <td>${e.single ? '<span class="pill">单关</span>' : '<span class="pill muted">过关</span>'}</td>
+          <td>${(e.cn_sp || []).map(x => Number(x).toFixed(2)).join(' / ')}</td>
+          <td>${(e.sharp_probs || []).map(x => pct(x)).join(' / ')}</td>
+          <td class="${e.best_ev > 0 ? 'pos' : 'neg'}">${esc(e.best_side)} ${signedPct(e.best_ev)}</td>
+          <td>${trendBadge(e.trend_tag)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderReview() {
+  if (!DATA) return;
+  const p = DATA.performance || {};
+  const byVer = p.by_version || {};
+  const verRows = Object.entries(byVer).sort().map(([v, s]) => `
+    <tr>
+      <td><b>v${esc(v)}</b></td>
+      <td>${s.tracked}</td>
+      <td>${s.locked}</td>
+      <td>${s.settled}</td>
+      <td>${s.hit == null ? '—' : pct(s.hit)}</td>
+      <td>${s.brier == null ? '—' : s.brier.toFixed(4)}</td>
+      <td>${s.market == null ? '—' : s.market.toFixed(4)}</td>
+      <td class="${(s.profit || 0) >= 0 ? 'pos' : 'neg'}">${(s.profit || 0) >= 0 ? '+' : ''}${Number(s.profit || 0).toFixed(2)}</td>
+      <td class="${(s.clv || 0) >= 0 ? 'pos' : 'neg'}">${s.clv == null ? '—' : signedPct(s.clv, 2)}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('review-panel').innerHTML = `
+    <div class="kpis" style="margin-top:0">
+      <div class="kpi"><div class="kpi-label">累计跟踪五大联赛</div><div class="kpi-val">${p.tracked || 0} 场</div></div>
+      <div class="kpi"><div class="kpi-label">已锁定待结算 / 已结算</div><div class="kpi-val">${p.locked || 0} / ${p.settled || 0}</div></div>
+      <div class="kpi"><div class="kpi-label">模型命中率 / Brier</div><div class="kpi-val">${p.hit == null ? '待赛果' : pct(p.hit) + ' · ' + p.brier.toFixed(4)}</div></div>
+      <div class="kpi"><div class="kpi-label">收盘价价值 CLV</div><div class="kpi-val" style="color:var(--green)">${p.clv == null ? '待累积' : signedPct(p.clv, 2)}</div></div>
+    </div>
+    <h3 style="margin:14px 0 8px;font-size:15px">按模型版本分账（v1.0 旧版与 v1.2 新版隔离）</h3>
+    <table>
+      <thead><tr><th>版本</th><th>跟踪</th><th>待结算</th><th>已结算</th><th>命中率</th><th>模型 Brier</th><th>市场 Brier</th><th>模拟净收益</th><th>平均 CLV</th></tr></thead>
+      <tbody>${verRows || '<tr><td colspan="9" style="text-align:center;color:var(--muted)">暂无记录</td></tr>'}</tbody>
+    </table>
+  `;
+}
+
+function renderAll() {
+  renderHeader();
+  renderFilters();
+  if (CUR_TAB === 'matches') renderMatches();
+  else if (CUR_TAB === 'radar') renderRadar();
+  else if (CUR_TAB === 'cn') renderCN();
+  else if (CUR_TAB === 'review') renderReview();
+}
+
+async function reloadData() {
+  try {
+    const resp = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (resp.ok) {
+      DATA = await resp.json();
+      renderAll();
+    }
+  } catch (e) {
+    // file:// fallback already loaded via data.js
+    if (DATA) renderAll();
+  }
+}
+
+if (DATA) renderAll();
+reloadData();
+</script>
+</body>
+</html>

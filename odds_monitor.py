@@ -401,6 +401,41 @@ def publish(s,state):
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
             print(f"[查看监控页](https://github.com/w9fhmh27/football-quant/blob/main/monitor/README.md) · 赛程 {len(rows)} · 报价 {len(fresh)} · 重点变化 {len(alerts)} · 请求失败 {len(err)}",file=f)
 
+def export_web(s):
+    docs=Path('docs'); docs.mkdir(exist_ok=True)
+    hist=load(ROOT/'multibook_history.json',{})
+    cn=load(ROOT/'cn_multibook.json',{'entries':[]})
+    perf=load(ROOT/'performance.json',s.get('performance') or {})
+    games=[]
+    for m in s.get('games') or []:
+        mb=m.get('multibook') or {}
+        pts=hist.get(m['id']) or mb.get('recent_ticks') or []
+        series=[dict(t=p['t'],n=p.get('book_count'),sp=p.get('sharp_probs'),om=p.get('odds_map') or {}) for p in pts[-48:]]
+        d=m.get('decision') or {}
+        games.append(dict(
+            id=m['id'],league=m['league'],league_name=LG.get(m['league'],m['league']),
+            kick=m['kick'],home=name(m['home']),away=name(m['away']),
+            home_en=m['home'],away_en=m['away'],book=m.get('book'),
+            opening=m.get('opening') or {},current=m.get('current') or {},
+            alert=bool(m.get('alert')),moves=m.get('moves') or [],
+            decision=dict(status=d.get('status'),reason=d.get('reason'),pick=d.get('pick'),
+                          probs=d.get('probs'),market=d.get('market'),market_source=d.get('market_source'),
+                          ev=d.get('ev'),odds=d.get('odds'),threshold=d.get('threshold'),
+                          likely=d.get('likely'),best=d.get('best'),shift=d.get('shift'),
+                          form_diff=d.get('form_diff'),rest=d.get('rest'),samples=d.get('samples')),
+            multibook=dict(book_count=mb.get('book_count',0),has_sharp=bool(mb.get('has_sharp')),
+                           sharp_source=mb.get('sharp_source'),sharp_probs=mb.get('sharp_probs'),
+                           consensus=mb.get('consensus'),dispersion=mb.get('dispersion'),
+                           best_odds=mb.get('best_odds'),best_books=mb.get('best_books'),
+                           books=mb.get('books') or [],trend=mb.get('trend') or {},series=series) if mb else None,
+        ))
+    payload=dict(asof=s['asof'],expires=s['expires'],version=s.get('decision_version'),
+                 multibook_meta=s.get('multibook_meta') or {},performance=perf,
+                 cn=cn,games=games)
+    raw=encode(payload)
+    (docs/'data.json').write_text(raw+'\n',encoding='utf-8')
+    (docs/'data.js').write_text('window.__FQ_DATA__='+raw+';\n',encoding='utf-8')
+
 if __name__=='__main__':
     snapshot,state=observe()
     assert snapshot['requests']==8*len(LG)==40
@@ -409,3 +444,4 @@ if __name__=='__main__':
     make_decisions(snapshot)
     publish(snapshot,state)
     daily(snapshot)
+    export_web(snapshot)
