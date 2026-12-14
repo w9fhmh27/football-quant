@@ -14,16 +14,14 @@ jobs:
       - name: Check Sporttery schedule
         shell: python
         run: |
-          import urllib.request as u,json
-          for endpoint in ['uniform/football/getMatchListV1','uniform/football/getMatchCalculatorV1','jc/football/getMatchCalculatorV1']:
+          import re,urllib.request as u,concurrent.futures as cf
+          urls=['https://zx.500star.com/jczq/jjzs.php?play=2','https://www.cpbao.com/jczq/scheme%21editNew.action?passMode=SINGLE&playType=SPF','https://cpbao.com/jczq/scheme%21editNew.action?passMode=PASS&playType=SPF','https://open.500.com/iframe/kaijiang/jczq.php','https://www.csh.space/sporttery/']
+          def check(url):
               try:
-                  url='https://webapi.sporttery.cn/gateway/'+endpoint+'.qry?channel=c'
-                  print(endpoint)
-                  with u.urlopen(u.Request(url,headers={'Referer':'https://www.sporttery.cn/','User-Agent':'Mozilla/5.0'}),timeout=10) as f:
-                      b=f.read();print(f.status,len(b),b[:70]);v=json.loads(b)['value']
-                  games=[m for group in v['matchInfoList'] for m in group['subMatchList']]
-                  print('count',len(games));print('fields',list(games[0]))
-                  for m in games[:18]:print('GAME',*[m.get(k) for k in 'matchNumStr businessDate matchDate matchTime leagueAbbName homeTeamAbbName awayTeamAbbName matchStatus sellStatus bettingSingle'.split()])
-                  for k in ['poolList','had','oddsList']:
-                      print(k,str(games[0].get(k))[:750])
-              except Exception as e:print(type(e).__name__,str(e)[:115])
+                  with u.urlopen(u.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=12) as f:
+                      b=f.read();a=b.decode('gb18030' if b'gb' in b[:1000].lower() else 'utf-8','replace')
+                  text=' '.join(re.sub('<[^>]+>',' ',re.sub(r'<(script|style).*?</\1>','',a,flags=re.S|re.I)).split())
+                  ix=re.search('周[一二三四五六日]0|热刺|赫尔城|亚特兰|12-14|12月14',text)
+                  return (url,len(b),text[max(0,ix.start()-40):ix.start()+370] if ix else text[:120],re.findall('href="([^" ]*jczq[^" ]*)"',a)[:4])
+              except Exception as e:return url,str(e)[:95]
+          for row in cf.ThreadPoolExecutor(5).map(check,urls):print(*row)
