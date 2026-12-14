@@ -150,7 +150,7 @@
       <h1 id="page-title">今日五大联赛</h1>
       <div class="meta" id="page-meta">正在加载最新数据...</div>
     </div>
-    <button class="refresh-btn" onclick="reloadData()">刷新</button>
+    <button class="refresh-btn" onclick="reloadData(true)">刷新</button>
   </header>
 
   <div class="sec-title">
@@ -437,7 +437,9 @@ function render() {
   }).join('');
 }
 
-async function reloadData() {
+async function reloadData(manual) {
+  const btn = document.querySelector('.refresh-btn');
+  if (manual && btn) btn.textContent = '刷新中...';
   try {
     const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
     if (r.ok) {
@@ -446,11 +448,14 @@ async function reloadData() {
     }
   } catch (e) {
     if (DATA) render();
+  } finally {
+    if (manual && btn) btn.textContent = '刷新';
   }
 }
 
 if (DATA) render();
-reloadData();
+reloadData(false);
+setInterval(() => reloadData(false), 120000);
 </script>
 </body>
 </html>

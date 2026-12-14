@@ -84,6 +84,7 @@ jobs:
           ref: main
           persist-credentials: false
       - name: Publish the public match summary
+        continue-on-error: true
         shell: python
         run: |
           import csv, hashlib, json, os, time, urllib.request, urllib.parse
