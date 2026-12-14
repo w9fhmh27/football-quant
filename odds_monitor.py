@@ -277,6 +277,15 @@ def multibook_detail(m):
             out.append(f"| {html.escape(b['name'])} | {od} | {pr} | {b['margin']:.1f}% |")
         best=' / '.join(f"{mb['best_odds'][i]:.2f}({mb['best_books'][i]})" for i in range(3))
         out+=['',f"**各方向最高价**　{best}"]
+    ticks=mb.get('recent_ticks') or []
+    if len(ticks)>=2:
+        out+=['','**每 30 分钟打点走势（最近 8 点）**','','| 时间 JST | 机构数 | 尖峰概率 (胜/平/负) | Pinnacle | Bet365 | Unibet | DraftKings |','|---|---:|---|---|---|---|---|']
+        def _od(om,k):
+            v=om.get(k)
+            return '/'.join(f"{x:.2f}" for x in v) if v else '—'
+        for pt in ticks:
+            sp=pt.get('sharp_probs') or [0,0,0];om=pt.get('odds_map') or {}
+            out.append(f"| {stamp(pt['t'])} | {pt.get('book_count',0)} | {sp[0]:.1%}/{sp[1]:.1%}/{sp[2]:.1%} | {_od(om,'pinnacle')} | {_od(om,'bet365')} | {_od(om,'unibet')} | {_od(om,'draftkings')} |")
     return out
 
 def export_multibook(s):

@@ -706,6 +706,7 @@ def summarize_books(
         "best_books": best_books,
         "books": book_rows,
         "_probs_map": {k: [round(x, 5) for x in v] for k, v in probs_by_book.items()},
+        "_odds_map": {k: merged[k]["odds"] for k in ordered_keys},
     }
 
 
@@ -733,6 +734,7 @@ def compute_trend(
         return {
             "samples": 1,
             "since_first": [0.0, 0.0, 0.0],
+            "recent_30m": [0.0, 0.0, 0.0],
             "recent_3h": [0.0, 0.0, 0.0],
             "lead_side": None,
             "lead_delta": 0.0,
@@ -745,6 +747,8 @@ def compute_trend(
     first = series[0]
     first_p = first.get("sharp_probs") or cur_p
     since_first = [round(cur_p[i] - first_p[i], 5) for i in range(3)]
+    prev_p = series[-1].get("sharp_probs") or first_p
+    recent_30m = [round(cur_p[i] - prev_p[i], 5) for i in range(3)]
 
     ref_3h = first
     cutoff = now - timedelta(hours=3)
@@ -790,6 +794,7 @@ def compute_trend(
         "samples": len(series) + 1,
         "first_at": first.get("t"),
         "since_first": since_first,
+        "recent_30m": recent_30m,
         "recent_3h": recent_3h,
         "lead_side": j if delta_j >= 0.01 else None,
         "lead_delta": round(delta_j, 5),
@@ -948,7 +953,7 @@ def enrich(
         cache["updated_at"] = now.isoformat()
         _save_json(cache_path, cache)
 
-    # Drop expired matches from time-series history (>2h past kickoff)
+    # Drop expired matches from active time-series history (>2h past kickoff); keep full 7.5-day 30m grid (360 ticks)
     new_history: Dict[str, List[Dict[str, Any]]] = {}
     for gid, pts in history.items():
         if isinstance(pts, list) and pts:
@@ -956,12 +961,13 @@ def enrich(
             if kick:
                 try:
                     if _parse_iso(kick) > now - timedelta(hours=2):
-                        new_history[gid] = pts[-96:]
+                        new_history[gid] = pts[-360:]
                 except Exception:
                     pass
 
     matched_multi = 0
     sharp_matches = 0
+    tick_batch: List[Dict[str, Any]] = []
     for g in games:
         lg = g.get("league")
         merged_books: Dict[str, Dict[str, Any]] = {}
@@ -1008,7 +1014,7 @@ def enrich(
         if prior_series:
             try:
                 gap_min = (now - _parse_iso(prior_series[-1]["t"])).total_seconds() / 60.0
-                if gap_min < 25.0 and prior_series[-1].get("sharp_probs") == summary["sharp_probs"]:
+                if gap_min < 12.0 and prior_series[-1].get("sharp_probs") == summary["sharp_probs"]:
                     should_append = False
             except Exception:
                 pass
@@ -1017,14 +1023,38 @@ def enrich(
                 "t": now.isoformat(),
                 "kick": g["kick"],
                 "book_count": summary["book_count"],
+                "sharp_source": summary["sharp_source"],
                 "sharp_probs": summary["sharp_probs"],
                 "consensus": summary["consensus"],
                 "probs_map": summary["_probs_map"],
+                "odds_map": summary["_odds_map"],
             }]
-        new_history[gid] = prior_series[-96:]
+        new_history[gid] = prior_series[-360:]
+
+        tick_batch.append({
+            "id": gid,
+            "league": lg,
+            "kick": g["kick"],
+            "home": g["home"],
+            "away": g["away"],
+            "book_count": summary["book_count"],
+            "sharp_source": summary["sharp_source"],
+            "sharp_probs": summary["sharp_probs"],
+            "consensus": summary["consensus"],
+            "odds_map": summary["_odds_map"],
+        })
 
         public_summary = {k: v for k, v in summary.items() if not k.startswith("_")}
         public_summary["trend"] = trend
+        public_summary["recent_ticks"] = [
+            {
+                "t": pt["t"],
+                "book_count": pt.get("book_count"),
+                "sharp_probs": pt.get("sharp_probs"),
+                "odds_map": pt.get("odds_map") or {},
+            }
+            for pt in new_history[gid][-8:]
+        ]
         public_summary["fetched_at"] = now.isoformat()
         g["multibook"] = public_summary
 
@@ -1034,6 +1064,13 @@ def enrich(
             sharp_matches += 1
 
     _save_json(hist_path, new_history)
+    if tick_batch:
+        series_dir = root / "multibook_series"
+        series_dir.mkdir(parents=True, exist_ok=True)
+        day_str = now.astimezone(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+        line = json.dumps({"t": now.isoformat(), "ticks": tick_batch}, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        with (series_dir / f"{day_str}.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
 
     active_sources = [BOOK_LABELS.get(k, k) for k, v in source_hits.items() if v > 0]
     if any(g.get("current") for g in games):
