@@ -1,4 +1,19 @@
-# 足球研究数据仓库
+# 足球预测与研究
+
+[基础数据与覆盖情况](foundation/README.md) · [近期赛果与首发人数](foundation/recent.csv) · [球队赛季统计](foundation/team_seasons.csv) · [预测核心](core/README.md)
+
+基础数据覆盖英超、英冠、西甲、德甲、法甲、意甲、荷甲、葡超和比甲，从 2021/22 赛季开始。各联赛实际完赛日期、未确认场次及字段覆盖量以基础数据页为准。
+
+- **训练和预测**　使用 foundation/matches.jsonl.gz 中的已完赛记录，按联赛和比赛日期筛选。赛后统计仅可用于之后的比赛。
+- **人工复盘**　近期赛果按日期倒序排列，球队统计列出胜平负、进失球及最近五场表现。未确认的比赛单独存放。
+- **维护**　[手动更新与运行记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/foundation.yml) · [数据来源与校验值](foundation/manifest.json) · [构建程序](build_base.py)。当前流程只补录数据，不发送通知，不自动发布预测。
+
+## 原始归档
+
+以下是 2026 年 12 月 13 日的旧批次快照。保留作原始记录，最新汇总见[基础数据页](foundation/README.md)。
+
+<details>
+<summary>查看旧批次明细</summary>
 
 第 **3** 批 · 2026-12-13 23:28 日本时间
 
@@ -33,12 +48,14 @@
 | 预测与反馈 | fq_model | 1 | 0 |  |
 | 预测与反馈 | fq_health | 2 | 1 |  |
 
-## 本轮数据质量
+### 旧批次数据质量
 
 采集警告　goals
 
 赛事关联　0 / 0。未成功匹配的外部赛事保留原始 ID，不强行合并。
 
-[检查本批次状态](status.json) · [数据字典与恢复方法](https://github.com/w9fhmh27/football-quant/blob/main/WAREHOUSE.md) · [运行记录](https://github.com/w9fhmh27/football-quant/actions)
+[查看旧批次状态](status.json)
 
 天气与城市坐标来源　[Open-Meteo](https://open-meteo.com/) 和 [GeoNames](https://www.geonames.org/)。赛程和球员信息来自 ESPN 等数据源。仅供个人研究。
+
+</details>
