@@ -1,16 +1,18 @@
 # 足球预测与研究
 
-## [查看赛前决策与盘口监控](monitor/README.md)
+## [查看英冠决策与盘口监控](monitor/README.md)
 
-覆盖未来 72 小时，每 30 分钟计划更新。点击比赛查看初盘、当前价格、胜平负概率、模型分歧和模拟选择的理由。时间为日本时间，超过页面标注的有效期请查看[采集记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/odds.yml)。
+只分析未来 7 天的英冠比赛，每 30 分钟计划更新。点击比赛查看初盘、当前价格、胜平负概率、模型分歧和模拟选择的理由。时间为日本时间，超过页面标注的有效期请查看[采集记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/odds.yml)。
 
-[赛后复盘](monitor/review.md) · [算法与验证](MODEL.md) · [决策明细](monitor/decisions.csv)
+[英冠球队和球员](monitor/squads.md) · [九联赛数据对比](foundation/coverage.md) · [赛后复盘](monitor/review.md) · [算法与验证](MODEL.md) · [决策明细](monitor/decisions.csv)
 
 [全部报价](monitor/prices.csv) · [历史快照](monitor/history) · [变动记录](monitor/changes.json)
 
 ## 基础数据与模型
 
 [基础数据与覆盖情况](foundation/README.md) · [近期赛果与首发人数](foundation/recent.csv) · [球队赛季统计](foundation/team_seasons.csv) · [预测核心](core/README.md)
+
+新增赛前分析和复盘只展示英冠。原模型权重和其他联赛历史记录保留。球员名单可供核对，暂未用来调整预测。
 
 基础数据覆盖英超、英冠、西甲、德甲、法甲、意甲、荷甲、葡超和比甲，从 2021/22 赛季开始。各联赛实际完赛日期、未确认场次及字段覆盖量以基础数据页为准。
 
