@@ -11,23 +11,17 @@ from layer2_model.features_elo import EloFormEngine, compute_steam_move
 from layer2_model.quant_baseline import DixonColesModel, power_devig
 from layer2_model.ml_fusion import MultinomialMetaLearner, extract_feature_vector
 
-CODES=dict(zip('eng.1 eng.2 esp.1 ita.1 ger.1 fra.1 ned.1 por.1 bel.1'.split(),'E0 E1 SP1 I1 D1 F1 N1 P1 B1'.split()))
+CODES=dict(zip('eng.1 esp.1 ita.1 ger.1 fra.1'.split(),'E0 SP1 I1 D1 F1'.split()))
 OUT=['主胜','平局','客胜']
 V='1.2'
 MIN_EV=.05
 MAX_REVERSE=.02
 # Verified by fixture, league, home/away order and team names.
 MANUAL={'105':'I1_ATA','3263':'I1_GENOA','111':'I1_JUV','4007':'I1_MONZA','306':'E0_HULL',
-        '367':'E0_TOT','88':'SP1_ESPANOL','85':'SP1_CEL','1929':'P1_BENFICA','2994':'P1_SP_BRAGA'}
+        '367':'E0_TOT','88':'SP1_ESPANOL','85':'SP1_CEL'}
 
 # Exact team identifiers checked against the league's match history and ESPN.
-REVIEWED={('ger.1','3307'):'D1_PADERBORN',('bel.1','13450'):'B1_BEVEREN',
-          ('bel.1','4691'):'B1_WAREGEM',('bel.1','3616'):'B1_CHARLEROI',
-          ('esp.1','90'):'SP1_LA_CORUNA',('ned.1','142'):'N1_FEYENOORD',
-          ('ned.1','139'):'N1_AJAX',('bel.1','606'):'B1_WESTERLO',
-          ('por.1','12698'):'P1_FAMALICAO',('ger.1','122'):'D1_FC_KOLN',('ned.1','3736'):'N1_CAMBUUR',
-          ('bel.1','5786'):'B1_KORTRIJK',('bel.1','7879'):'B1_MECHELEN',
-          ('bel.1','5579'):'B1_OUD_HEVERLEE',('bel.1','938'):'B1_GENK'}
+REVIEWED={('ger.1','3307'):'D1_PADERBORN',('esp.1','90'):'SP1_LA_CORUNA',('ger.1','122'):'D1_FC_KOLN'}
 
 def parse(t): return datetime.fromisoformat(t.replace('Z','+00:00'))
 def norm(t):
@@ -60,12 +54,14 @@ class Engine:
         self.params=json.loads((ROOT/'core/model.json').read_text())
         self.base=MultinomialMetaLearner.load(str(ROOT/'core/data/meta_model_base.json'))
         self.steam=MultinomialMetaLearner.load(str(ROOT/'core/data/meta_model_steam.json'))
+        top5=set(CODES.values())
         with gzip.open(ROOT/'foundation/matches.jsonl.gz','rt') as f:
-            for m in map(json.loads,f): self.history[m['league']].append(m)
+            for m in map(json.loads,f):
+                if m['league'] in top5: self.history[m['league']].append(m)
         known={(m['league'],m['match_date'],m['home_team_id'],m['away_team_id']) for group in self.history.values() for m in group}
         for r in completed.values():
             m=r.get('match')
-            if m and (m['league'],m['match_date'],m['home_team_id'],m['away_team_id']) not in known:
+            if m and m['league'] in top5 and (m['league'],m['match_date'],m['home_team_id'],m['away_team_id']) not in known:
                 self.history[m['league']].append(m)
         for key,rows in self.history.items():
             rows.sort(key=lambda m:(m['match_date'],m['match_id']))

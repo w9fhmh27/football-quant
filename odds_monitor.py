@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 
 ROOT=Path('monitor')
-LG={'eng.1':'英超','eng.2':'英冠','esp.1':'西甲','ita.1':'意甲','ger.1':'德甲','fra.1':'法甲','ned.1':'荷甲','por.1':'葡超','bel.1':'比甲'}
+LG={'eng.1':'英超','esp.1':'西甲','ita.1':'意甲','ger.1':'德甲','fra.1':'法甲'}
 NAMES={'Hull City':'赫尔城','Tottenham Hotspur':'热刺','Atalanta':'亚特兰大','Genoa':'热那亚','Juventus':'尤文图斯','Monza':'蒙扎','AC Monza':'蒙扎','Espanyol':'西班牙人','Celta Vigo':'塞尔塔','Benfica':'本菲卡','Braga':'布拉加','Sporting Braga':'布拉加','Celta de Vigo':'塞尔塔','AS Monaco':'摩纳哥','SL Benfica':'本菲卡'}
 UTC=timezone.utc
 JST=timezone(timedelta(hours=9))
@@ -128,9 +128,7 @@ def observe():
     return dict(asof=now.isoformat(),expires=(now+timedelta(minutes=60)).isoformat(),requests=len(jobs),errors=errors,games=rows),newstate
 
 
-from championship import NAMES as ENGLISH_NAMES, refresh
-NAMES.update(ENGLISH_NAMES)
-NAMES.update({"Frosinone":"弗罗西诺内","Lazio":"拉齐奥","Telstar":"特尔斯达","Willem II":"威廉二世","Bayern Munich":"拜仁","Werder Bremen":"不来梅","Lecce":"莱切","Internazionale":"国际米兰","Antwerp":"安特卫普","OH Leuven":"勒芬","Brentford":"布伦特福德","Newcastle United":"纽卡斯尔","Sevilla":"塞维利亚","Racing Santander":"桑坦德","Sassuolo":"萨索洛","Parma":"帕尔马","SV Elversberg":"埃弗斯堡","Hamburg SV":"汉堡","Mainz":"美因茨","FC Cologne":"科隆","FC Augsburg":"奥格斯堡","SC Paderborn 07":"帕德博恩","Bayer Leverkusen":"勒沃库森","Eintracht Frankfurt":"法兰克福","AFC Bournemouth":"伯恩茅斯","Coventry City":"考文垂","Waasland-Beveren":"贝弗伦","KV Mechelen":"梅赫伦","Manchester City":"曼城","Leeds United":"利兹联","Fulham":"富勒姆","Valencia":"巴伦西亚","Excelsior":"精英","AZ Alkmaar":"阿尔克马尔","AC Milan":"AC米兰","Como":"科莫","Cercle Brugge KSV":"色格拉布鲁日","Zulte-Waregem":"聚尔特瓦雷赫姆","Liverpool":"利物浦","Osasuna":"奥萨苏纳","Villarreal":"比利亚雷亚尔","RB Leipzig":"莱比锡","Borussia Dortmund":"多特蒙德","Fortuna Sittard":"锡塔德幸运","Sparta Rotterdam":"鹿特丹斯巴达","Alverca":"阿尔韦卡","Gil Vicente":"吉维森特","AS Roma":"罗马","Lommel SK":"洛默尔","RAAL La Louvière":"拉卢维耶","Royal Charleroi SC":"沙勒罗瓦","Racing Genk":"亨克","FC Utrecht":"乌德勒支","Heerenveen":"海伦芬","Barcelona":"巴萨","Real Sociedad":"皇家社会","Arouca":"阿罗卡","Casa Pia":"卡萨皮亚","NEC Nijmegen":"奈梅亨","ADO Den Haag":"海牙","Fiorentina":"佛罗伦萨","Bologna":"博洛尼亚","Standard Liege":"标准列日","Anderlecht":"安德莱赫特","Rayo Vallecano":"巴列卡诺","Málaga":"马拉加","SC Cambuur":"坎布尔","FC Groningen":"格罗宁根","Feyenoord Rotterdam":"费耶诺德","FC Twente":"特温特","Torino":"都灵","Cagliari":"卡利亚里","Venezia":"威尼斯","Sunderland":"桑德兰","Crystal Palace":"水晶宫","Brighton & Hove Albion":"布赖顿","Ipswich Town":"伊普斯","Nottingham Forest":"诺丁汉森林","Everton":"埃弗顿","SC Freiburg":"弗赖堡","VfB Stuttgart":"斯图加特","Sint-Truidense":"圣图尔登","KV Kortrijk":"科特赖克","Atlético Madrid":"马竞","C.D. Nacional":"马德拉国民","Moreirense":"莫雷拉","Go Ahead Eagles":"前进之鹰","Ajax Amsterdam":"阿贾克斯","Arsenal":"阿森纳","Manchester United":"曼联","1. FC Union Berlin":"柏林联合","TSG Hoffenheim":"霍芬海姆","Udinese":"乌迪内斯","Union St.-Gilloise":"圣吉罗斯","Club Brugge":"布鲁日","Getafe":"赫塔费","Levante":"莱万特","Alavés":"阿拉维斯","Elche":"埃尔切","Estrela":"阿马多拉","Maritimo":"马里迪莫","KVC Westerlo":"韦斯特洛","KAA Gent":"根特","Schalke 04":"沙尔克04","Borussia Mönchengladbach":"门兴","PSV Eindhoven":"埃因霍温","PEC Zwolle":"兹沃勒","Napoli":"那不勒斯","Deportivo":"拉科鲁尼亚","Real Madrid":"皇马","Santa Clara":"圣克拉拉","Vitória de Guimaraes":"吉马良斯"})
+NAMES.update({"Frosinone":"弗罗西诺内","Lazio":"拉齐奥","Bayern Munich":"拜仁","Werder Bremen":"不来梅","Lecce":"莱切","Internazionale":"国际米兰","Brentford":"布伦特福德","Newcastle United":"纽卡斯尔","Sevilla":"塞维利亚","Racing Santander":"桑坦德","Sassuolo":"萨索洛","Parma":"帕尔马","SV Elversberg":"埃弗斯堡","Hamburg SV":"汉堡","Mainz":"美因茨","FC Cologne":"科隆","FC Augsburg":"奥格斯堡","SC Paderborn 07":"帕德博恩","Bayer Leverkusen":"勒沃库森","Eintracht Frankfurt":"法兰克福","AFC Bournemouth":"伯恩茅斯","Coventry City":"考文垂","Manchester City":"曼城","Leeds United":"利兹联","Fulham":"富勒姆","Valencia":"巴伦西亚","AC Milan":"AC米兰","Como":"科莫","Liverpool":"利物浦","Osasuna":"奥萨苏纳","Villarreal":"比利亚雷亚尔","RB Leipzig":"莱比锡","Borussia Dortmund":"多特蒙德","AS Roma":"罗马","Barcelona":"巴萨","Real Sociedad":"皇家社会","Fiorentina":"佛罗伦萨","Bologna":"博洛尼亚","Rayo Vallecano":"巴列卡诺","Málaga":"马拉加","Torino":"都灵","Cagliari":"卡利亚里","Venezia":"威尼斯","Sunderland":"桑德兰","Crystal Palace":"水晶宫","Brighton & Hove Albion":"布赖顿","Ipswich Town":"伊普斯","Nottingham Forest":"诺丁汉森林","Everton":"埃弗顿","SC Freiburg":"弗赖堡","VfB Stuttgart":"斯图加特","Atlético Madrid":"马竞","Arsenal":"阿森纳","Manchester United":"曼联","1. FC Union Berlin":"柏林联合","TSG Hoffenheim":"霍芬海姆","Udinese":"乌迪内斯","Getafe":"赫塔费","Levante":"莱万特","Alavés":"阿拉维斯","Elche":"埃尔切","Schalke 04":"沙尔克04","Borussia Mönchengladbach":"门兴","Napoli":"那不勒斯","Deportivo":"拉科鲁尼亚","Real Madrid":"皇马","Burnley":"伯恩利","Southampton":"南安普顿"})
 from decision import OUT
 from multibook import enrich as enrich_multibook
 from review import run as make_decisions
@@ -206,13 +204,13 @@ def action(m):
 def top_summary(s):
     games=s['games']; picks=[g for g in games if g['decision']['pick'] is not None];n=sum('probs' in m['decision'] for m in games)
     p=s['performance'];due=p['locked']
-    out=['## 九联赛本轮建议','',f"**{len(games)} 场赛程 · {n} 场可评估 · {len(picks)} 场达标**",'']
+    out=['## 五大联赛本轮建议','',f"**{len(games)} 场赛程 · {n} 场可评估 · {len(picks)} 场达标**",'']
     if not picks:out+=['**暂不选择。** '+('当前没有比赛同时满足筛选条件。' if n else '等待完整赛程与报价。'),'']
     else:
         for m in picks:
             d=m['decision'];j=d['pick'];out+=['**'+matchup(m)+'　'+action(m)+'**','',f"模型 {d['probs'][j]:.1%} · 模拟 EV {d['ev'][j]:+.1%} · 赔率低于 {d['threshold']:.2f} 需重新评估。",'']
-    out+=['> 仅供模拟复盘。九联赛历史检验中模型未超过市场基准。所有选择只对应本页所列报价，变盘或开赛后失效。','',
-          '[英冠球员档案](squads.md) · [赛后复盘](review.md) · [算法与验证](../MODEL.md) · [决策明细](decisions.csv)','',
+    out+=['> 仅供模拟复盘。所有选择只对应本页所列报价，变盘或开赛后失效。','',
+          '[赛后复盘](review.md) · [算法与验证](../MODEL.md) · [决策明细](decisions.csv) · [多庄趋势](multibook.csv)','',
           '| 比赛 · 主队在前 | 概率最高 | 当前判断 |','|---|---|---|']
     for m in games:
         d=m['decision'];j=d.get('likely'); likely='—' if j is None else OUT[j]+' '+format(d['probs'][j],'.1%')
@@ -307,7 +305,7 @@ def artwork(rows,asof,expires,errors):
     def text(x,y,s,size=21,color=ink,weight=500,anchor='start'):
         a.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(s))}</text>')
     rect(0,0,700,height,'#0a1826',22);rect(26,30,7,31,green,3)
-    text(46,57,'九联赛 · 赛前决策',30,ink,700);text(675,54,'JST   '+stamp(asof),23,green,'600','end')
+    text(46,57,'五大联赛 · 赛前决策',30,ink,700);text(675,54,'JST   '+stamp(asof),23,green,'600','end')
     for i,(val,label) in enumerate([(len(priced),'有报价'),(sum(bool(m['moves']) for m in priced),'发生变化'),(sum(m['alert'] for m in priced),'重点变动')]):
         x=28+i*226;text(x,113,val,35,gold if i==2 else ink,700);text(x+61,111,label,21,muted)
     text(28,154,'部分请求失败' if errors else '未来 7 天',20,gold if errors else muted)
@@ -345,9 +343,8 @@ def publish(s,state):
     for m in rows:
         if m['moves']: highlights.insert(0,dict(league=m['league'],time=asof,id=m['id'],game=matchup(m),change=changes(m['moves']),alert=m['alert']))
     highlights=highlights[:200];(ROOT/'changes.json').write_text(encode(highlights)+'\n')
-    lines=['# 九联赛 · 赛前决策与盘口监控','',f"日本时间 **{stamp(asof)}** 采集 · **{stamp(expires)}** 之后如未更新请视为过期。",'',
+    lines=['# 五大联赛 · 赛前决策与盘口监控','',f"日本时间 **{stamp(asof)}** 采集 · **{stamp(expires)}** 之后如未更新请视为过期。",'',
            f"[刷新记录](https://github.com/w9fhmh27/football-quant/actions/workflows/odds.yml) · [盘口表格](prices.csv) · [历史快照](history) · [最新数据](latest.json)",'']
-    if s.get('squads_error'): lines+=['> 球员名单更新暂不可用。','']
     lines+=top_summary(s)
     lines+=multibook_summary(s)
     export_decisions(s)
@@ -378,7 +375,7 @@ def publish(s,state):
     for h in highlights[:12]: lines.append('- '+stamp(h['time'])+'　'+('🟠 ' if h['alert'] else '')+h['game']+'　'+h['change'])
     lines+=['','[最近 200 条变化](changes.json)','', '## 采集说明','',
             '- 数据来自 ESPN 展示的 DraftKings 赛前报价。仅代表这一家，时间为抓取时间，来源可能延迟。初盘取来源提供的 open，当前为赛前最新可见报价。',
-            '- 监控未来 7 天内的英超、英冠、西甲、意甲、德甲、法甲、荷甲、葡超、比甲。每小时第 9 和 39 分计划运行，GitHub 可能延迟，需要刷新页面查看最新结果。',
+            '- 监控未来 7 天内的英超、西甲、意甲、德甲、法甲五大联赛。每小时第 9 和 39 分计划运行，GitHub 可能延迟，需要刷新页面查看最新结果。',
             '- 同一场让球或总进球线改变，或同盘口十进制赔率较上次变化至少 0.10，标记为重点。缺失用横线表示，不补造。首次、改期或变更球队时重新建立基线。',
             '- 仅在本页显示提示。未连接交易或外部推送。']
     if err:lines+=['','### 本次未返回的请求','']+['- '+html.escape(e) for e in err]
@@ -391,12 +388,9 @@ def publish(s,state):
 
 if __name__=='__main__':
     snapshot,state=observe()
-    assert snapshot['requests']==8*len(LG)==72
+    assert snapshot['requests']==8*len(LG)==40
     assert all(g['league'] in LG for g in snapshot['games'])
     enrich_multibook(snapshot,ROOT)
     make_decisions(snapshot)
-    try:refresh(now)
-    except Exception as e:
-        print('Roster refresh failed:',type(e).__name__);snapshot['squads_error']=True
     publish(snapshot,state)
     daily(snapshot)

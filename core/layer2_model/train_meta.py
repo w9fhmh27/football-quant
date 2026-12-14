@@ -47,7 +47,7 @@ def build_causal_dataset(
     refit_interval_days: int = 21,
 ) -> List[Dict[str, Any]]:
     """Generates strictly causal out-of-sample base predictions & extended features across all leagues."""
-    target_leagues = leagues or ["E0", "D1", "I1", "SP1", "F1", "E1", "N1", "P1", "B1"]
+    target_leagues = leagues or ["E0", "D1", "I1", "SP1", "F1"]
     rows: List[Dict[str, Any]] = []
 
     for lg in target_leagues:

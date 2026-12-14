@@ -8,8 +8,7 @@ import csv, gzip, hashlib, io, json, math, os, re, time, urllib.request
 OUT = Path('foundation')
 OUT.mkdir(exist_ok=True)
 NOW = datetime.now(timezone.utc)
-LG = {'E0':'eng.1','E1':'eng.2','SP1':'esp.1','D1':'ger.1','F1':'fra.1',
-      'I1':'ita.1','N1':'ned.1','P1':'por.1','B1':'bel.1'}
+LG = {'E0':'eng.1','SP1':'esp.1','D1':'ger.1','F1':'fra.1','I1':'ita.1'}
 YEARS = ['2122','2223','2324','2425','2526','2627']
 
 def dump(obj):
@@ -48,7 +47,7 @@ local=defaultdict(set)
 issues=[]
 
 def alias(lg,n,tid):
-    if n: aliases[('eng' if lg in ('E0','E1') else lg,n.strip().casefold())].add(tid)
+    if n and lg in LG: aliases[(lg,n.strip().casefold())].add(tid)
 
 parent='0'*64
 for ix,p in enumerate(sorted(Path('history').glob('*/*.json.gz')),1):
@@ -60,16 +59,19 @@ for ix,p in enumerate(sorted(Path('history').glob('*/*.json.gz')),1):
         if kind not in ('fixture','event','alias','team','league'): continue
         m=json.loads(body)
         if kind=='fixture':
+            if m.get('league') not in LG: continue
             valid(m); matches[mid]=dict(m,source='archive')
             for side in ('home','away'):
                 name=m[side+'_name']; tid=m[side+'_team_id']
                 alias(m['league'],name,tid)
                 exact[m['league'],m['season'],name.strip().casefold()].add(tid)
                 local[m['league'],name.strip().casefold()].add(tid)
-        elif kind=='event' and mid: events[m['event_id']]=(mid,m)
-        elif kind=='league': leagues[m['code']]=m['name']
+        elif kind=='event' and mid:
+            if m.get('league') in LG: events[m['event_id']]=(mid,m)
+        elif kind=='league':
+            if m.get('code') in LG: leagues[m['code']]=m['name']
         else:
-            if kind not in ('team','alias'): continue
+            if kind not in ('team','alias') or m.get('league') not in LG: continue
             tid=m['team_id']; teams.setdefault(tid,dict(team_id=tid,name=m['canonical_name'],zh=m.get('zh_name') or ''))
             for n in [m['canonical_name'],*m.get('aliases',[]),*json.loads(m.get('aliases_json') or '[]')]: alias(m['league'],n,tid)
 assert parent==json.loads(Path('HEAD.json').read_text())['digest']
@@ -80,7 +82,7 @@ assert len(index)==len(matches)
 def team(lg,name,y):
     for candidates in (exact[lg,y,name.strip().casefold()],local[lg,name.strip().casefold()]):
         if len(candidates)==1: return next(iter(candidates))
-    ids=aliases.get(('eng' if lg in ('E0','E1') else lg,name.strip().casefold()),set())
+    ids=aliases.get((lg,name.strip().casefold()),set())
     if len(ids)==1: return next(iter(ids))
     if ids: raise ValueError('ambiguous team '+name)
     tid=lg+'_'+re.sub('[^A-Z0-9]+','_',name.upper()).strip('_')
@@ -160,29 +162,16 @@ assert all(f['matched']>0 for f in files), 'An entire season is missing'
 print('Issues',len(issues),issues[:8],flush=True)
 print('Review',Counter(str(row[2]) for row in issues if len(row)==3))
 assert not issues, 'Resolve ambiguous records before saving'
-assert sum(f['matched'] for f in files if f['season']=='2122')>=3280
+assert sum(f['matched'] for f in files if f['season']=='2122')>=1800
 
 # Crosswalk from the December daily scoreboards. Validate both teams again on the detail page.
 verified = [
-    ["B1","2026-12-11","Genk","Oud-Heverlee Leuven","401878924","938","5579"],
-    ["B1","2026-12-12","Beveren","Cercle Brugge","401878921","13450","3610"],
-    ["B1","2026-12-12","Kortrijk","Lommel SK","401878923","5786","22269"],
-    ["B1","2026-12-12","Waregem","Standard","401878920","4691","559"],
-    ["B1","2026-12-13","布鲁日","Westerlo","401878918","570","606"],
-    ["B1","2026-12-13","Mechelen","圣吉尔联合","401878916","7879","5807"],
-    ["B1","2026-12-13","安德莱赫特","Charleroi","401878919","441","3616"],
     ["D1","2026-12-11","汉堡","沙尔克04","401884704","127","133"],
     ["D1","2026-12-12","科隆","莱比锡红牛","401884703","122","11420"],
     ["D1","2026-12-12","帕德博恩","埃尔弗斯贝格","401884701","3307","10388"],
-    ["E1","2026-12-11","Bolton","Wrexham","401880099","358","352"],
     ["F1","2026-12-11","欧塞尔","图卢兹","401876375","172","179"],
     ["F1","2026-12-12","勒阿弗尔","勒芒","401876373","3236","2697"],
     ["I1","2026-12-11","乌迪内斯","弗洛西诺内","401874775","118","4057"],
-    ["N1","2026-12-13","阿贾克斯","Cambuur","401875520","139","3736"],
-    ["N1","2026-12-13","Groningen","费耶诺德","401875518","145","142"],
-    ["P1","2026-12-11","Academico Viseu","Arouca","401885375","21607","15784"],
-    ["P1","2026-12-13","Casa Pia","Nacional","401885374","21581","3472"],
-    ["P1","2026-12-13","Moreirense","Famalicao","401885370","3696","12698"],
     ["SP1","2026-12-11","埃尔切","塞维利亚","401882773","3751","243"],
     ["SP1","2026-12-13","拉科鲁尼亚","毕尔巴鄂竞技","401882774","90","93"],
 ]
@@ -235,7 +224,7 @@ def summary(pair):
 details={}
 if (OUT/'events.jsonl.gz').exists():
     with gzip.open(OUT/'events.jsonl.gz','rt') as f:
-        details={r['match_id']:r for r in map(json.loads,f)}
+        details={r['match_id']:r for r in map(json.loads,f) if r['match_id'] in matches}
 with ThreadPoolExecutor(3) as pool:
     for d in pool.map(summary,[(eid,t) for eid,t in events.items() if t[0] in matches and t[0] not in details]):
         if d is None: continue
@@ -260,13 +249,14 @@ pending=sorted([m for m in matches.values() if not done(m)],key=key)
 print('Unconfirmed',[(m['league'],m['match_date'],m['home_name'],m['away_name']) for m in pending],flush=True)
 print('Detail fields',list(next(iter(details.values()),{}).get('statistics',{}).get('home',{})),flush=True)
 assert len({key(m) for m in finished})==len(finished)
-assert old.issubset({m['match_id'] for m in finished}) and len(finished)>17000
+assert old.issubset({m['match_id'] for m in finished}) and len(finished)>9000
 assert all(m['home_team_id'] in teams and m['away_team_id'] in teams for m in finished)
-assert len({(m['league'],m['season']) for m in finished})==54
+assert len({(m['league'],m['season']) for m in finished})==30
 for m in finished: valid(m)
 if (OUT/'matches.jsonl.gz').exists():
     with gzip.open(OUT/'matches.jsonl.gz','rt') as f:
         for previous in map(json.loads,f):
+            if previous['league'] not in LG: continue
             current=matches[previous['match_id']]
             assert done(current) and key(current)==key(previous)
             assert (current['fthg'],current['ftag'])==(previous['fthg'],previous['ftag']),previous['match_id']
@@ -316,7 +306,7 @@ report=['# 足球预测基础数据','',NOW.astimezone(timezone(timedelta(hours=
 for lg,label in leagues.items():
     row=[label+' '+lg]+[str(counts[lg,y]) for y in YEARS]+[max(m['match_date'] for m in finished if m['league']==lg),str(sum(m['league']==lg for m in pending))]
     report.append('| '+' | '.join(row)+' |')
-report+=['','[九联赛完整度对比](coverage.md) · [近期比赛明细](recent.csv) · [球队分赛季统计](team_seasons.csv)','', '球队统计为各赛季截至最后一场完赛的汇总，近五场从左到右由早到晚。仅供复盘，不得用赛季末汇总去预测赛季中的比赛。','', '## 覆盖与限制','',f"- 双方射门和射正齐全 {summary_data['shots']:,} 场，来源提供双方 xG {summary_data['xg']:,} 场。未以模型估算冒充实测字段。",
+report+=['','[五大联赛完整度对比](coverage.md) · [近期比赛明细](recent.csv) · [球队分赛季统计](team_seasons.csv)','', '球队统计为各赛季截至最后一场完赛的汇总，近五场从左到右由早到晚。仅供复盘，不得用赛季末汇总去预测赛季中的比赛。','', '## 覆盖与限制','',f"- 双方射门和射正齐全 {summary_data['shots']:,} 场，来源提供双方 xG {summary_data['xg']:,} 场。未以模型估算冒充实测字段。",
          f"- 平均胜平负早盘 {summary_data['opening']:,} 场，收盘 {summary_data['closing']:,} 场。早盘和收盘独立存储，收盘与赛后字段不能作为早盘输入。",
          f'- 近期 ESPN 详情 {len(details)} 场。确认的单队首发名单 {xi} 份，双方均有 11 人首发 {both} 场。替补名单不等于出场。',
          f'- [来源文件、校验值与待核查项](manifest.json) 记录 {len(issues)} 个异常。最近完赛日期不保证该日期之前每场均已返回。',
@@ -330,7 +320,7 @@ report+=['','[九联赛完整度对比](coverage.md) · [近期比赛明细](rec
 def coverage_report():
     basic='fthg ftag ftr hthg htag htr hs as_ hst ast hf af hc ac hy ay hr ar'.split()
     pair=['avg_'+phase+'_'+side for phase in ('open','close') for side in 'hda']
-    lines=['# 九个联赛的数据覆盖率','',NOW.astimezone(timezone(timedelta(hours=9))).strftime('日本时间 %Y-%m-%d %H:%M')+' · [基础数据](README.md) · [盘口与预测](../monitor/README.md) · [下载明细](coverage.csv)','',
+    lines=['# 五大联赛的数据覆盖率','',NOW.astimezone(timezone(timedelta(hours=9))).strftime('日本时间 %Y-%m-%d %H:%M')+' · [基础数据](README.md) · [盘口与预测](../monitor/README.md) · [下载明细](coverage.csv)','',
            '每场完赛只计算一次。以下衡量现有记录的字段完整程度，不能说明所有实际比赛均已收录，也不能代表模型准确率。','',
            '## 按联赛比较','', '综合齐全要求同一场具备半全场赛果、双方射门、射正、犯规、角球、黄红牌、平均胜平负早盘和收盘、早盘让球线以及大小 2.5 球双边报价。xG 与首发另列。','',
            '| 联赛 | 已完赛 | 综合齐全 | 其中齐全场次 | 技术统计齐全 | 胜平负早收盘齐全 |','|---|---:|---:|---:|---:|---:|']

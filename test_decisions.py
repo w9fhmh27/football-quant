@@ -33,7 +33,7 @@ class Checks(unittest.TestCase):
         # Score an isolated copy. Never modify a published forecast or actual result.
         p=Path('monitor/forecasts.json')
         if not p.exists():self.skipTest('No archived predictions yet')
-        available={k:m for k,m in json.loads(p.read_text()).items() if 'probs' in m['decision']}
+        available={k:m for k,m in json.loads(p.read_text()).items() if 'probs' in m['decision'] and m.get('league') in CODES}
         if not available:self.skipTest('Nothing priced yet')
         for outcome in range(3):
             results={k:dict(outcome=outcome,score=[(1,0),(0,0),(0,1)][outcome]) for k in available}

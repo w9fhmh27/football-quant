@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from decision import Engine, parse, CODES, OUT, V
-from championship import NAMES
+NAMES={}
 
 R=Path('monitor'); JST=timezone(timedelta(hours=9))
 def fmt(t):return parse(t).astimezone(JST).strftime('%m/%d %H:%M')
@@ -77,6 +77,7 @@ def record(ledger,m,asof):
 def totals(ledger,res):
     sample=[]; picks=[]; clvs=[]; summaries=[]; by_ver={}
     for key,r in sorted(ledger.items(),key=lambda p:p[1]['kick'],reverse=True):
+        if r.get('league') not in CODES: continue
         d=r['decision'];z=res.get(key,{});j=d['pick'];bet=j is not None
         ver=str(r.get('version') or '1.0')
         vb=by_ver.setdefault(ver,dict(sample=[],picks=[],clvs=[],tracked=0,locked=0))
@@ -103,7 +104,7 @@ def totals(ledger,res):
                     market=sum(t[2] for t in s_list)/n if n else None,settled=p,profit=sum(p_list),wins=sum(x>0 for x in p_list),
                     roi=sum(p_list)/p if p else None,clv=round(sum(c_list)/len(c_list),5) if c_list else None,
                     clv_n=len(c_list),tracked=tracked,locked=locked)
-    out=pack(sample,picks,clvs,len(ledger),sum(r['decision']['pick'] is not None and k not in res for k,r in ledger.items()))
+    out=pack(sample,picks,clvs,sum(r.get('league') in CODES for r in ledger.values()),sum(r.get('league') in CODES and r['decision']['pick'] is not None and k not in res for k,r in ledger.items()))
     out['by_version']={v:pack(b['sample'],b['picks'],b['clvs'],b['tracked'],b['locked']) for v,b in sorted(by_ver.items())}
     return out,summaries
 
@@ -112,8 +113,8 @@ def review(s,ledger,res,errors):
     save('performance.json',stats)
     with (R/'review.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(['赛事ID','开球 JST','比赛','记录 JST','最高概率','模拟选择','锁定赔率','比分','模拟净收益']);w.writerows(rows)
-    lines=['# 九联赛赛后复盘','','[返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)','',
-           '更新于 '+fmt(s['asof'])+' 日本时间。统计全部九个联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。','',
+    lines=['# 五大联赛赛后复盘','','[返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)','',
+           '更新于 '+fmt(s['asof'])+' 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。','',
            f"已跟踪 {stats['tracked']} 场，已锁定待结算 {stats['locked']} 场。"]
     if stats['scored']:
         lines+=['',f"已结算预测 {stats['scored']} 场，最高概率方向命中率 {stats['hit']:.1%}。模型 Brier {stats['brier']:.4f}，同期去水市场 {stats['market']:.4f}，越低越好。"]
@@ -140,7 +141,7 @@ def review(s,ledger,res,errors):
 def run(s):
     now=parse(s['asof']);R.mkdir(exist_ok=True);ledger=read('forecasts.json');res=read('results.json');errors={}
     active={g['id'] for g in s['games']}
-    due=[m for k,m in ledger.items() if k not in res and k not in active and now-parse(m['kick'])>timedelta(minutes=100)]
+    due=[m for k,m in ledger.items() if m.get('league') in CODES and k not in res and k not in active and now-parse(m['kick'])>timedelta(minutes=100)]
     due.sort(key=lambda r:r.get('last_checked',''))
     with ThreadPoolExecutor(4) as pool:
         for k,answer,err in pool.map(lambda row:fetch_result(row,now),due[:40]):

@@ -9,9 +9,10 @@ from layer2_model.metrics import brier_score, log_loss
 from collections import defaultdict
 
 from statistics import mean
+TOP5={'E0','D1','I1','SP1','F1'}
 lg=defaultdict(list)
 for m in map(json.loads,gzip.open('foundation/matches.jsonl.gz','rt')):
-    if m['match_date']<='2026-12-09':lg[m['league']].append(m)
+    if m['league'] in TOP5 and m['match_date']<='2026-12-09':lg[m['league']].append(m)
 allrows={m['match_id']:m for rows in lg.values() for m in rows}
 # Align the comparison with the opening and latest prices used at inference time.
 def data(key):

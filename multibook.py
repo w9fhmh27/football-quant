@@ -28,17 +28,13 @@ from layer2_model.quant_baseline import power_devig
 
 UTC = timezone.utc
 
-# ESPN league code -> The Odds API v4 sport key
+# ESPN league code -> The Odds API v4 sport key (Top 5 European leagues)
 SPORT_KEYS: Dict[str, str] = {
     "eng.1": "soccer_epl",
-    "eng.2": "soccer_efl_champ",
     "esp.1": "soccer_spain_la_liga",
     "ita.1": "soccer_italy_serie_a",
     "ger.1": "soccer_germany_bundesliga",
     "fra.1": "soccer_france_ligue_one",
-    "ned.1": "soccer_netherlands_eredivisie",
-    "por.1": "soccer_portugal_primeira_liga",
-    "bel.1": "soccer_belgium_first_div",
 }
 
 # Ordered preference for sharpest market benchmark among EU/global bookmakers
@@ -540,8 +536,8 @@ def enrich(snapshot: Dict[str, Any], root: Path = Path("monitor")) -> Dict[str, 
     api_key = (os.getenv("ODDS_API_KEY") or "").strip()
     regions = (os.getenv("ODDS_API_REGIONS") or "eu").strip()
     horizon_hours = int(os.getenv("ODDS_API_HORIZON_HOURS") or "72")
-    ttl_min = int(os.getenv("ODDS_API_TTL_MIN") or "180")
-    near_ttl_min = int(os.getenv("ODDS_API_NEAR_TTL_MIN") or "60")
+    ttl_min = int(os.getenv("ODDS_API_TTL_MIN") or "120")
+    near_ttl_min = int(os.getenv("ODDS_API_NEAR_TTL_MIN") or "45")
     min_reserve = int(os.getenv("ODDS_API_MIN_RESERVE") or "20")
 
     cache_path = root / "multibook_cache.json"

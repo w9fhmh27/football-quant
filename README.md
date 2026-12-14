@@ -2,13 +2,13 @@
 
 ## [今日建议 · 免登录手机页](https://pitchscan-nine.vrk26r97p8.chatgpt.site)
 
-按北京时间和竞彩销售日，只展示九联赛中不让球胜平负单关的模拟结论。国内数据为彩票宝公开参考，状态和奖金以体彩终端为准。过期、仅过关或无法核实的场次不列为建议。
+按北京时间和竞彩销售日，只展示五大联赛中不让球胜平负单关的模拟结论。国内数据为彩票宝公开参考，状态和奖金以体彩终端为准。过期、仅过关或无法核实的场次不列为建议。
 
-## [九联赛海外盘口与模型明细](monitor/README.md)
+## [五大联赛海外盘口与模型明细](monitor/README.md)
 
-跟踪九个联赛未来 7 天的比赛，每 30 分钟计划更新。点击比赛查看初盘、当前价格、胜平负概率、模型分歧和模拟选择的理由。时间为日本时间，超过页面标注的有效期请查看[采集记录](https://github.com/w9fhmh27/football-quant/actions/workflows/odds.yml)。
+跟踪英超、西甲、意甲、德甲、法甲未来 7 天的比赛，每 30 分钟计划更新。点击比赛查看初盘、当前价格、多家机构对比、资金趋势与模拟选择的理由。时间为日本时间，超过页面标注的有效期请查看[采集记录](https://github.com/w9fhmh27/football-quant/actions/workflows/odds.yml)。
 
-[英冠球队和球员](monitor/squads.md) · [九联赛数据对比](foundation/coverage.md) · [赛后复盘](monitor/review.md) · [算法与验证](MODEL.md) · [决策明细](monitor/decisions.csv)
+[五大联赛数据对比](foundation/coverage.md) · [赛后复盘](monitor/review.md) · [算法与验证](MODEL.md) · [决策明细](monitor/decisions.csv) · [多庄趋势](monitor/multibook.csv)
 
 [全部报价](monitor/prices.csv) · [历史快照](monitor/history) · [变动记录](monitor/changes.json)
 
@@ -16,9 +16,9 @@
 
 [基础数据与覆盖情况](foundation/README.md) · [近期赛果与首发人数](foundation/recent.csv) · [球队赛季统计](foundation/team_seasons.csv) · [预测核心](core/README.md)
 
-赛前分析和复盘覆盖九个联赛。后台模拟账本基于海外报价，不能视为国内单关成绩。球员名单可供核对，暂未用来调整预测。
+赛前分析和复盘覆盖欧洲五大联赛（英超、西甲、意甲、德甲、法甲）。后台模拟账本基于海外报价，不能视为国内单关成绩。
 
-基础数据覆盖英超、英冠、西甲、德甲、法甲、意甲、荷甲、葡超和比甲，从 2021/22 赛季开始。各联赛实际完赛日期、未确认场次及字段覆盖量以基础数据页为准。
+基础数据覆盖英超、西甲、德甲、法甲、意甲，从 2021/22 赛季开始。各联赛实际完赛日期、未确认场次及字段覆盖量以基础数据页为准。
 
 - **训练和预测**　使用 foundation/matches.jsonl.gz 中的已完赛记录，按联赛和比赛日期筛选。赛后统计仅可用于之后的比赛。
 - **人工复盘**　近期赛果按日期倒序排列，球队统计列出胜平负、进失球及最近五场表现。未确认的比赛单独存放。

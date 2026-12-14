@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['championship.py','multibook.py','odds_monitor.py','decision.py','review.py','test_decisions.py','core/**','.github/workflows/odds.yml']
+    paths: ['multibook.py','odds_monitor.py','decision.py','review.py','test_decisions.py','core/**','.github/workflows/odds.yml']
 permissions:
   contents: write
 concurrency:
@@ -50,7 +50,7 @@ jobs:
           ET.parse('monitor/board.svg')
           d=json.load(open('monitor/latest.json'))
           from odds_monitor import LG
-          assert len(LG)==9
+          assert len(LG)==5
           assert all('decision' in g and g['league'] in LG for g in d['games'])
           assert all(g['decision']['pick'] is None or g['decision']['ev'][g['decision']['pick']]>=.05 for g in d['games'])
           assert len(set(m['id'] for m in d['games']))==len(d['games'])
