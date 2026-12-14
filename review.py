@@ -83,14 +83,12 @@ def totals(ledger,res):
                 roi=sum(picks)/p if p else None,tracked=len(ledger),locked=sum(r['decision']['pick'] is not None and k not in res for k,r in ledger.items())),summaries
 
 def review(s,ledger,res,errors):
-    all_ledger=ledger
-    ledger={k:v for k,v in all_ledger.items() if v['league']=='eng.2'}
     stats,rows=totals(ledger,res);s['performance']=stats
     save('performance.json',stats)
     with (R/'review.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(['赛事ID','开球 JST','比赛','记录 JST','最高概率','模拟选择','锁定赔率','比分','模拟净收益']);w.writerows(rows)
-    lines=['# 英冠赛后复盘','','[返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)','',
-           '更新于 '+fmt(s['asof'])+' 日本时间。仅统计英冠。切换前其他联赛的记录单独保留，不计入这里。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。','',
+    lines=['# 九联赛赛后复盘','','[返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)','',
+           '更新于 '+fmt(s['asof'])+' 日本时间。统计全部九个联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。','',
            f"已跟踪 {stats['tracked']} 场，已锁定待结算 {stats['locked']} 场。"]
     if stats['scored']:
         lines+=['',f"已结算预测 {stats['scored']} 场，最高概率方向命中率 {stats['hit']:.1%}。模型 Brier {stats['brier']:.4f}，同期去水市场 {stats['market']:.4f}，越低越好。"]
