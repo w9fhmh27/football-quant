@@ -1,0 +1,55 @@
+name: Football odds monitor
+on:
+  schedule:
+    - cron: '9,39 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['odds_monitor.py','.github/workflows/odds.yml']
+permissions:
+  contents: write
+concurrency:
+  group: football-odds
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - name: Check pricing, changes and missing data
+        run: |
+          python3 -B - <<'PY'
+          from odds_monitor import compare, decimal, prices
+          assert decimal(-125)==1.8 and decimal(260)==3.6 and decimal(0) is None
+          assert not compare({},dict(h=2.50)) and not compare(dict(h=1.5),{})
+          assert compare(dict(h=1.9),dict(h=2.0))[0]['flag']
+          assert not compare(dict(h=1.9),dict(h=1.95))[0]['flag']
+          assert len(compare(dict(line=-.5,sh=2),dict(line=-1,sh=1.7)))==1
+          assert compare(dict(total=2.5),dict(total=3))[0]['flag']
+          assert prices({'pointSpread':{'home':{'open':{'line':'+0.5','odds':'+120'}}}},'open')=={'line':.5,'sh':2.2}
+          PY
+      - name: Collect and render the board
+        run: python3 -B odds_monitor.py
+      - name: Validate and save the snapshot
+        run: |
+          python3 - <<'PY'
+          import json,xml.etree.ElementTree as ET
+          ET.parse('monitor/board.svg')
+          d=json.load(open('monitor/latest.json'))
+          assert len(set(m['id'] for m in d['games']))==len(d['games'])
+          assert all(m['current'][k]>1 for m in d['games'] for k in m['current'] if k not in ('line','total'))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- monitor
+          git commit -m 'Record pre-match prices and refresh monitor'
+          git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
+          python3 - <<'PY'
+          import json
+          d=json.load(open('monitor/latest.json'))
+          assert len(d['errors'])<d['requests'], 'All feeds unavailable. Board marked as unavailable.'
+          PY
