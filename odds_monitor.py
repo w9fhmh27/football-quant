@@ -57,17 +57,24 @@ def fetch(key):
             with urllib.request.urlopen(url,timeout=7) as resp:
                 data=json.load(resp)
             if not isinstance(data.get('events'),list): raise ValueError('No events array')
-            found=[]
+            found=[];skipped=0
             for e in data['events']:
+                if not e or not e.get('competitions'):
+                    skipped+=1;continue
                 c=e['competitions'][0]; ts=parse(c['date'])
                 if not now<ts<=end or c['status']['type']['state']!='pre': continue
                 if any(x in c['status']['type']['name'] for x in ('CANCEL','POSTPON','SUSPEND')): continue
                 t={v['homeAway']:v['team'] for v in c['competitors']}
                 m=dict(id=str(e['id']),league=league,kick=c['date'],home=t['home']['displayName'],away=t['away']['displayName'],
                        home_id=str(t['home']['id']),away_id=str(t['away']['id']),source=url)
-                book=next((o for o in c.get('odds') or [] if str((o.get('provider') or {}).get('id'))=='100'),None)
-                found.append(dict(m,book='DraftKings',opening=prices(book,'open') if book else {},current=prices(book,'close') if book else {}))
-            return found,None
+                book=next((o for o in c.get('odds') or [] if isinstance(o,dict) and str((o.get('provider') or {}).get('id'))=='100'),None)
+                try:
+                    opening=prices(book,'open') if book else {}
+                    current=prices(book,'close') if book else {}
+                except (TypeError,ValueError,AttributeError):
+                    opening={};current={};skipped+=1
+                found.append(dict(m,book='DraftKings',opening=opening,current=current))
+            return found,(f'{LG[league]} {date} 数据不全 {skipped} 场' if skipped else None)
         except Exception as exc: err=type(exc).__name__+' '+str(exc)[:85]
     return [],f'{LG[league]} {date} {err}'
 
@@ -111,6 +118,7 @@ def observe():
     for m in rows:
         k=m['id']; p=prev.get(k,{})
         if any(p.get(x)!=m[x] for x in ('home_id','away_id','book','kick')): p={}
+        if not all(k in p.get('current',{}) for k in 'hda'): p={}
         m['last']=p.get('asof');m['prior']=p.get('current',{})
         m['moves']=compare(m['prior'],m['current']);m['alert']=any(d['flag'] for d in m['moves'])
         m['vs_open']=compare(m['opening'],m['current'])
@@ -217,7 +225,7 @@ def publish(s,state):
            f"[刷新记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/odds.yml) · [盘口表格](prices.csv) · [历史快照](history) · [最新数据](latest.json)",'']
     lines+=top_summary(s)
     export_decisions(s)
-    if err: lines.extend([f'> ⚠️ {len(err)} / {s["requests"]} 个联赛日期请求失败，以下仅显示本轮成功返回的报价。',''])
+    if err: lines.extend([f'> ⚠️ {len(err)} / {s["requests"]} 个联赛日期请求异常，以下仅显示本轮成功返回的报价。',''])
     if not fresh: lines.extend(['> 本轮无可用报价。暂无报价不代表没有比赛。',''])
     lines+=['![本轮赛前盘口概览](board.svg)','',f"共 {len(rows)} 场赛程，{len(fresh)} 场有报价。概览最多展示 6 场，下方按日本开球时间排列。",'']
     alerts=[m for m in rows if m['alert']]
@@ -238,7 +246,7 @@ def publish(s,state):
                     '**比上次**　'+((stamp(m['last'])+'　'+(changes(m['moves']) or '可比项无变化')) if m['last'] else '首次采集，尚无对照')]
         lines+=['',f"[ESPN 赛事](https://www.espn.com/soccer/match/_/gameId/{m['id']}) · {m['id']}",'','</details>','']
     lines+=['## 最近变化','']
-    if not highlights: lines+=['还没有观测到变化。首次采集只建立基线。','']
+    if not highlights: lines+=['自记录开始，尚无需要列出的价格变化。','']
     for h in highlights[:12]: lines.append('- '+stamp(h['time'])+'　'+('🟠 ' if h['alert'] else '')+h['game']+'　'+h['change'])
     lines+=['','[最近 200 条变化](changes.json)','', '## 采集说明','',
             '- 数据来自 ESPN 展示的 DraftKings 赛前报价。仅代表这一家，时间为抓取时间，来源可能延迟。初盘取来源提供的 open，当前为赛前最新可见报价。',
