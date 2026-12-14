@@ -43,6 +43,8 @@ def valid(m):
 
 matches, teams, events, leagues = {}, {}, {}, {}
 aliases=defaultdict(set)
+exact=defaultdict(set)
+local=defaultdict(set)
 issues=[]
 
 def alias(lg,n,tid):
@@ -59,7 +61,11 @@ for ix,p in enumerate(sorted(Path('history').glob('*/*.json.gz')),1):
         m=json.loads(body)
         if kind=='fixture':
             valid(m); matches[mid]=dict(m,source='archive')
-            for side in ('home','away'): alias(m['league'],m[side+'_name'],m[side+'_team_id'])
+            for side in ('home','away'):
+                name=m[side+'_name']; tid=m[side+'_team_id']
+                alias(m['league'],name,tid)
+                exact[m['league'],m['season'],name.strip().casefold()].add(tid)
+                local[m['league'],name.strip().casefold()].add(tid)
         elif kind=='event' and mid: events[m['event_id']]=(mid,m)
         elif kind=='league': leagues[m['code']]=m['name']
         else:
@@ -71,7 +77,9 @@ old={mid for mid,m in matches.items() if done(m)}
 index={key(m):mid for mid,m in matches.items()}
 assert len(index)==len(matches)
 
-def team(lg,name):
+def team(lg,name,y):
+    for candidates in (exact[lg,y,name.strip().casefold()],local[lg,name.strip().casefold()]):
+        if len(candidates)==1: return next(iter(candidates))
     ids=aliases.get(('eng' if lg in ('E0','E1') else lg,name.strip().casefold()),set())
     if len(ids)==1: return next(iter(ids))
     if ids: raise ValueError('ambiguous team '+name)
@@ -124,7 +132,7 @@ with ThreadPoolExecutor(3) as pool:
             if not r.get('Date') or not r.get('FTR'): continue
             assert r['Div']==lg
             date=datetime.strptime(r['Date'],'%d/%m/%Y').date().isoformat()
-            try: h,a=[team(lg,r[k]) for k in ('HomeTeam','AwayTeam')]
+            try: h,a=[team(lg,r[k],y) for k in ('HomeTeam','AwayTeam')]
             except ValueError as e:
                 issues.append([lg,date,str(e)]); continue
             k=lg,date,h,a
@@ -150,6 +158,9 @@ with ThreadPoolExecutor(3) as pool:
         print('CSV',lg,y,count,flush=True)
 assert all(f['matched']>0 for f in files), 'An entire season is missing'
 print('Issues',len(issues),issues[:8],flush=True)
+print('Review',Counter(str(row[2]) for row in issues if len(row)==3))
+assert not issues, 'Resolve ambiguous records before saving'
+assert sum(f['matched'] for f in files if f['season']=='2122')>=3280
 
 # Supplement archived event IDs only. Do not match by guessed team names.
 def summary(pair):
@@ -214,6 +225,8 @@ for mid,d in sorted(details.items()):
 
 finished=sorted([m for m in matches.values() if done(m)],key=lambda m:(m['match_date'],m['match_id']))
 pending=sorted([m for m in matches.values() if not done(m)],key=key)
+print('Unconfirmed',[(m['league'],m['match_date'],m['home_name'],m['away_name']) for m in pending],flush=True)
+print('Detail fields',list(next(iter(details.values()),{}).get('statistics',{}).get('home',{})),flush=True)
 assert len({key(m) for m in finished})==len(finished)
 assert old.issubset({m['match_id'] for m in finished}) and len(finished)>17000
 assert all(m['home_team_id'] in teams and m['away_team_id'] in teams for m in finished)
