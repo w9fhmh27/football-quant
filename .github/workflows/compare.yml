@@ -31,11 +31,11 @@ jobs:
                   if kind not in ('squad','ranking','player','injury','quote','schedule','team','alias'):continue
                   m=json.loads(b)
                   if kind not in samples:
-                      print('FIELD',kind,e,mid,list(m.keys())[:28],str(m)[:180]);samples.add(kind)
+                      print('FIELD',kind,e,mid,list(m.keys())[:28] if isinstance(m,dict) else type(m).__name__,str(m)[:180]);samples.add(kind)
                   reg[kind][e]=m
-                  if kind=='quote' and mid:book[mid,provider].add(m['snapshot_type'])
+                  if kind=='quote' and mid:book[mid,provider].add(m.get('snapshot_type') if isinstance(m,dict) else stamp)
           for lg,ids in sorted(teams.items()):
-              def team(k,m):return m.get('team_id') or k.split('|')[0]
+              def team(k,m):return (m.get('team_id') if isinstance(m,dict) else None) or k.split('|')[0]
               def scope(cat):return {team(k,m) for k,m in reg[cat].items()}&ids
               ev=events[lg];xi=[t for d in ev for t in d['teams'] if t['complete']];players={p['id'] for t in xi for p in t['players']};starts={p['id'] for t in xi for p in t['players'] if p['starter']}
               ag=[m for k,m in reg['player'].items() if team(k,m) in ids];quotes=collections.Counter(k for (k,src),distinct in book.items() if k in lm[lg] and len(distinct)>=2)
