@@ -430,21 +430,26 @@ def export_web(s):
                            best_odds=mb.get('best_odds'),best_books=mb.get('best_books'),
                            books=mb.get('books') or [],trend=mb.get('trend') or {},series=series) if mb else None,
         ))
-    payload=dict(asof=s['asof'],expires=s['expires'],version=s.get('decision_version'),
-                 cutoff_hour_cn=19,multibook_meta=s.get('multibook_meta') or {},performance=perf,
-                 cn=cn,games=games)
-    # Freeze daily pre-cutoff snapshot around 18:40-19:05 Beijing Time (UTC+8) for honest post-match review
+    # Freeze daily pre-cutoff snapshot: Mon-Fri 21:30 BJT (freeze 21:10-21:35), Sat-Sun 22:30 BJT (freeze 22:10-22:35)
     cn_now=parse(s['asof']).astimezone(timezone(timedelta(hours=8)))
-    cutoffs=load(ROOT/'cutoff_1900.json',{})
+    is_weekend=cn_now.weekday()>=5
+    cut_h,cut_m=(22,30) if is_weekend else (21,30)
+    cut_label=f'{cut_h:02d}:{cut_m:02d}'
+    payload=dict(asof=s['asof'],expires=s['expires'],version=s.get('decision_version'),
+                 cutoff_time_cn=cut_label,multibook_meta=s.get('multibook_meta') or {},performance=perf,
+                 cn=cn,games=games)
+    cutoffs=load(ROOT/'cutoff_daily.json',{})
     cn_day=cn_now.date().isoformat()
-    if (cn_now.hour==18 and cn_now.minute>=40) or (cn_now.hour==19 and cn_now.minute<=5):
+    now_mins=cn_now.hour*60+cn_now.minute
+    cut_mins=cut_h*60+cut_m
+    if cut_mins-20<=now_mins<=cut_mins+5:
         day_utc=parse(s['asof']).date().isoformat()
         today_games=[g for g in games if g['kick'][:10]==day_utc]
-        cutoffs[cn_day]=dict(asof=s['asof'],games=today_games)
+        cutoffs[cn_day]=dict(asof=s['asof'],cutoff=cut_label,games=today_games)
         for old_k in sorted(cutoffs)[:-30]: del cutoffs[old_k]
-        (ROOT/'cutoff_1900.json').write_text(encode(cutoffs)+'\n',encoding='utf-8')
+        (ROOT/'cutoff_daily.json').write_text(encode(cutoffs)+'\n',encoding='utf-8')
     if cn_day in cutoffs:
-        payload['cutoff_today']=dict(day=cn_day,asof=cutoffs[cn_day]['asof'],count=len(cutoffs[cn_day]['games']))
+        payload['cutoff_today']=dict(day=cn_day,cutoff=cutoffs[cn_day].get('cutoff',cut_label),asof=cutoffs[cn_day]['asof'],count=len(cutoffs[cn_day]['games']))
     raw=encode(payload)
     (docs/'data.json').write_text(raw+'\n',encoding='utf-8')
     (docs/'data.js').write_text('window.__FQ_DATA__='+raw+';\n',encoding='utf-8')

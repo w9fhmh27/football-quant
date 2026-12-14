@@ -1,7 +1,7 @@
 name: Football odds and decisions
 on:
   schedule:
-    - cron: '2,12,22,32,42,52 * * * *' # Every 10 min (offset from :00/:30 peak; includes 18:52 BJT pre-19:00 cutoff)
+    - cron: '2,12,22,32,42,52 * * * *' # Every 10 min (hits 21:22 Mon-Fri & 22:22 Sat-Sun BJT before daily cutoff)
   workflow_dispatch:
   push:
     branches: [main]
