@@ -67,5 +67,72 @@ class Checks(unittest.TestCase):
         self.assertIn('probs',d)
         self.assertLess(abs(d['probs'][1]-d['market'][1]),0.025)
         self.assertIsNone(d['pick'])
+    def test_multibook_parsing_matching_and_trend(self):
+        import multibook as mb
+        raw=[{
+            'id':'ev1','home_team':'FC Bayern München','away_team':'Werder Bremen',
+            'commence_time':'2026-12-19T19:30:00Z',
+            'bookmakers':[
+                {'key':'pinnacle','title':'Pinnacle','markets':[{'key':'h2h','outcomes':[
+                    {'name':'FC Bayern München','price':1.50},{'name':'Draw','price':4.60},{'name':'Werder Bremen','price':6.50}]}]},
+                {'key':'betfair_ex_eu','title':'Betfair','markets':[{'key':'h2h','outcomes':[
+                    {'name':'FC Bayern München','price':1.52},{'name':'Draw','price':4.55},{'name':'Werder Bremen','price':6.40}]}]},
+                {'key':'onexbet','title':'1xBet','markets':[{'key':'h2h','outcomes':[
+                    {'name':'FC Bayern München','price':1.51},{'name':'Draw','price':4.50},{'name':'Werder Bremen','price':6.30}]}]},
+            ]
+        }]
+        events=mb.parse_odds_api_events(raw)
+        self.assertEqual(len(events),1)
+        g=dict(id='g1',league='ger.1',home='Bayern Munich',away='Werder Bremen',kick='2026-12-19T19:30:00Z',
+               current=dict(h=1.55,d=4.40,a=6.00))
+        hit=mb.match_event_to_game(g,events)
+        self.assertIsNotNone(hit)
+        s=mb.summarize_books(hit['books'],dk_current=g['current'])
+        self.assertEqual(s['book_count'],4)
+        self.assertEqual(s['sharp_source'],'Pinnacle')
+        self.assertTrue(s['has_sharp'])
+        # Simulate +4pp coordinated cross-book steam toward home
+        prior=[{'t':'2026-12-19T12:00:00+00:00','kick':g['kick'],'book_count':4,
+                'sharp_probs':[s['sharp_probs'][0]-0.04,s['sharp_probs'][1]+0.02,s['sharp_probs'][2]+0.02],
+                'probs_map':{k:[v[0]-0.04,v[1]+0.02,v[2]+0.02] for k,v in s['_probs_map'].items()}}]
+        tr=mb.compute_trend(prior,s,parse('2026-12-19T16:00:00Z'),dk_current=g['current'])
+        self.assertEqual(tr['tag'],'尖峰联动拉升')
+        self.assertEqual(tr['lead_side'],0)
+        self.assertEqual(tr['breadth_agree'],4)
+        # Overheated >= +8pp
+        prior_hot=[{'t':'2026-12-19T12:00:00+00:00','kick':g['kick'],'book_count':4,
+                    'sharp_probs':[s['sharp_probs'][0]-0.09,s['sharp_probs'][1]+0.05,s['sharp_probs'][2]+0.04],
+                    'probs_map':{k:[v[0]-0.09,v[1]+0.05,v[2]+0.04] for k,v in s['_probs_map'].items()}}]
+        tr_hot=mb.compute_trend(prior_hot,s,parse('2026-12-19T16:00:00Z'),dk_current=g['current'])
+        self.assertEqual(tr_hot['tag'],'过热警示')
+        # Budget-aware refresh policy
+        now=parse('2026-12-19T12:00:00Z')
+        self.assertFalse(mb.should_refresh_league('eng.1',[g],None,now))
+        self.assertTrue(mb.should_refresh_league('ger.1',[g],None,now,horizon_hours=72))
+        recent_cache={'fetched_at':'2026-12-19T11:30:00+00:00'}
+        self.assertFalse(mb.should_refresh_league('ger.1',[g],recent_cache,now,ttl_minutes=180,near_ttl_minutes=60))
+        near_now=parse('2026-12-19T15:00:00Z')  # 4.5h before kickoff -> 60m TTL
+        self.assertTrue(mb.should_refresh_league('ger.1',[g],{'fetched_at':'2026-12-19T13:50:00+00:00'},near_now,ttl_minutes=180,near_ttl_minutes=60))
+    def test_sharp_anchor_clv_and_version_split(self):
+        e=Engine({})
+        m=dict(self.g,home_id='105',away_id='3263',league='ita.1',last='2026-12-14T03:30:00+00:00',
+               opening=dict(h=1.80,d=3.75,a=3.95),current=dict(h=1.80,d=3.75,a=3.95),
+               multibook=dict(book_count=5,has_sharp=True,sharp_source='Pinnacle',
+                              sharp_probs=[0.56,0.24,0.20],consensus=[0.55,0.25,0.20],
+                              dispersion=[0.02,0.01,0.01],trend=dict(tag='尖峰联动拉升',lead_side=0,lead_delta=0.04)))
+        d=e.evaluate(m,parse(self.t))
+        self.assertEqual(d['market_source'],'Pinnacle')
+        self.assertEqual(tuple(d['market']),(0.56,0.24,0.20))
+        # Verify CLV refresh does not mutate locked decision/asof
+        ledger={}
+        record(ledger,self.g,self.t)
+        later=copy.deepcopy(self.g);later['decision']['pick']=None
+        later['multibook']={'sharp_probs':[0.55,0.25,0.20],'sharp_source':'Pinnacle'}
+        record(ledger,later,'2026-12-14T05:00:00Z')
+        self.assertEqual(ledger['101']['asof'],self.t)
+        self.assertEqual(ledger['101']['closing_probs'],[0.55,0.25,0.20])
+        s,_=totals(ledger,{})
+        self.assertAlmostEqual(s['clv'],2.0*0.55-1.0,places=5)
+        self.assertIn('1.2',s['by_version'])
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -57,30 +57,55 @@ def record(ledger,m,asof):
     key=m['id'];old=ledger.get(key);d=m['decision']
     if old and (old['kick']!=m['kick'] or old['home_id']!=m['home_id'] or old['away_id']!=m['away_id']):
         old=None
-    if old and (old['decision']['pick'] is not None or ('probs' in old['decision'] and 'probs' not in d)):return
+    if old and old['decision']['pick'] is not None:
+        # Never mutate locked decision/asof/odds; only refresh latest pre-match reference for CLV.
+        mb=m.get('multibook') or {}
+        closing=mb.get('sharp_probs') or d.get('market')
+        if closing:
+            old['closing_probs']=list(closing)
+            old['closing_source']=mb.get('sharp_source') or d.get('market_source') or m.get('book')
+        return
+    if old and ('probs' in old['decision'] and 'probs' not in d):return
     item={k:m[k] for k in ('id','home','away','kick','league','home_id','away_id','book','decision','current','opening')}
     item.update(asof=asof,teams=m.get('teams'),version=V)
+    mb=m.get('multibook') or {}
+    if mb.get('sharp_probs'):
+        item['closing_probs']=list(mb['sharp_probs'])
+        item['closing_source']=mb.get('sharp_source')
     ledger[key]=item
 
 def totals(ledger,res):
-    sample=[]; picks=[]; summaries=[]
+    sample=[]; picks=[]; clvs=[]; summaries=[]; by_ver={}
     for key,r in sorted(ledger.items(),key=lambda p:p[1]['kick'],reverse=True):
         d=r['decision'];z=res.get(key,{});j=d['pick'];bet=j is not None
+        ver=str(r.get('version') or '1.0')
+        vb=by_ver.setdefault(ver,dict(sample=[],picks=[],clvs=[],tracked=0,locked=0))
+        vb['tracked']+=1
+        if bet and key not in res: vb['locked']+=1
+        if bet and r.get('closing_probs') and len(r['closing_probs'])==3:
+            c_val=d['odds'][j]*r['closing_probs'][j]-1
+            clvs.append(c_val); vb['clvs'].append(c_val)
         ret=None; score='待赛果';hit=None
         if 'void' in z:score='作废'
         if 'outcome' in z:
             i=z['outcome'];score='%d–%d'%tuple(z['score'])
             if 'probs' in d:
                 def brier(q):return sum((x-int(k==i))**2 for k,x in enumerate(q))
-                hit=int(d['likely']==i);sample.append((hit,brier(d['probs']),brier(d['market'])))
+                hit=int(d['likely']==i);t_row=(hit,brier(d['probs']),brier(d['market']))
+                sample.append(t_row); vb['sample'].append(t_row)
             if bet:
-                ret=d['odds'][j]*(i==j)-1;picks.append(ret)
+                ret=d['odds'][j]*(i==j)-1;picks.append(ret); vb['picks'].append(ret)
         summaries.append([key,fmt(r['kick']),NAMES.get(r['home'],r['home'])+' vs '+NAMES.get(r['away'],r['away']),fmt(r['asof']),OUT[d['likely']] if 'likely' in d else '—',
                           OUT[j] if bet else d['status'],d['odds'][j] if bet else '',score,'' if ret is None else f'{ret:+.3f}'])
-    n=len(sample);p=len(picks)
-    return dict(scored=n,hit=sum(t[0] for t in sample)/n if n else None,brier=sum(t[1] for t in sample)/n if n else None,
-                market=sum(t[2] for t in sample)/n if n else None,settled=p,profit=sum(picks),wins=sum(x>0 for x in picks),
-                roi=sum(picks)/p if p else None,tracked=len(ledger),locked=sum(r['decision']['pick'] is not None and k not in res for k,r in ledger.items())),summaries
+    def pack(s_list,p_list,c_list,tracked,locked):
+        n=len(s_list);p=len(p_list)
+        return dict(scored=n,hit=sum(t[0] for t in s_list)/n if n else None,brier=sum(t[1] for t in s_list)/n if n else None,
+                    market=sum(t[2] for t in s_list)/n if n else None,settled=p,profit=sum(p_list),wins=sum(x>0 for x in p_list),
+                    roi=sum(p_list)/p if p else None,clv=round(sum(c_list)/len(c_list),5) if c_list else None,
+                    clv_n=len(c_list),tracked=tracked,locked=locked)
+    out=pack(sample,picks,clvs,len(ledger),sum(r['decision']['pick'] is not None and k not in res for k,r in ledger.items()))
+    out['by_version']={v:pack(b['sample'],b['picks'],b['clvs'],b['tracked'],b['locked']) for v,b in sorted(by_ver.items())}
+    return out,summaries
 
 def review(s,ledger,res,errors):
     stats,rows=totals(ledger,res);s['performance']=stats
@@ -96,6 +121,16 @@ def review(s,ledger,res,errors):
     if stats['settled']:
         lines+=['',f"模拟结算 {stats['settled']} 场，命中 {stats['wins']}，净收益 {stats['profit']:+.2f} 单位，收益率 {stats['roi']:+.1%}。"]
     else:lines+=['','尚无已结算的模拟选择，收益率暂不可用。']
+    if stats.get('clv') is not None:
+        lines+=['',f"已跟踪收盘价价值（CLV，共 {stats['clv_n']} 场锁定单）：均值 **{stats['clv']:+.2%}**（>0 表示锁定时拿到了优于临场基准的价格）。"]
+    if len(stats.get('by_version') or {})>1:
+        lines+=['','### 按模型版本分账','','| 版本 | 跟踪 | 待结算 | 已结算 | 命中率 | 模型 Brier | 市场 Brier | 净收益 | CLV |','|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+        for ver,vs in sorted(stats['by_version'].items()):
+            hit_s='—' if vs['hit'] is None else f"{vs['hit']:.1%}"
+            br_s='—' if vs['brier'] is None else f"{vs['brier']:.4f}"
+            mk_s='—' if vs['market'] is None else f"{vs['market']:.4f}"
+            clv_s='—' if vs['clv'] is None else f"{vs['clv']:+.2%}"
+            lines.append(f"| v{ver} | {vs['tracked']} | {vs['locked']} | {vs['settled']} | {hit_s} | {br_s} | {mk_s} | {vs['profit']:+.2f} | {clv_s} |")
     lines+=['','每次模拟选择按 1 单位等额记账，命中净额为十进制赔率减一，未中记负一。仅采用 ESPN 确认的常规时间完赛结果。取消、确认改期或失效记录不计入收益。','',
             '| 开球 | 比赛 | 模拟选择 | 比分 | 净额 |','|---|---|---|---|---:|']
     for row in rows[:80]: lines.append(f'| {row[1]} | {row[2]} | {row[5]} {row[6]} | {row[7]} | {row[8]} |')

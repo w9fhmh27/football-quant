@@ -13,7 +13,7 @@ from layer2_model.ml_fusion import MultinomialMetaLearner, extract_feature_vecto
 
 CODES=dict(zip('eng.1 eng.2 esp.1 ita.1 ger.1 fra.1 ned.1 por.1 bel.1'.split(),'E0 E1 SP1 I1 D1 F1 N1 P1 B1'.split()))
 OUT=['主胜','平局','客胜']
-V='1.1'
+V='1.2'
 MIN_EV=.05
 MAX_REVERSE=.02
 # Verified by fixture, league, home/away order and team names.
@@ -124,6 +124,13 @@ class Engine:
         prob=dc.predict_full_markets(h,a); features=elo.get_features(h,a,date)
         pm=power_devig(*prices);p0=power_devig(*opening);s=compute_steam_move(opening,prices)
         shift=[s['delta_'+k] for k in 'hda']
+        mb=g.get('multibook') or {}
+        if mb.get('sharp_probs') and (mb.get('has_sharp') or mb.get('book_count',0)>=2):
+            pm_ref=tuple(mb['sharp_probs'])
+            mkt_source=mb.get('sharp_source','多庄共识')
+        else:
+            pm_ref=pm
+            mkt_source=g.get('book','DraftKings')
         def vector(market,odds,steam):
             return extract_feature_vector(p_mkt=market,p_dc=prob['1x2'],p_elo=elo.predict_probs(h,a,date),
                 ah_line=odds.get('line'),ah_home=odds.get('sh'),ah_away=odds.get('sa'),
@@ -131,11 +138,15 @@ class Engine:
                 fallback_ou25_prob=prob['over_2_5'],xg_net_diff=features['xg_net_diff'],
                 rest_diff=features['rest_diff'],ppg_diff=features['ppg_diff'],
                 steam_deltas=shift if steam else None,include_steam=steam)
-        pa=self.base.predict_probs(vector(pm,q,False))
-        pb=self.steam.predict_probs(vector(pm,q,True) if self.steam.market_offset else vector(p0,o,True))
+        pa=self.base.predict_probs(vector(pm_ref,q,False))
+        pb=self.steam.predict_probs(vector(pm_ref,q,True) if self.steam.market_offset else vector(p0,o,True))
         d=assess(pa,pb,prices,shift)
-        d.update(market=pm,opening_market=p0,dc=prob['1x2'],elo=elo.predict_probs(h,a,date),through=through,
-                 samples=[seen[h],seen[a]],form_diff=features['ppg_diff'],rest=features['rest_diff'],xg=features['xg_net_diff'])
+        trend=mb.get('trend') or {}
+        if d['pick'] is not None and trend.get('tag')=='过热警示' and trend.get('lead_side')==d['pick']:
+            d.update(status='观望',pick=None,reason='尖峰资金单边拉升超 8 个百分点，防过热追涨')
+        d.update(market=pm_ref,dk_market=pm,market_source=mkt_source,opening_market=p0,dc=prob['1x2'],
+                 elo=elo.predict_probs(h,a,date),through=through,samples=[seen[h],seen[a]],
+                 form_diff=features['ppg_diff'],rest=features['rest_diff'],xg=features['xg_net_diff'])
         if not g.get('last') or (now-parse(g['last'])).total_seconds()>5400:
             d.update(status='观望',pick=None,reason='等待连续两次有效采集')
         return d

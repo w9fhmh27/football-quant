@@ -132,6 +132,7 @@ from championship import NAMES as ENGLISH_NAMES, refresh
 NAMES.update(ENGLISH_NAMES)
 NAMES.update({"Frosinone":"弗罗西诺内","Lazio":"拉齐奥","Telstar":"特尔斯达","Willem II":"威廉二世","Bayern Munich":"拜仁","Werder Bremen":"不来梅","Lecce":"莱切","Internazionale":"国际米兰","Antwerp":"安特卫普","OH Leuven":"勒芬","Brentford":"布伦特福德","Newcastle United":"纽卡斯尔","Sevilla":"塞维利亚","Racing Santander":"桑坦德","Sassuolo":"萨索洛","Parma":"帕尔马","SV Elversberg":"埃弗斯堡","Hamburg SV":"汉堡","Mainz":"美因茨","FC Cologne":"科隆","FC Augsburg":"奥格斯堡","SC Paderborn 07":"帕德博恩","Bayer Leverkusen":"勒沃库森","Eintracht Frankfurt":"法兰克福","AFC Bournemouth":"伯恩茅斯","Coventry City":"考文垂","Waasland-Beveren":"贝弗伦","KV Mechelen":"梅赫伦","Manchester City":"曼城","Leeds United":"利兹联","Fulham":"富勒姆","Valencia":"巴伦西亚","Excelsior":"精英","AZ Alkmaar":"阿尔克马尔","AC Milan":"AC米兰","Como":"科莫","Cercle Brugge KSV":"色格拉布鲁日","Zulte-Waregem":"聚尔特瓦雷赫姆","Liverpool":"利物浦","Osasuna":"奥萨苏纳","Villarreal":"比利亚雷亚尔","RB Leipzig":"莱比锡","Borussia Dortmund":"多特蒙德","Fortuna Sittard":"锡塔德幸运","Sparta Rotterdam":"鹿特丹斯巴达","Alverca":"阿尔韦卡","Gil Vicente":"吉维森特","AS Roma":"罗马","Lommel SK":"洛默尔","RAAL La Louvière":"拉卢维耶","Royal Charleroi SC":"沙勒罗瓦","Racing Genk":"亨克","FC Utrecht":"乌德勒支","Heerenveen":"海伦芬","Barcelona":"巴萨","Real Sociedad":"皇家社会","Arouca":"阿罗卡","Casa Pia":"卡萨皮亚","NEC Nijmegen":"奈梅亨","ADO Den Haag":"海牙","Fiorentina":"佛罗伦萨","Bologna":"博洛尼亚","Standard Liege":"标准列日","Anderlecht":"安德莱赫特","Rayo Vallecano":"巴列卡诺","Málaga":"马拉加","SC Cambuur":"坎布尔","FC Groningen":"格罗宁根","Feyenoord Rotterdam":"费耶诺德","FC Twente":"特温特","Torino":"都灵","Cagliari":"卡利亚里","Venezia":"威尼斯","Sunderland":"桑德兰","Crystal Palace":"水晶宫","Brighton & Hove Albion":"布赖顿","Ipswich Town":"伊普斯","Nottingham Forest":"诺丁汉森林","Everton":"埃弗顿","SC Freiburg":"弗赖堡","VfB Stuttgart":"斯图加特","Sint-Truidense":"圣图尔登","KV Kortrijk":"科特赖克","Atlético Madrid":"马竞","C.D. Nacional":"马德拉国民","Moreirense":"莫雷拉","Go Ahead Eagles":"前进之鹰","Ajax Amsterdam":"阿贾克斯","Arsenal":"阿森纳","Manchester United":"曼联","1. FC Union Berlin":"柏林联合","TSG Hoffenheim":"霍芬海姆","Udinese":"乌迪内斯","Union St.-Gilloise":"圣吉罗斯","Club Brugge":"布鲁日","Getafe":"赫塔费","Levante":"莱万特","Alavés":"阿拉维斯","Elche":"埃尔切","Estrela":"阿马多拉","Maritimo":"马里迪莫","KVC Westerlo":"韦斯特洛","KAA Gent":"根特","Schalke 04":"沙尔克04","Borussia Mönchengladbach":"门兴","PSV Eindhoven":"埃因霍温","PEC Zwolle":"兹沃勒","Napoli":"那不勒斯","Deportivo":"拉科鲁尼亚","Real Madrid":"皇马","Santa Clara":"圣克拉拉","Vitória de Guimaraes":"吉马良斯"})
 from decision import OUT
+from multibook import enrich as enrich_multibook
 from review import run as make_decisions
 
 NAMES.update({"Chelsea":"切尔西","West Ham United":"西汉姆联","Aston Villa":"阿斯顿维拉","Wolverhampton Wanderers":"狼队","Leicester City":"莱斯特城","Paris Saint-Germain":"巴黎圣日耳曼","Marseille":"马赛","Lyon":"里昂","Lille":"里尔","Strasbourg":"斯特拉斯堡","Nice":"尼斯","Toulouse":"图卢兹","Rennes":"雷恩","Lorient":"洛里昂","Lens":"朗斯","Angers":"昂热","Nantes":"南特","Brest":"布雷斯特","Paris FC":"巴黎FC","Bordeaux":"波尔多","AJ Auxerre":"欧塞尔","Le Havre AC":"勒阿弗尔","Metz":"梅斯","Saint-Etienne":"圣埃蒂安","Real Betis":"贝蒂斯","Athletic Club":"毕尔巴鄂","Mallorca":"马略卡","Girona":"赫罗纳","Sporting CP":"葡萄牙体育","FC Porto":"波尔图","Rio Ave":"里奥阿维","FC Famalicao":"法马利康","Famalicao":"法马利康","Vitória SC":"吉马良斯","VfL Wolfsburg":"沃尔夫斯堡","Werder Bremen":"不来梅","1. FC Heidenheim 1846":"海登海姆","St. Pauli":"圣保利","Eintracht Frankfurt":"法兰克福","AFC Ajax":"阿贾克斯","Inter Milan":"国际米兰","Inter":"国际米兰","Monaco":"摩纳哥","FC Barcelona":"巴塞罗那","Tottenham":"热刺","FC Bayern München":"拜仁","ACF Fiorentina":"佛罗伦萨","Roma":"罗马","Juventus":"尤文图斯","Manchester United":"曼联"})
@@ -168,6 +169,7 @@ def daily(s):
         alias={'曼彻斯特城':'曼城','曼彻斯特联':'曼联','诺丁汉':'诺丁汉森林','埃弗顿':'埃弗顿','纽卡斯尔联':'纽卡斯尔','纽卡':'纽卡斯尔','莱切城':'莱斯特城','狼队':'狼队','亚特兰':'亚特兰大','国米':'国际米兰','尤文':'尤文图斯','皇马':'皇家马德里','巴萨':'巴塞罗那','马竞':'马德里竞技','马德里竞技':'马德里竞技','拉科':'拉科鲁尼亚','莱比锡红牛':'莱比锡','拜仁慕尼黑':'拜仁','霍芬海姆':'霍芬海姆','葡国民':'马德拉国民','维拉':'阿斯顿维拉','瓦伦西亚':'巴伦西亚','布莱顿':'布赖顿','毕尔巴鄂竞技':'毕尔巴鄂','皇家贝蒂斯':'贝蒂斯','里斯本竞技':'葡萄牙体育','多特':'多特蒙德','门兴格拉德巴赫':'门兴','热刺':'托特纳姆热刺'}
         norm=lambda x:alias.get(name(x),name(x))
         info['listed']=len(offers)
+        cn_multi=[]
         for num,o in offers.items():
             hits=[g for g in s['games'] if LG[g['league']]==o['league'] and parse(g['kick'])==parse(o['kick']) and all(norm(g[k])==norm(o[k]) for k in ('home','away'))]
             if len(hits)!=1:continue
@@ -179,7 +181,18 @@ def daily(s):
                 sp=o['sp'][j];ev=d['probs'][j]*sp-1
                 item.update(side=OUT[j],sp=sp,external=d['odds'][j],floor=d['threshold'],p=round(d['probs'][j],5),ev=round(ev,5),valid=bool(single and ev>=.05 and sp>=d['threshold'] and min(d['base'][j],d['steam'][j])*sp>1))
             info['entries'].append(item)
+            mb=g.get('multibook') or {}
+            ref_p=mb.get('sharp_probs') or d.get('market')
+            if ref_p:
+                cn_evs=[round(ref_p[i]*o['sp'][i]-1,5) for i in range(3)]
+                bj=max(range(3),key=cn_evs.__getitem__)
+                tr=mb.get('trend') or {}
+                cn_multi.append(dict(num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,
+                                     cn_sp=o['sp'],sharp_source=mb.get('sharp_source',g.get('book')),book_count=mb.get('book_count',1),
+                                     sharp_probs=list(ref_p),cn_ev=cn_evs,best_side=OUT[bj],best_ev=cn_evs[bj],
+                                     trend_tag=tr.get('tag','—'),lead_delta=tr.get('lead_delta',0.0)))
         info['ok']=True
+        (ROOT/'cn_multibook.json').write_text(encode(dict(day=day.isoformat(),asof=s['asof'],entries=cn_multi))+'\n')
         print('CN inputs',len(offers),'matched',info['matched'],'single',info['singles'],'pass',sum(m['valid'] for m in info['entries']))
     except Exception as exc:
         print('CN unavailable',type(exc).__name__);info['entries']=[]
@@ -219,6 +232,63 @@ def explain(m):
           f"该方向基础模型 {d['base'][j]:.1%}，变盘模型 {d['steam'][j]:.1%}。从开盘到本轮，去水概率变化 {100*d['shift'][j]:+.2f} 个百分点。",'',
           f"历史样本截至 {d['through']}，主队 {d['samples'][0]} 场，客队 {d['samples'][1]} 场。近六场场均积分差 {d['form_diff']:+.2f}，休息天数差 {d['rest']:+.0f} 天。",'']
     return out
+
+def multibook_summary(s):
+    meta=s.get('multibook_meta') or {}
+    games=[g for g in s['games'] if g.get('multibook')]
+    if not games: return []
+    out=['## 多家赔率对比与资金趋势','']
+    if meta.get('enabled'):
+        rem=meta.get('quota',{}).get('remaining')
+        q_str=f" · 剩余月额度 {rem}" if rem is not None else ''
+        out+=[f"已接入多庄家源（{meta.get('regions','eu')}）：{meta.get('matched_multi',0)} 场多机构对齐，{meta.get('sharp_matches',0)} 场含尖峰基准（Pinnacle/Betfair）{q_str}。[导出多庄表](multibook.csv)",'']
+    else:
+        out+=['当前未配置 `ODDS_API_KEY`，暂基于 DraftKings 单源序列追踪趋势；在 GitHub Secrets 添加 `ODDS_API_KEY` 后将自动启用 Pinnacle / Betfair 等多家实时对比。[导出多庄表](multibook.csv)','']
+    active=[g for g in games if (g['multibook'].get('trend') or {}).get('tag') not in (None,'平稳','首次建档')]
+    active.sort(key=lambda g:abs((g['multibook'].get('trend') or {}).get('lead_delta',0)),reverse=True)
+    if active:
+        out+=['| 比赛 | 基准来源 | 机构数 | 趋势信号 | 方向变动 | 同向机构 | 市场分歧 |','|---|---|---:|---|---:|---:|---:|']
+        for g in active[:15]:
+            mb=g['multibook'];tr=mb['trend'];ls=tr.get('lead_side')
+            dir_txt=(OUT[ls]+f" {100*tr['lead_delta']:+.1f}pp") if ls is not None else '—'
+            disp=max(mb.get('dispersion') or [0])*100
+            out.append(f"| {html.escape(matchup(g))} | {html.escape(mb['sharp_source'])} | {mb['book_count']} | **{tr['tag']}** | {dir_txt} | {tr['breadth_agree']}/{tr['breadth_total']} | {disp:.1f}pp |")
+        out+=['']
+    else:
+        out+=['本轮暂无显著跨庄单边趋势信号（等待多轮采集积累或盘口异动）。','']
+    return out
+
+def multibook_detail(m):
+    mb=m.get('multibook')
+    if not mb: return []
+    tr=mb.get('trend') or {}
+    ls=tr.get('lead_side')
+    dir_txt=(OUT[ls]+f" {100*tr['lead_delta']:+.2f}pp") if ls is not None else '无显著单边'
+    out=['',f"**多庄基准**　{mb['sharp_source']}（共 {mb['book_count']} 家）· 趋势 **{tr.get('tag','—')}**（{dir_txt}，同向 {tr.get('breadth_agree',0)}/{tr.get('breadth_total',mb['book_count'])}，已采样 {tr.get('samples',1)} 次）",'']
+    if mb.get('book_count',0)>=2:
+        out+=['| 机构 | 胜 / 平 / 负 | 去水概率 | 抽水 |','|---|---|---|---:|']
+        for b in mb.get('books',[])[:12]:
+            od=' / '.join(f"{x:.2f}" for x in b['odds'])
+            pr=' / '.join(f"{x:.1%}" for x in b['probs'])
+            out.append(f"| {html.escape(b['name'])} | {od} | {pr} | {b['margin']:.1f}% |")
+        best=' / '.join(f"{mb['best_odds'][i]:.2f}({mb['best_books'][i]})" for i in range(3))
+        out+=['',f"**各方向最高价**　{best}"]
+    return out
+
+def export_multibook(s):
+    with (ROOT/'multibook.csv').open('w',newline='',encoding='utf-8-sig') as f:
+        w=csv.writer(f)
+        w.writerow(['快照 JST','开赛 JST','联赛','主队','客队','机构数','尖峰基准','基准胜','基准平','基准负','共识胜','共识平','共识负','最大分歧','趋势标签','主导方向','累计变动','3h变动','同向比例','DK胜','DK平','DK负','赛事ID'])
+        for m in s['games']:
+            mb=m.get('multibook')
+            if not mb: continue
+            tr=mb.get('trend') or {};ls=tr.get('lead_side');q=m.get('current') or {}
+            sp=mb['sharp_probs'];cp=mb['consensus'];r3=tr.get('recent_3h') or [0,0,0]
+            w.writerow([stamp(s['asof']),stamp(m['kick']),LG[m['league']],name(m['home']),name(m['away']),
+                        mb['book_count'],mb['sharp_source'],*sp,*cp,round(max(mb['dispersion']),5),
+                        tr.get('tag',''),OUT[ls] if ls is not None else '',tr.get('lead_delta',0),
+                        r3[ls] if ls is not None else 0,f"{tr.get('breadth_agree',0)}/{tr.get('breadth_total',mb['book_count'])}",
+                        q.get('h',''),q.get('d',''),q.get('a',''),m['id']])
 
 def export_decisions(s):
     with (ROOT/'decisions.csv').open('w',newline='',encoding='utf-8-sig') as f:
@@ -279,7 +349,9 @@ def publish(s,state):
            f"[刷新记录](https://github.com/w9fhmh27/football-quant/actions/workflows/odds.yml) · [盘口表格](prices.csv) · [历史快照](history) · [最新数据](latest.json)",'']
     if s.get('squads_error'): lines+=['> 球员名单更新暂不可用。','']
     lines+=top_summary(s)
+    lines+=multibook_summary(s)
     export_decisions(s)
+    export_multibook(s)
     if err: lines.extend([f'> ⚠️ {len(err)} / {s["requests"]} 个联赛日期请求异常，以下仅显示本轮成功返回的报价。',''])
     if not fresh: lines.extend(['> 本轮无可用报价。暂无报价不代表没有比赛。',''])
     lines+=['![本轮赛前盘口概览](board.svg)','',f"共 {len(rows)} 场赛程，{len(fresh)} 场有报价。概览最多展示 6 场，下方按日本开球时间排列。",'']
@@ -299,6 +371,7 @@ def publish(s,state):
             for label,q in parts:lines.append(f'| {label} | {line(q)} | {total(q)} |')
             lines+=['','**比初盘**　'+(changes(m['vs_open']) or ('可比项无变化' if m['opening'] else '未提供初盘')),'',
                     '**比上次**　'+((stamp(m['last'])+'　'+(changes(m['moves']) or '可比项无变化')) if m['last'] else '首次采集，尚无对照')]
+        lines+=multibook_detail(m)
         lines+=['',f"[ESPN 赛事](https://www.espn.com/soccer/match/_/gameId/{m['id']}) · {m['id']}",'','</details>','']
     lines+=['## 最近变化','']
     if not highlights: lines+=['自记录开始，尚无需要列出的价格变化。','']
@@ -320,6 +393,7 @@ if __name__=='__main__':
     snapshot,state=observe()
     assert snapshot['requests']==8*len(LG)==72
     assert all(g['league'] in LG for g in snapshot['games'])
+    enrich_multibook(snapshot,ROOT)
     make_decisions(snapshot)
     try:refresh(now)
     except Exception as e:

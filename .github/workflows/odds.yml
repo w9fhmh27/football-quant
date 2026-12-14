@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['championship.py','odds_monitor.py','decision.py','review.py','test_decisions.py','core/**','.github/workflows/odds.yml']
+    paths: ['championship.py','multibook.py','odds_monitor.py','decision.py','review.py','test_decisions.py','core/**','.github/workflows/odds.yml']
 permissions:
   contents: write
 concurrency:
@@ -38,12 +38,15 @@ jobs:
           (cd core && python3 -B -m unittest discover -s tests -v)
           python3 -B test_decisions.py
       - name: Collect and render the board
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_TTL_MIN: ${{ vars.ODDS_API_TTL_MIN }}
         run: python3 -B odds_monitor.py
       - name: Validate and save the snapshot
         run: |
           python3 - <<'PY'
           import json,xml.etree.ElementTree as ET
-          assert all(__import__('pathlib').Path('monitor',n).is_file() for n in ('decisions.csv','review.md','performance.json','forecasts.json'))
+          assert all(__import__('pathlib').Path('monitor',n).is_file() for n in ('decisions.csv','multibook.csv','review.md','performance.json','forecasts.json'))
           ET.parse('monitor/board.svg')
           d=json.load(open('monitor/latest.json'))
           from odds_monitor import LG
