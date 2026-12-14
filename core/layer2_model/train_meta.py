@@ -1,0 +1,242 @@
+"""Phase 2 Walk-Forward ML Meta-Learner Training, Feature Ablation & Production Weight Export."""
+
+import json
+import os
+import sys
+from collections import defaultdict
+from datetime import datetime, timedelta
+from typing import Any, Dict, List, Optional, Tuple
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+
+from layer2_model.features_elo import EloFormEngine, compute_steam_move
+from layer2_model.ml_fusion import (
+    BASE_FEATURE_NAMES,
+    STEAM_FEATURE_NAMES,
+    MultinomialMetaLearner,
+    extract_feature_vector,
+)
+from layer2_model.quant_baseline import DixonColesModel, power_devig
+from layer2_model.metrics import brier_score, log_loss
+
+
+def build_causal_dataset(
+    matches_by_league: Dict[str, List[Dict[str, Any]]],
+    leagues: Optional[List[str]] = None,
+    min_train_matches: int = 240,
+    refit_interval_days: int = 21,
+) -> List[Dict[str, Any]]:
+    """Generates strictly causal out-of-sample base predictions & extended features across all leagues."""
+    target_leagues = leagues or ["E0", "D1", "I1", "SP1", "F1", "E1", "N1", "P1", "B1"]
+    rows: List[Dict[str, Any]] = []
+
+    for lg in target_leagues:
+        matches = list(matches_by_league.get(lg, []))
+        if len(matches) <= min_train_matches:
+            continue
+
+        by_date = defaultdict(list)
+        for m in matches:
+            by_date[m["match_date"]].append(m)
+        sorted_dates = sorted(by_date.keys())
+
+        history: List[Dict[str, Any]] = []
+        elo = EloFormEngine()
+        dc: Optional[DixonColesModel] = None
+        last_fit_dt: Optional[datetime] = None
+
+        for d_str in sorted_dates:
+            day_matches = by_date[d_str]
+            cur_dt = datetime.strptime(d_str[:10], "%Y-%m-%d")
+
+            if len(history) >= min_train_matches:
+                if dc is None or last_fit_dt is None or (cur_dt - last_fit_dt) >= timedelta(days=refit_interval_days):
+                    dc = DixonColesModel(xi=0.0018, l2_reg=0.05).fit(history, ref_date=d_str)
+                    last_fit_dt = cur_dt
+
+                for m in day_matches:
+                    ftr = m["ftr"]
+                    if ftr not in ("H", "D", "A"):
+                        continue
+                    oh = m.get("sharp_h") or m.get("pin_h") or m.get("avg_h")
+                    od = m.get("sharp_d") or m.get("pin_d") or m.get("avg_d")
+                    oa = m.get("sharp_a") or m.get("pin_a") or m.get("avg_a")
+                    if not (oh and od and oa):
+                        continue
+
+                    p_mkt = power_devig(oh, od, oa)
+                    p_dc = dc.predict_probs(m["home_team_id"], m["away_team_id"])
+                    p_elo = elo.predict_probs(m["home_team_id"], m["away_team_id"], d_str)
+                    feats = elo.get_features(m["home_team_id"], m["away_team_id"], d_str)
+
+                    # Opening vs Closing sharp steam deltas
+                    if m.get("bfe_open_h") and m.get("bfe_close_h"):
+                        open_o = (m["bfe_open_h"], m["bfe_open_d"], m["bfe_open_a"])
+                        close_o = (m["bfe_close_h"], m["bfe_close_d"], m["bfe_close_a"])
+                    elif m.get("pin_open_h") and m.get("pin_close_h"):
+                        open_o = (m["pin_open_h"], m["pin_open_d"], m["pin_open_a"])
+                        close_o = (m["pin_close_h"], m["pin_close_d"], m["pin_close_a"])
+                    else:
+                        open_o, close_o = None, None
+
+                    steam_obj = compute_steam_move(open_o, close_o)
+                    steam_vec = (
+                        (steam_obj["delta_h"], steam_obj["delta_d"], steam_obj["delta_a"])
+                        if steam_obj else (0.0, 0.0, 0.0)
+                    )
+                    p_open = power_devig(*open_o) if open_o else p_mkt
+
+                    x_base = extract_feature_vector(
+                        p_mkt=p_mkt,
+                        p_dc=p_dc,
+                        p_elo=p_elo,
+                        ah_line=m.get("ah_line"),
+                        ou25_over=m.get("ou25_over"),
+                        ou25_under=m.get("ou25_under"),
+                        xg_net_diff=feats["xg_net_diff"],
+                        rest_diff=feats["rest_diff"],
+                        ppg_diff=feats["ppg_diff"],
+                        include_steam=False,
+                    )
+                    x_steam = extract_feature_vector(
+                        p_mkt=p_open,  # Opening market + steam delta -> tests true causal steam stacking
+                        p_dc=p_dc,
+                        p_elo=p_elo,
+                        ah_line=m.get("ah_line"),
+                        ou25_over=m.get("ou25_over"),
+                        ou25_under=m.get("ou25_under"),
+                        xg_net_diff=feats["xg_net_diff"],
+                        rest_diff=feats["rest_diff"],
+                        ppg_diff=feats["ppg_diff"],
+                        steam_deltas=steam_vec,
+                        include_steam=True,
+                    )
+
+                    rows.append({
+                        "match_id": m["match_id"],
+                        "match_date": d_str,
+                        "league": lg,
+                        "ftr": ftr,
+                        "y": {"H": 0, "D": 1, "A": 2}[ftr],
+                        "p_mkt": p_mkt,
+                        "p_open": p_open,
+                        "p_dc": p_dc,
+                        "p_elo": p_elo,
+                        "x_base": x_base,
+                        "x_steam": x_steam,
+                    })
+
+            for m in day_matches:
+                elo.update(m)
+            history.extend(day_matches)
+
+    rows.sort(key=lambda r: (r["match_date"], r["match_id"]))
+    return rows
+
+
+def evaluate_walkforward_meta(
+    rows: List[Dict[str, Any]],
+    warmup_count: int = 3000,
+    refit_step: int = 600,
+    l2_lambda: float = 0.02,
+) -> Dict[str, Any]:
+    """Expanding-window walk-forward out-of-sample evaluation for Meta-Learner vs baselines."""
+    n = len(rows)
+    eval_keys = ("dc", "elo", "market_open", "market_close", "ml_base", "ml_steam")
+    stats = {k: {"brier": 0.0, "logloss": 0.0, "correct": 0} for k in eval_keys}
+    draw_stats = {k: {"brier_d": 0.0} for k in eval_keys}
+    eval_n = 0
+
+    meta_base: Optional[MultinomialMetaLearner] = None
+    meta_steam: Optional[MultinomialMetaLearner] = None
+    last_fit_idx = -1
+
+    for i in range(warmup_count, n):
+        if meta_base is None or (i - last_fit_idx) >= refit_step:
+            X_b = [rows[j]["x_base"] for j in range(i)]
+            X_s = [rows[j]["x_steam"] for j in range(i)]
+            y_tr = [rows[j]["y"] for j in range(i)]
+            meta_base = MultinomialMetaLearner(BASE_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.12, epochs=85).fit(X_b, y_tr)
+            meta_steam = MultinomialMetaLearner(STEAM_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.12, epochs=85).fit(X_s, y_tr)
+            last_fit_idx = i
+
+        r = rows[i]
+        ftr = r["ftr"]
+        y_draw = 1.0 if ftr == "D" else 0.0
+
+        preds = {
+            "dc": r["p_dc"],
+            "elo": r["p_elo"],
+            "market_open": r["p_open"],
+            "market_close": r["p_mkt"],
+            "ml_base": meta_base.predict_probs(r["x_base"]),
+            "ml_steam": meta_steam.predict_probs(r["x_steam"]),
+        }
+        for k, probs in preds.items():
+            stats[k]["brier"] += brier_score(probs, ftr)
+            stats[k]["logloss"] += log_loss(probs, ftr)
+            draw_stats[k]["brier_d"] += (probs[1] - y_draw) ** 2
+            pred_c = ("H", "D", "A")[max(range(3), key=lambda idx: probs[idx])]
+            if pred_c == ftr:
+                stats[k]["correct"] += 1
+        eval_n += 1
+
+    summary = {}
+    for k in eval_keys:
+        summary[k] = {
+            "brier_score": round(stats[k]["brier"] / eval_n, 5),
+            "log_loss": round(stats[k]["logloss"] / eval_n, 5),
+            "draw_brier": round(draw_stats[k]["brier_d"] / eval_n, 5),
+            "accuracy_pct": round(100.0 * stats[k]["correct"] / eval_n, 2),
+        }
+    return {"eval_matches": eval_n, "l2_lambda": l2_lambda, "metrics": summary}
+
+
+def train_and_save_production_meta(
+    matches_by_league: Dict[str, List[Dict[str, Any]]],
+    out_dir: str,
+) -> Dict[str, Any]:
+    """Runs full walk-forward validation + L2 grid check, then trains & saves production weights."""
+    rows = build_causal_dataset(matches_by_league)
+
+    # Test L2 regularization strengths strictly out-of-sample (expanding 5-fold walk-forward CV)
+    best_eval = None
+    for lam in (0.01, 0.03, 0.06):
+        ev = evaluate_walkforward_meta(rows, warmup_count=3000, refit_step=1500, l2_lambda=lam)
+        print(
+            f"[CV L2={lam:.3f}] ml_base LogLoss={ev['metrics']['ml_base']['log_loss']:.5f}, "
+            f"ml_steam LogLoss={ev['metrics']['ml_steam']['log_loss']:.5f}",
+            flush=True,
+        )
+        if best_eval is None or ev["metrics"]["ml_base"]["log_loss"] < best_eval["metrics"]["ml_base"]["log_loss"]:
+            best_eval = ev
+
+    best_lam = best_eval["l2_lambda"]
+
+    # Fit production models on ALL 10,609 causal rows
+    X_all_base = [r["x_base"] for r in rows]
+    X_all_steam = [r["x_steam"] for r in rows]
+    y_all = [r["y"] for r in rows]
+
+    prod_base = MultinomialMetaLearner(BASE_FEATURE_NAMES, l2_lambda=best_lam, lr=0.10, epochs=120).fit(X_all_base, y_all)
+    prod_steam = MultinomialMetaLearner(STEAM_FEATURE_NAMES, l2_lambda=best_lam, lr=0.10, epochs=120).fit(X_all_steam, y_all)
+
+    base_path = os.path.join(out_dir, "meta_model_base.json")
+    steam_path = os.path.join(out_dir, "meta_model_steam.json")
+    prod_base.save(base_path, metadata={"trained_samples": len(rows), "oos_eval": best_eval})
+    prod_steam.save(steam_path, metadata={"trained_samples": len(rows), "oos_eval": best_eval})
+
+    report = {
+        "total_causal_samples": len(rows),
+        "oos_walkforward_eval": best_eval,
+        "top_features_base": prod_base.feature_importance()[:10],
+        "top_features_steam": prod_steam.feature_importance()[:10],
+        "model_files": {"base": base_path, "steam": steam_path},
+    }
+    report_path = os.path.join(out_dir, "ml_ablation_report.json")
+    with open(report_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    return report

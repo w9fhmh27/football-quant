@@ -1,0 +1,10 @@
+{
+  "time_decay_xi": 0.0018,
+  "l2_reg": 0.05,
+  "market_weight": 0.85,
+  "dc_weight": 0.07,
+  "elo_weight": 0.08,
+  "max_intel_delta": 0.05,
+  "max_goals": 10,
+  "steam_alert_threshold": 0.04
+}

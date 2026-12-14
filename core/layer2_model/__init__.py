@@ -1,0 +1,1 @@
+"""Offline football prediction models."""
