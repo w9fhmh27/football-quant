@@ -1,0 +1,42 @@
+name: Compare current squads and same-book odds
+on:
+  push:
+    branches: [league-comparison]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compare current club and player coverage
+        shell: python
+        run: |
+          import gzip,json,collections,pathlib
+          from collections import defaultdict,Counter
+          root=pathlib.Path('.')
+          teams=defaultdict(set);lm=defaultdict(set);club=defaultdict(set);events=defaultdict(list)
+          for m in map(json.loads,gzip.open('foundation/matches.jsonl.gz','rt')):
+              if m['season']!='2627':continue
+              lg=m['league'];lm[lg].add(m['match_id'])
+              for s in ('home','away'):
+                  t=m[s+'_team_id'];teams[lg].add(t);club[t].add(lg)
+          for d in map(json.loads,gzip.open('foundation/events.jsonl.gz','rt')):
+              events[d['match_id'].split('_')[0]].append(d)
+          reg=defaultdict(dict);samples=set();book=defaultdict(set)
+          for p in sorted(pathlib.Path('history').glob('*/*.gz')):
+              for kind,e,provider,stamp,mid,b in json.loads(gzip.decompress(p.read_bytes()))['items']:
+                  if kind not in ('squad','ranking','player','injury','quote','schedule','team','alias'):continue
+                  m=json.loads(b)
+                  if kind not in samples:
+                      print('FIELD',kind,e,mid,list(m.keys())[:28],str(m)[:180]);samples.add(kind)
+                  reg[kind][e]=m
+                  if kind=='quote' and mid:book[mid,provider].add(m['snapshot_type'])
+          for lg,ids in sorted(teams.items()):
+              def team(k,m):return m.get('team_id') or k.split('|')[0]
+              def scope(cat):return {team(k,m) for k,m in reg[cat].items()}&ids
+              ev=events[lg];xi=[t for d in ev for t in d['teams'] if t['complete']];players={p['id'] for t in xi for p in t['players']};starts={p['id'] for t in xi for p in t['players'] if p['starter']}
+              ag=[m for k,m in reg['player'].items() if team(k,m) in ids];quotes=collections.Counter(k for (k,src),distinct in book.items() if k in lm[lg] and len(distinct)>=2)
+              print('COVER',lg,len(ids),len(scope('squad')),len(scope('ranking')),len(scope('player')),len(ag),len(xi),len({t['team_id'] for t in xi}),len(players),len(starts),len(quotes),len(lm[lg]))
