@@ -162,6 +162,38 @@ print('Review',Counter(str(row[2]) for row in issues if len(row)==3))
 assert not issues, 'Resolve ambiguous records before saving'
 assert sum(f['matched'] for f in files if f['season']=='2122')>=3280
 
+# Crosswalk from the December daily scoreboards. Validate both teams again on the detail page.
+verified = [
+    ["B1","2026-12-11","Genk","Oud-Heverlee Leuven","401878924","938","5579"],
+    ["B1","2026-12-12","Beveren","Cercle Brugge","401878921","13450","3610"],
+    ["B1","2026-12-12","Kortrijk","Lommel SK","401878923","5786","22269"],
+    ["B1","2026-12-12","Waregem","Standard","401878920","4691","559"],
+    ["B1","2026-12-13","布鲁日","Westerlo","401878918","570","606"],
+    ["B1","2026-12-13","Mechelen","圣吉尔联合","401878916","7879","5807"],
+    ["B1","2026-12-13","安德莱赫特","Charleroi","401878919","441","3616"],
+    ["D1","2026-12-11","汉堡","沙尔克04","401884704","127","133"],
+    ["D1","2026-12-12","科隆","莱比锡红牛","401884703","122","11420"],
+    ["D1","2026-12-12","帕德博恩","埃尔弗斯贝格","401884701","3307","10388"],
+    ["E1","2026-12-11","Bolton","Wrexham","401880099","358","352"],
+    ["F1","2026-12-11","欧塞尔","图卢兹","401876375","172","179"],
+    ["F1","2026-12-12","勒阿弗尔","勒芒","401876373","3236","2697"],
+    ["I1","2026-12-11","乌迪内斯","弗洛西诺内","401874775","118","4057"],
+    ["N1","2026-12-13","阿贾克斯","Cambuur","401875520","139","3736"],
+    ["N1","2026-12-13","Groningen","费耶诺德","401875518","145","142"],
+    ["P1","2026-12-11","Academico Viseu","Arouca","401885375","21607","15784"],
+    ["P1","2026-12-13","Casa Pia","Nacional","401885374","21581","3472"],
+    ["P1","2026-12-13","Moreirense","Famalicao","401885370","3696","12698"],
+    ["SP1","2026-12-11","埃尔切","塞维利亚","401882773","3751","243"],
+    ["SP1","2026-12-13","拉科鲁尼亚","毕尔巴鄂竞技","401882774","90","93"],
+]
+for lg,dt,home,away,eid,home_espn,away_espn in verified:
+    candidates=[m for m in matches.values() if (m['league'],m['match_date'],m['home_name'],m['away_name'])==(lg,dt,home,away)]
+    if not candidates: continue  # The source may already have refreshed display names.
+    assert len(candidates)==1
+    m=candidates[0];mid=m['match_id']
+    events[eid]=(mid,dict(league=lg,home_team_id=m['home_team_id'],away_team_id=m['away_team_id'],
+                          home_espn_id=home_espn,away_espn_id=away_espn,kickoff_utc=dt))
+
 # Supplement archived event IDs only. Do not match by guessed team names.
 def summary(pair):
     eid,(mid,e)=pair
@@ -245,6 +277,28 @@ write('events.jsonl.gz',[details[mid] for mid in sorted(details)])
 write('pending.jsonl.gz',pending)
 write('teams.jsonl.gz',[teams[k] for k in sorted(teams)])
 
+# Post-match snapshots are for review only. Do not join them to earlier matches.
+summary_by_team=defaultdict(list)
+for m in finished:
+    for side in ('home','away'):
+        a,b=(m['fthg'],m['ftag']) if side=='home' else (m['ftag'],m['fthg'])
+        summary_by_team[m['league'],m['season'],m[side+'_team_id']].append((m['match_date'],side,a,b))
+with (OUT/'team_seasons.csv').open('w',newline='',encoding='utf-8-sig') as f:
+    writer=csv.writer(f)
+    writer.writerow(['league','season','team_id','name','last_match','played','wins','draws','losses','goals_for','goals_against','home_games','away_games','last_5_oldest_first'])
+    for (lg,y,tid),games in sorted(summary_by_team.items()):
+        form=''.join('W' if a>b else 'L' if a<b else 'D' for _,_,a,b in games)
+        home_n=sum(s=='home' for _,s,_,_ in games)
+        writer.writerow([lg,y,tid,teams[tid]['name'],games[-1][0],len(games),form.count('W'),form.count('D'),form.count('L'),
+                         sum(r[2] for r in games),sum(r[3] for r in games),home_n,len(games)-home_n,form[-5:]])
+assert sum(map(len,summary_by_team.values()))==2*len(finished)
+with (OUT/'recent.csv').open('w',newline='',encoding='utf-8-sig') as f:
+    w=csv.writer(f); w.writerow(['date','league','home','away','home_goals','away_goals','result','home_shots','away_shots','home_starters','away_starters','venue','match_id','source'])
+    for m in reversed(finished):
+        if m['match_date']<'2026-12-11': break
+        d=details.get(m['match_id'],{}); counts_by_side={t['side']:sum(p['starter'] is True for p in t['players']) for t in d.get('teams',[])}
+        w.writerow([m[k] for k in ('match_date','league','home_name','away_name','fthg','ftag','ftr')]+[m.get('hs'),m.get('as_'),counts_by_side.get('home'),counts_by_side.get('away'),(d.get('venue') or {}).get('fullName'),m['match_id'],d.get('url',m['source'])])
+
 def count(*cols): return sum(all(m.get(k) is not None for k in cols) for m in finished)
 counts=Counter((m['league'],m['season']) for m in finished)
 xi=sum(t['complete'] for e in details.values() for t in e['teams'])
@@ -262,7 +316,7 @@ report=['# 足球预测基础数据','',NOW.astimezone(timezone(timedelta(hours=
 for lg,label in leagues.items():
     row=[label+' '+lg]+[str(counts[lg,y]) for y in YEARS]+[max(m['match_date'] for m in finished if m['league']==lg),str(sum(m['league']==lg for m in pending))]
     report.append('| '+' | '.join(row)+' |')
-report+=['','## 覆盖与限制','',f"- 双方射门和射正齐全 {summary_data['shots']:,} 场，来源提供双方 xG {summary_data['xg']:,} 场。未以模型估算冒充实测字段。",
+report+=['','[近期比赛明细](recent.csv) · [球队分赛季统计](team_seasons.csv)','', '球队统计为各赛季截至最后一场完赛的汇总，近五场从左到右由早到晚。仅供复盘，不得用赛季末汇总去预测赛季中的比赛。','', '## 覆盖与限制','',f"- 双方射门和射正齐全 {summary_data['shots']:,} 场，来源提供双方 xG {summary_data['xg']:,} 场。未以模型估算冒充实测字段。",
          f"- 平均胜平负早盘 {summary_data['opening']:,} 场，收盘 {summary_data['closing']:,} 场。早盘和收盘独立存储，收盘与赛后字段不能作为早盘输入。",
          f'- 近期 ESPN 详情 {len(details)} 场。确认的单队首发名单 {xi} 份，双方均有 11 人首发 {both} 场。替补名单不等于出场。',
          f'- [来源文件、校验值与待核查项](manifest.json) 记录 {len(issues)} 个异常。最近完赛日期不保证该日期之前每场均已返回。',
