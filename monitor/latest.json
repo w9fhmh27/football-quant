@@ -1,6 +1,6 @@
 {
-  "asof": "2026-12-14T06:32:48+00:00",
-  "expires": "2026-12-14T07:32:48+00:00",
+  "asof": "2026-12-14T06:44:25+00:00",
+  "expires": "2026-12-14T07:44:25+00:00",
   "requests": 72,
   "errors": [],
   "games": [
@@ -40,7 +40,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.8,
         "sh": 1.769,
@@ -92,6 +92,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.883,
+          4.149,
+          4.388
+        ],
+        "sharp_probs": [
+          0.53111,
+          0.241,
+          0.22789
+        ],
+        "consensus": [
+          0.53111,
+          0.241,
+          0.22789
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.8,
+          3.75,
+          3.95
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.8,
+              3.75,
+              3.95
+            ],
+            "probs": [
+              0.5311,
+              0.241,
+              0.2279
+            ],
+            "margin": 7.54
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.044,
+            -0.09625,
+            -0.09983
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_ATA",
         "I1_GENOA"
@@ -138,6 +215,12 @@
           0.24100130147368987,
           0.22789031086848435
         ],
+        "dk_market": [
+          0.5311083876578258,
+          0.24100130147368987,
+          0.22789031086848435
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.5416164710326162,
           0.2425296220953688,
@@ -199,7 +282,7 @@
         "line": -1.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.351,
         "sh": 2.0,
@@ -251,6 +334,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.395,
+          5.682,
+          9.314
+        ],
+        "sharp_probs": [
+          0.71664,
+          0.176,
+          0.10736
+        ],
+        "consensus": [
+          0.71664,
+          0.176,
+          0.10736
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.351,
+          4.8,
+          7.5
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.351,
+              4.8,
+              7.5
+            ],
+            "probs": [
+              0.7166,
+              0.176,
+              0.1074
+            ],
+            "margin": 8.19
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03182,
+            -0.1552,
+            -0.1948
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_JUV",
         "I1_MONZA"
@@ -297,6 +457,12 @@
           0.1760016999999528,
           0.10736402263366017
         ],
+        "dk_market": [
+          0.7166342773663871,
+          0.1760016999999528,
+          0.10736402263366017
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.738506089200819,
           0.16200109437338758,
@@ -358,7 +524,7 @@
         "line": 0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 4.3,
         "sh": 1.909,
@@ -416,6 +582,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          4.591,
+          3.813,
+          1.923
+        ],
+        "sharp_probs": [
+          0.21781,
+          0.26225,
+          0.51994
+        ],
+        "consensus": [
+          0.21781,
+          0.26225,
+          0.51994
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          4.3,
+          3.6,
+          1.87
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              4.3,
+              3.6,
+              1.87
+            ],
+            "probs": [
+              0.2178,
+              0.2622,
+              0.5199
+            ],
+            "margin": 4.51
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06342,
+            -0.0559,
+            -0.02771
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_HULL",
         "E0_TOT"
@@ -462,6 +705,12 @@
           0.2622499179827512,
           0.5199369407547417
         ],
+        "dk_market": [
+          0.21781314126250698,
+          0.2622499179827512,
+          0.5199369407547417
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.1756572470223108,
           0.21767178822723268,
@@ -528,7 +777,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.55,
         "sh": 2.4,
@@ -586,6 +835,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.66,
+          3.318,
+          3.098
+        ],
+        "sharp_probs": [
+          0.37587,
+          0.30137,
+          0.32276
+        ],
+        "consensus": [
+          0.37587,
+          0.30137,
+          0.32276
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.55,
+          3.15,
+          2.95
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.55,
+              3.15,
+              2.95
+            ],
+            "probs": [
+              0.3759,
+              0.3014,
+              0.3228
+            ],
+            "margin": 4.86
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.04153,
+            -0.05068,
+            -0.04786
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_ESPANOL",
         "SP1_CEL"
@@ -632,6 +958,12 @@
           0.3013719681698199,
           0.3227622046080347
         ],
+        "dk_market": [
+          0.37586582722214545,
+          0.3013719681698199,
+          0.3227622046080347
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.3548219179262725,
           0.2903561641474551,
@@ -693,32 +1025,19 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.408,
         "sh": 2.05,
         "d": 5.0,
         "a": 6.5,
         "sa": 1.69,
-        "over": 2.15,
-        "under": 1.667,
+        "over": 2.1,
+        "under": 1.69,
         "line": -1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "over",
-          "before": 2.15,
-          "after": 2.1,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.667,
-          "after": 1.69,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -758,6 +1077,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.447,
+          5.679,
+          7.538
+        ],
+        "sharp_probs": [
+          0.69126,
+          0.17608,
+          0.13266
+        ],
+        "consensus": [
+          0.69126,
+          0.17608,
+          0.13266
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.408,
+          5.0,
+          6.5
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.408,
+              5.0,
+              6.5
+            ],
+            "probs": [
+              0.6913,
+              0.1761,
+              0.1327
+            ],
+            "margin": 6.41
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.02671,
+            -0.1196,
+            -0.13771
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "P1_BENFICA",
         "P1_SP_BRAGA"
@@ -804,6 +1200,12 @@
           0.17608210058302573,
           0.1326644798559331
         ],
+        "dk_market": [
+          0.6912534195610411,
+          0.17608210058302573,
+          0.1326644798559331
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.6695790458409135,
           0.18900483744123817,
@@ -865,7 +1267,7 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.8,
         "sh": 1.645,
@@ -917,6 +1319,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          3.072,
+          4.162,
+          2.303
+        ],
+        "sharp_probs": [
+          0.32556,
+          0.24027,
+          0.43417
+        ],
+        "consensus": [
+          0.32556,
+          0.24027,
+          0.43417
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.8,
+          3.7,
+          2.15
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.8,
+              3.7,
+              2.15
+            ],
+            "probs": [
+              0.3256,
+              0.2403,
+              0.4342
+            ],
+            "margin": 9.25
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.08843,
+            -0.111,
+            -0.06653
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_FROSINONE",
         "I1_LAZ"
@@ -963,6 +1442,12 @@
           0.2402688361857219,
           0.43417410316964034
         ],
+        "dk_market": [
+          0.3255570606446378,
+          0.2402688361857219,
+          0.43417410316964034
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.3408851117431153,
           0.25071693451955895,
@@ -1024,7 +1509,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.69,
         "sh": 1.645,
@@ -1046,6 +1531,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.772,
+          4.655,
+          4.531
+        ],
+        "sharp_probs": [
+          0.56445,
+          0.21484,
+          0.22071
+        ],
+        "consensus": [
+          0.56445,
+          0.21484,
+          0.22071
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.69,
+          4.1,
+          4.0
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.69,
+              4.1,
+              4.0
+            ],
+            "probs": [
+              0.5645,
+              0.2148,
+              0.2207
+            ],
+            "margin": 8.56
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.04608,
+            -0.11916,
+            -0.11716
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "N1_TELSTAR",
         "N1_WILLEM_II"
@@ -1092,6 +1654,12 @@
           0.21484473480906677,
           0.220705265035074
         ],
+        "dk_market": [
+          0.5644500001558592,
+          0.21484473480906677,
+          0.220705265035074
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.5663696712847555,
           0.2168151643576223,
@@ -1153,7 +1721,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.339,
         "sh": 1.8,
@@ -1199,6 +1767,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.393,
+          6.585,
+          7.663
+        ],
+        "sharp_probs": [
+          0.71764,
+          0.15187,
+          0.13049
+        ],
+        "consensus": [
+          0.71764,
+          0.15187,
+          0.13049
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.339,
+          5.25,
+          6.0
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.339,
+              5.25,
+              6.0
+            ],
+            "probs": [
+              0.7176,
+              0.1519,
+              0.1305
+            ],
+            "margin": 10.4
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03908,
+            -0.20268,
+            -0.21706
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "D1_BAY",
         "D1_WERDER_BREME"
@@ -1245,6 +1890,12 @@
           0.1518747358675265,
           0.13048884482884449
         ],
+        "dk_market": [
+          0.7176364193036291,
+          0.1518747358675265,
+          0.13048884482884449
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.8343861130047467,
           0.0942085730136628,
@@ -1306,7 +1957,7 @@
         "line": 1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 7.5,
         "sh": 1.952,
@@ -1340,6 +1991,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          9.939,
+          6.979,
+          1.323
+        ],
+        "sharp_probs": [
+          0.10061,
+          0.14328,
+          0.75611
+        ],
+        "consensus": [
+          0.10061,
+          0.14328,
+          0.75611
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          7.5,
+          5.5,
+          1.278
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              7.5,
+              5.5,
+              1.278
+            ],
+            "probs": [
+              0.1006,
+              0.1433,
+              0.7561
+            ],
+            "margin": 9.76
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.24543,
+            -0.21196,
+            -0.03369
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_LECCE",
         "I1_INT"
@@ -1386,6 +2114,12 @@
           0.14327884827339013,
           0.7561064869015512
         ],
+        "dk_market": [
+          0.10061466482505865,
+          0.14327884827339013,
+          0.7561064869015512
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.09886912343352715,
           0.14117293529625274,
@@ -1447,7 +2181,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.3,
         "sh": 2.2,
@@ -1462,6 +2196,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.472,
+          4.022,
+          2.883
+        ],
+        "sharp_probs": [
+          0.40454,
+          0.24863,
+          0.34683
+        ],
+        "consensus": [
+          0.40454,
+          0.24863,
+          0.34683
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.3,
+          3.6,
+          2.65
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.3,
+              3.6,
+              2.65
+            ],
+            "probs": [
+              0.4045,
+              0.2486,
+              0.3468
+            ],
+            "margin": 8.99
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06956,
+            -0.10493,
+            -0.0809
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "B1_ANTWERP",
         "B1_OUD_HEVERLEE"
@@ -1508,6 +2319,12 @@
           0.24862608059518132,
           0.34683270211850153
         ],
+        "dk_market": [
+          0.4045412172863172,
+          0.24862608059518132,
+          0.34683270211850153
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4045412172863172,
           0.24862608059518132,
@@ -1569,7 +2386,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.909,
         "sh": 1.8,
@@ -1584,6 +2401,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.978,
+          3.806,
+          4.316
+        ],
+        "sharp_probs": [
+          0.50556,
+          0.26276,
+          0.23168
+        ],
+        "consensus": [
+          0.50556,
+          0.26276,
+          0.23168
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.909,
+          3.55,
+          4.0
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.909,
+              3.55,
+              4.0
+            ],
+            "probs": [
+              0.5056,
+              0.2628,
+              0.2317
+            ],
+            "margin": 5.55
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03489,
+            -0.0672,
+            -0.07328
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_WEST_BROM",
         "E1_SHEFFIELD_UN"
@@ -1630,6 +2524,12 @@
           0.26276021334956495,
           0.231676501450683
         ],
+        "dk_market": [
+          0.5055632851997521,
+          0.26276021334956495,
+          0.231676501450683
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.5055632851997521,
           0.26276021334956495,
@@ -1691,7 +2591,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.909,
         "sh": 1.8,
@@ -1749,6 +2649,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.981,
+          4.217,
+          3.875
+        ],
+        "sharp_probs": [
+          0.50476,
+          0.23715,
+          0.25809
+        ],
+        "consensus": [
+          0.50476,
+          0.23715,
+          0.25809
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.909,
+          3.9,
+          3.6
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.909,
+              3.9,
+              3.6
+            ],
+            "probs": [
+              0.5048,
+              0.2371,
+              0.2581
+            ],
+            "margin": 5.8
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03641,
+            -0.07512,
+            -0.07088
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_BRE",
         "E0_NEW"
@@ -1795,6 +2772,12 @@
           0.2371491219285477,
           0.25809416948155506
         ],
+        "dk_market": [
+          0.5047567085898973,
+          0.2371491219285477,
+          0.25809416948155506
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.5451166427910858,
           0.22293369799276946,
@@ -1856,7 +2839,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.35,
         "sh": 2.15,
@@ -1871,6 +2854,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.48,
+          3.729,
+          3.044
+        ],
+        "sharp_probs": [
+          0.4033,
+          0.26816,
+          0.32854
+        ],
+        "consensus": [
+          0.4033,
+          0.26816,
+          0.32854
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.35,
+          3.45,
+          2.85
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.35,
+              3.45,
+              2.85
+            ],
+            "probs": [
+              0.4033,
+              0.2682,
+              0.3285
+            ],
+            "margin": 6.63
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05224,
+            -0.07485,
+            -0.06366
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_WATFORD",
         "E1_BOLTON"
@@ -1917,6 +2977,12 @@
           0.2681640390933998,
           0.328538581190095
         ],
+        "dk_market": [
+          0.4032973797165052,
+          0.2681640390933998,
+          0.328538581190095
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4032973797165052,
           0.2681640390933998,
@@ -1978,7 +3044,7 @@
         "line": -1.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.541,
         "sh": 2.3,
@@ -1993,6 +3059,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.593,
+          4.693,
+          6.275
+        ],
+        "sharp_probs": [
+          0.62758,
+          0.21307,
+          0.15935
+        ],
+        "consensus": [
+          0.62758,
+          0.21307,
+          0.15935
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.541,
+          4.2,
+          5.5
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.541,
+              4.2,
+              5.5
+            ],
+            "probs": [
+              0.6276,
+              0.2131,
+              0.1594
+            ],
+            "margin": 6.88
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0329,
+            -0.10511,
+            -0.12357
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_SWANSEA",
         "E1_PRESTON"
@@ -2039,6 +3182,12 @@
           0.21307299391216838,
           0.15935058526175225
         ],
+        "dk_market": [
+          0.6275764208260795,
+          0.21307299391216838,
+          0.15935058526175225
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.6275764208260795,
           0.21307299391216838,
@@ -2100,7 +3249,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.8,
         "sh": 1.714,
@@ -2115,6 +3264,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.876,
+          4.059,
+          4.531
+        ],
+        "sharp_probs": [
+          0.53292,
+          0.24636,
+          0.22072
+        ],
+        "consensus": [
+          0.53292,
+          0.24636,
+          0.22072
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.8,
+          3.7,
+          4.1
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.8,
+              3.7,
+              4.1
+            ],
+            "probs": [
+              0.5329,
+              0.2464,
+              0.2207
+            ],
+            "margin": 6.97
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.04074,
+            -0.08847,
+            -0.09505
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_MILLWALL",
         "E1_CHARLTON"
@@ -2161,6 +3387,12 @@
           0.24636488075344348,
           0.22071963738423248
         ],
+        "dk_market": [
+          0.532915481862324,
+          0.24636488075344348,
+          0.22071963738423248
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.532915481862324,
           0.24636488075344348,
@@ -2222,7 +3454,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.4,
         "sh": 2.25,
@@ -2237,6 +3469,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.533,
+          3.895,
+          2.87
+        ],
+        "sharp_probs": [
+          0.39483,
+          0.25674,
+          0.34843
+        ],
+        "consensus": [
+          0.39483,
+          0.25674,
+          0.34843
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.4,
+          3.6,
+          2.7
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.4,
+              3.6,
+              2.7
+            ],
+            "probs": [
+              0.3948,
+              0.2567,
+              0.3484
+            ],
+            "margin": 6.48
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05241,
+            -0.07574,
+            -0.05924
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_BRISTOL_CITY",
         "E1_CARDIFF"
@@ -2283,6 +3592,12 @@
           0.256739933585843,
           0.34842874600987134
         ],
+        "dk_market": [
+          0.3948313204042857,
+          0.256739933585843,
+          0.34842874600987134
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.3948313204042857,
           0.256739933585843,
@@ -2344,7 +3659,7 @@
         "line": 0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.75,
         "sh": 1.541,
@@ -2359,6 +3674,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.944,
+          3.867,
+          2.489
+        ],
+        "sharp_probs": [
+          0.33966,
+          0.25863,
+          0.40171
+        ],
+        "consensus": [
+          0.33966,
+          0.25863,
+          0.40171
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.75,
+          3.55,
+          2.35
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.75,
+              3.55,
+              2.35
+            ],
+            "probs": [
+              0.3397,
+              0.2586,
+              0.4017
+            ],
+            "margin": 7.09
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06593,
+            -0.08186,
+            -0.05598
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_BIRMINGHAM",
         "E0_WHU"
@@ -2405,6 +3797,12 @@
           0.25862712111323655,
           0.4017112022012345
         ],
+        "dk_market": [
+          0.3396616766855289,
+          0.25862712111323655,
+          0.4017112022012345
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.3396616766855289,
           0.25862712111323655,
@@ -2466,7 +3864,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.526,
         "sh": 2.25,
@@ -2518,6 +3916,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.573,
+          5.13,
+          5.91
+        ],
+        "sharp_probs": [
+          0.63584,
+          0.19495,
+          0.16921
+        ],
+        "consensus": [
+          0.63584,
+          0.19495,
+          0.16921
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.526,
+          4.6,
+          5.25
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.526,
+              4.6,
+              5.25
+            ],
+            "probs": [
+              0.6358,
+              0.195,
+              0.1692
+            ],
+            "margin": 6.32
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.02971,
+            -0.10323,
+            -0.11165
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_SEV",
         "SP1_SANTANDER"
@@ -2564,6 +4039,12 @@
           0.19495427077568267,
           0.1692130339152878
         ],
+        "dk_market": [
+          0.6358326953090296,
+          0.19495427077568267,
+          0.1692130339152878
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.6566231194192584,
           0.19228480072557944,
@@ -2625,7 +4106,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.769,
         "sh": 1.714,
@@ -2677,6 +4158,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.861,
+          4.036,
+          4.651
+        ],
+        "sharp_probs": [
+          0.53722,
+          0.24775,
+          0.21503
+        ],
+        "consensus": [
+          0.53722,
+          0.24775,
+          0.21503
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.769,
+          3.6,
+          4.1
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.769,
+              3.6,
+              4.1
+            ],
+            "probs": [
+              0.5372,
+              0.2478,
+              0.215
+            ],
+            "margin": 8.7
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.04966,
+            -0.1081,
+            -0.11838
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_SASSUOLO",
         "I1_PARMA"
@@ -2723,6 +4281,12 @@
           0.24775391362374846,
           0.21502822379200084
         ],
+        "dk_market": [
+          0.5372178625842506,
+          0.24775391362374846,
+          0.21502822379200084
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.5503353726007905,
           0.23454025518750116,
@@ -2784,7 +4348,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.8,
         "sh": 1.769,
@@ -2836,6 +4400,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.903,
+          4.311,
+          4.125
+        ],
+        "sharp_probs": [
+          0.52556,
+          0.23199,
+          0.24245
+        ],
+        "consensus": [
+          0.52556,
+          0.23199,
+          0.24245
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.8,
+          3.8,
+          3.65
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.8,
+              3.8,
+              3.65
+            ],
+            "probs": [
+              0.5256,
+              0.232,
+              0.2424
+            ],
+            "margin": 9.27
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05399,
+            -0.11844,
+            -0.11506
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "D1_ELVERSBERG",
         "D1_HAMBURG"
@@ -2882,6 +4523,12 @@
           0.23199171852126546,
           0.24244582614532517
         ],
+        "dk_market": [
+          0.5255624553334094,
+          0.23199171852126546,
+          0.24244582614532517
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4760036804678048,
           0.24898021001707477,
@@ -2943,7 +4590,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.833,
         "sh": 1.8,
@@ -2995,6 +4642,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.937,
+          4.229,
+          4.045
+        ],
+        "sharp_probs": [
+          0.51631,
+          0.23646,
+          0.24723
+        ],
+        "consensus": [
+          0.51631,
+          0.23646,
+          0.24723
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.833,
+          3.75,
+          3.6
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.833,
+              3.75,
+              3.6
+            ],
+            "probs": [
+              0.5163,
+              0.2365,
+              0.2472
+            ],
+            "margin": 9.0
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0536,
+            -0.11328,
+            -0.10997
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "D1_MAINZ",
         "D1_FC_KOLN"
@@ -3041,6 +4765,12 @@
           0.23646394805376558,
           0.24723275046670043
         ],
+        "dk_market": [
+          0.516303301479534,
+          0.23646394805376558,
+          0.24723275046670043
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.559530486581476,
           0.22178703675261252,
@@ -3102,7 +4832,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.588,
         "sh": 1.556,
@@ -3160,6 +4890,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.666,
+          5.003,
+          5.003
+        ],
+        "sharp_probs": [
+          0.60022,
+          0.19989,
+          0.19989
+        ],
+        "consensus": [
+          0.60022,
+          0.19989,
+          0.19989
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.588,
+          4.3,
+          4.3
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.588,
+              4.3,
+              4.3
+            ],
+            "probs": [
+              0.6002,
+              0.1999,
+              0.1999
+            ],
+            "margin": 9.48
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.04685,
+            -0.14047,
+            -0.14047
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "D1_AUGSBURG",
         "D1_PADERBORN"
@@ -3206,6 +5013,12 @@
           0.19989231569235164,
           0.19989231569235164
         ],
+        "dk_market": [
+          0.6002153686152968,
+          0.19989231569235164,
+          0.19989231569235164
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.5332501210944958,
           0.22308620302339968,
@@ -3267,7 +5080,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.465,
         "sh": 2.05,
@@ -3307,6 +5120,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.529,
+          5.717,
+          5.85
+        ],
+        "sharp_probs": [
+          0.65414,
+          0.17491,
+          0.17095
+        ],
+        "consensus": [
+          0.65414,
+          0.17491,
+          0.17095
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.465,
+          4.8,
+          4.9
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.465,
+              4.8,
+              4.9
+            ],
+            "probs": [
+              0.6541,
+              0.1749,
+              0.1709
+            ],
+            "margin": 9.5
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.04168,
+            -0.16043,
+            -0.16234
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "D1_LEV",
         "D1_SGE"
@@ -3353,6 +5243,12 @@
           0.1749088231537228,
           0.17094584894243606
         ],
+        "dk_market": [
+          0.6541453279038413,
+          0.1749088231537228,
+          0.17094584894243606
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.652847200688605,
           0.17761438516188086,
@@ -3414,7 +5310,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.385,
         "sh": 1.952,
@@ -3466,6 +5362,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.419,
+          5.525,
+          8.732
+        ],
+        "sharp_probs": [
+          0.70448,
+          0.181,
+          0.11452
+        ],
+        "consensus": [
+          0.70448,
+          0.181,
+          0.11452
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.385,
+          4.9,
+          7.5
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.385,
+              4.9,
+              7.5
+            ],
+            "probs": [
+              0.7045,
+              0.181,
+              0.1145
+            ],
+            "margin": 5.94
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0243,
+            -0.1131,
+            -0.1411
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_BOU",
         "E0_COVENTRY"
@@ -3512,6 +5485,12 @@
           0.18100366174266647,
           0.11451517650298973
         ],
+        "dk_market": [
+          0.7044811617543438,
+          0.18100366174266647,
+          0.11451517650298973
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.6502636699848966,
           0.20607316054752065,
@@ -3573,7 +5552,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.0,
         "sh": 1.909,
@@ -3588,6 +5567,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.113,
+          3.984,
+          3.627
+        ],
+        "sharp_probs": [
+          0.4733,
+          0.25099,
+          0.2757
+        ],
+        "consensus": [
+          0.4733,
+          0.25099,
+          0.2757
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.0,
+          3.6,
+          3.3
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.0,
+              3.6,
+              3.3
+            ],
+            "probs": [
+              0.4733,
+              0.251,
+              0.2757
+            ],
+            "margin": 8.08
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0534,
+            -0.09644,
+            -0.09019
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "B1_BEVEREN",
         "B1_MECHELEN"
@@ -3634,6 +5690,12 @@
           0.2509927074995361,
           0.27570267008372723
         ],
+        "dk_market": [
+          0.4733046224167367,
+          0.2509927074995361,
+          0.27570267008372723
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4733046224167367,
           0.2509927074995361,
@@ -3695,7 +5757,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.19,
         "sh": 1.541,
@@ -3729,6 +5791,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.211,
+          9.168,
+          15.373
+        ],
+        "sharp_probs": [
+          0.82588,
+          0.10907,
+          0.06505
+        ],
+        "consensus": [
+          0.82588,
+          0.10907,
+          0.06505
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.19,
+          7.5,
+          12.0
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.19,
+              7.5,
+              12.0
+            ],
+            "probs": [
+              0.8259,
+              0.1091,
+              0.065
+            ],
+            "margin": 5.7
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0172,
+            -0.18197,
+            -0.2194
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_MCI",
         "E0_HULL"
@@ -3775,6 +5914,12 @@
           0.10906672000107202,
           0.06504603625371422
         ],
+        "dk_market": [
+          0.8258872437452137,
+          0.10906672000107202,
+          0.06504603625371422
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.8241176018007982,
           0.1063902643891704,
@@ -3841,7 +5986,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.8,
         "sh": 1.741,
@@ -3899,6 +6044,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.87,
+          4.028,
+          4.61
+        ],
+        "sharp_probs": [
+          0.53477,
+          0.24829,
+          0.21694
+        ],
+        "consensus": [
+          0.53477,
+          0.24829,
+          0.21694
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.8,
+          3.7,
+          4.2
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.8,
+              3.7,
+              4.2
+            ],
+            "probs": [
+              0.5348,
+              0.2483,
+              0.2169
+            ],
+            "margin": 6.39
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03741,
+            -0.08133,
+            -0.08885
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_LEEDS",
         "E0_FUL"
@@ -3945,6 +6167,12 @@
           0.24828526888804803,
           0.21693698806718206
         ],
+        "dk_market": [
+          0.5347777430447699,
+          0.24828526888804803,
+          0.21693698806718206
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.5122005829824076,
           0.25432667706661105,
@@ -4011,7 +6239,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.4,
         "sh": 2.25,
@@ -4026,6 +6254,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.541,
+          3.51,
+          3.109
+        ],
+        "sharp_probs": [
+          0.39349,
+          0.28487,
+          0.32164
+        ],
+        "consensus": [
+          0.39349,
+          0.28487,
+          0.32164
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.4,
+          3.25,
+          2.9
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.4,
+              3.25,
+              2.9
+            ],
+            "probs": [
+              0.3935,
+              0.2849,
+              0.3216
+            ],
+            "margin": 6.92
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05562,
+            -0.07417,
+            -0.06724
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_WREXHAM",
         "E1_QPR"
@@ -4072,6 +6377,12 @@
           0.2848721654445389,
           0.32164048093020103
         ],
+        "dk_market": [
+          0.39348735362526,
+          0.2848721654445389,
+          0.32164048093020103
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.39348735362526,
           0.2848721654445389,
@@ -4133,7 +6444,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.556,
         "sh": 1.488,
@@ -4148,6 +6459,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.612,
+          4.706,
+          5.988
+        ],
+        "sharp_probs": [
+          0.62052,
+          0.21248,
+          0.167
+        ],
+        "consensus": [
+          0.62052,
+          0.21248,
+          0.167
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.556,
+          4.2,
+          5.25
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.556,
+              4.2,
+              5.25
+            ],
+            "probs": [
+              0.6205,
+              0.2125,
+              0.167
+            ],
+            "margin": 7.12
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03447,
+            -0.10758,
+            -0.12325
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_SOUTHAMPTON",
         "E1_BLACKBURN"
@@ -4194,6 +6582,12 @@
           0.21247648982601663,
           0.16699881660252264
         ],
+        "dk_market": [
+          0.6205246935714607,
+          0.21247648982601663,
+          0.16699881660252264
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.6205246935714607,
           0.21247648982601663,
@@ -4255,51 +6649,20 @@
         "line": 0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
-        "h": 3.25,
-        "sh": 1.667,
-        "d": 3.45,
-        "a": 2.1,
-        "sa": 2.0,
+        "h": 3.1,
+        "sh": 1.625,
+        "d": 3.5,
+        "a": 2.15,
+        "sa": 2.05,
         "over": 1.714,
         "under": 2.0,
         "line": 0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 3.25,
-          "after": 3.1,
-          "flag": true
-        },
-        {
-          "key": "d",
-          "before": 3.45,
-          "after": 3.5,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 2.1,
-          "after": 2.15,
-          "flag": false
-        },
-        {
-          "key": "sh",
-          "before": 1.667,
-          "after": 1.625,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 2.0,
-          "after": 2.05,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -4332,6 +6695,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          3.358,
+          3.824,
+          2.269
+        ],
+        "sharp_probs": [
+          0.29782,
+          0.26153,
+          0.44065
+        ],
+        "consensus": [
+          0.29782,
+          0.26153,
+          0.44065
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          3.1,
+          3.5,
+          2.15
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              3.1,
+              3.5,
+              2.15
+            ],
+            "probs": [
+              0.2978,
+              0.2615,
+              0.4406
+            ],
+            "margin": 7.34
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.07676,
+            -0.08465,
+            -0.0526
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_NORWICH",
         "E0_WOL"
@@ -4378,6 +6818,12 @@
           0.26153175975403115,
           0.44064985952989516
         ],
+        "dk_market": [
+          0.2978183807160737,
+          0.26153175975403115,
+          0.44064985952989516
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.2829228680733271,
           0.2653906189946952,
@@ -4439,7 +6885,7 @@
         "line": -1.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.417,
         "sh": 2.1,
@@ -4454,6 +6900,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.458,
+          5.208,
+          8.199
+        ],
+        "sharp_probs": [
+          0.68601,
+          0.19203,
+          0.12196
+        ],
+        "consensus": [
+          0.68601,
+          0.19203,
+          0.12196
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.417,
+          4.6,
+          7.0
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.417,
+              4.6,
+              7.0
+            ],
+            "probs": [
+              0.686,
+              0.192,
+              0.122
+            ],
+            "margin": 6.6
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.02792,
+            -0.11666,
+            -0.14628
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_MIDDLESBROUG",
         "E1_PORTSMOUTH"
@@ -4500,6 +7023,12 @@
           0.1920338566367224,
           0.12196023343625399
         ],
+        "dk_market": [
+          0.6860059099270236,
+          0.1920338566367224,
+          0.12196023343625399
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.6860059099270236,
           0.1920338566367224,
@@ -4561,7 +7090,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.3,
         "sh": 2.15,
@@ -4576,6 +7105,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.432,
+          3.516,
+          3.286
+        ],
+        "sharp_probs": [
+          0.41126,
+          0.2844,
+          0.30434
+        ],
+        "consensus": [
+          0.41126,
+          0.2844,
+          0.30434
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.3,
+          3.25,
+          3.05
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.3,
+              3.25,
+              3.05
+            ],
+            "probs": [
+              0.4113,
+              0.2844,
+              0.3043
+            ],
+            "margin": 7.03
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0541,
+            -0.0757,
+            -0.07176
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_DERBY",
         "E1_LINCOLN"
@@ -4622,6 +7228,12 @@
           0.2844017764712196,
           0.3043392003392775
         ],
+        "dk_market": [
+          0.41125902318950297,
+          0.2844017764712196,
+          0.3043392003392775
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.41125902318950297,
           0.2844017764712196,
@@ -4683,7 +7295,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.45,
         "sh": 2.25,
@@ -4698,6 +7310,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.596,
+          3.564,
+          2.992
+        ],
+        "sharp_probs": [
+          0.38524,
+          0.28057,
+          0.33419
+        ],
+        "consensus": [
+          0.38524,
+          0.28057,
+          0.33419
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.45,
+          3.3,
+          2.8
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.45,
+              3.3,
+              2.8
+            ],
+            "probs": [
+              0.3852,
+              0.2806,
+              0.3342
+            ],
+            "margin": 6.83
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05616,
+            -0.07412,
+            -0.06427
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E1_BURNLEY",
         "E1_STOKE"
@@ -4744,6 +7433,12 @@
           0.2805681919460422,
           0.3341929443891948
         ],
+        "dk_market": [
+          0.38523886366476295,
+          0.2805681919460422,
+          0.3341929443891948
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.38523886366476295,
           0.2805681919460422,
@@ -4805,7 +7500,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.15,
         "sh": 2.05,
@@ -4839,6 +7534,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.25,
+          3.543,
+          3.657
+        ],
+        "sharp_probs": [
+          0.44437,
+          0.28221,
+          0.27342
+        ],
+        "consensus": [
+          0.44437,
+          0.28221,
+          0.27342
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.15,
+          3.3,
+          3.4
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.15,
+              3.3,
+              3.4
+            ],
+            "probs": [
+              0.4444,
+              0.2822,
+              0.2734
+            ],
+            "margin": 6.23
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0446,
+            -0.06871,
+            -0.07037
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_VALENCIA",
         "SP1_ESPANOL"
@@ -4885,6 +7657,12 @@
           0.28221017529356834,
           0.2734228020379483
         ],
+        "dk_market": [
+          0.4443670226684834,
+          0.28221017529356834,
+          0.2734228020379483
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.44291328965487003,
           0.2807714871144905,
@@ -4946,7 +7724,7 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 3.7,
         "sh": 1.909,
@@ -4961,6 +7739,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          4.11,
+          4.411,
+          1.887
+        ],
+        "sharp_probs": [
+          0.24332,
+          0.22673,
+          0.52995
+        ],
+        "consensus": [
+          0.24332,
+          0.22673,
+          0.52995
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          3.7,
+          3.95,
+          1.8
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              3.7,
+              3.95,
+              1.8
+            ],
+            "probs": [
+              0.2433,
+              0.2267,
+              0.5299
+            ],
+            "margin": 7.9
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.09972,
+            -0.10442,
+            -0.04609
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "N1_EXCELSIOR",
         "N1_AZ_ALKMAAR"
@@ -5007,6 +7862,12 @@
           0.22672898976489914,
           0.5299486310694699
         ],
+        "dk_market": [
+          0.24332237916563096,
+          0.22672898976489914,
+          0.5299486310694699
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.24332237916563096,
           0.22672898976489914,
@@ -5068,7 +7929,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.4,
         "sh": 2.4,
@@ -5114,6 +7975,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.61,
+          3.761,
+          2.849
+        ],
+        "sharp_probs": [
+          0.38315,
+          0.26587,
+          0.35098
+        ],
+        "consensus": [
+          0.38315,
+          0.26587,
+          0.35098
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.4,
+          3.35,
+          2.6
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.4,
+              3.35,
+              2.6
+            ],
+            "probs": [
+              0.3832,
+              0.2659,
+              0.351
+            ],
+            "margin": 9.98
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.08044,
+            -0.10934,
+            -0.08745
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_ACM",
         "I1_COMO"
@@ -5160,6 +8098,12 @@
           0.2658683319409812,
           0.35097862667438273
         ],
+        "dk_market": [
+          0.38315304138463596,
+          0.2658683319409812,
+          0.35097862667438273
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.3574204573104312,
           0.26053232358867084,
@@ -5221,7 +8165,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.1,
         "sh": 2.0,
@@ -5236,6 +8180,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.225,
+          3.918,
+          3.386
+        ],
+        "sharp_probs": [
+          0.44944,
+          0.25521,
+          0.29536
+        ],
+        "consensus": [
+          0.44944,
+          0.25521,
+          0.29536
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.1,
+          3.55,
+          3.1
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.1,
+              3.55,
+              3.1
+            ],
+            "probs": [
+              0.4494,
+              0.2552,
+              0.2954
+            ],
+            "margin": 8.05
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05618,
+            -0.094,
+            -0.08438
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "B1_CERCLE_BRUGG",
         "B1_WAREGEM"
@@ -5282,6 +8303,12 @@
           0.2552063050956088,
           0.29535589244017674
         ],
+        "dk_market": [
+          0.44943780246421444,
+          0.2552063050956088,
+          0.29535589244017674
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.44943780246421444,
           0.2552063050956088,
@@ -5343,7 +8370,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.909,
         "sh": 1.833,
@@ -5395,6 +8422,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.981,
+          4.157,
+          3.929
+        ],
+        "sharp_probs": [
+          0.50491,
+          0.24057,
+          0.25452
+        ],
+        "consensus": [
+          0.50491,
+          0.24057,
+          0.25452
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.909,
+          3.85,
+          3.65
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.909,
+              3.85,
+              3.65
+            ],
+            "probs": [
+              0.5049,
+              0.2406,
+              0.2545
+            ],
+            "margin": 5.75
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03613,
+            -0.07381,
+            -0.071
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_LIV",
         "E0_TOT"
@@ -5441,6 +8545,12 @@
           0.24056540168387133,
           0.25451830470609055
         ],
+        "dk_market": [
+          0.5049162936100381,
+          0.24056540168387133,
+          0.25451830470609055
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.5421255405826071,
           0.2258267343831077,
@@ -5502,7 +8612,7 @@
         "line": 0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.75,
         "sh": 1.556,
@@ -5560,6 +8670,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.896,
+          3.901,
+          2.51
+        ],
+        "sharp_probs": [
+          0.34525,
+          0.25637,
+          0.39837
+        ],
+        "consensus": [
+          0.34525,
+          0.25637,
+          0.39837
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.75,
+          3.65,
+          2.4
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.75,
+              3.65,
+              2.4
+            ],
+            "probs": [
+              0.3453,
+              0.2564,
+              0.3984
+            ],
+            "margin": 5.43
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05056,
+            -0.06425,
+            -0.04391
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_OSASUNA",
         "SP1_VIL"
@@ -5606,6 +8793,12 @@
           0.25637280783939326,
           0.39837400017891844
         ],
+        "dk_market": [
+          0.3452531919816883,
+          0.25637280783939326,
+          0.39837400017891844
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.34540040580253367,
           0.2538658238215978,
@@ -5672,7 +8865,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.1,
         "sh": 2.1,
@@ -5718,6 +8911,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.258,
+          4.392,
+          3.036
+        ],
+        "sharp_probs": [
+          0.44289,
+          0.22769,
+          0.32942
+        ],
+        "consensus": [
+          0.44289,
+          0.22769,
+          0.32942
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.1,
+          3.85,
+          2.75
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.1,
+              3.85,
+              2.75
+            ],
+            "probs": [
+              0.4429,
+              0.2277,
+              0.3294
+            ],
+            "margin": 9.96
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06993,
+            -0.12339,
+            -0.0941
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "D1_RBL",
         "D1_BVB"
@@ -5764,6 +9034,12 @@
           0.2276885138503079,
           0.3294166349133677
         ],
+        "dk_market": [
+          0.4428948512363243,
+          0.2276885138503079,
+          0.3294166349133677
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.44063570224925297,
           0.23223657192454444,
@@ -5825,7 +9101,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.45,
         "sh": 2.3,
@@ -5840,6 +9116,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.628,
+          3.92,
+          2.744
+        ],
+        "sharp_probs": [
+          0.38049,
+          0.25508,
+          0.36443
+        ],
+        "consensus": [
+          0.38049,
+          0.25508,
+          0.36443
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.45,
+          3.55,
+          2.55
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.45,
+              3.55,
+              2.55
+            ],
+            "probs": [
+              0.3805,
+              0.2551,
+              0.3644
+            ],
+            "margin": 8.2
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0678,
+            -0.09447,
+            -0.0707
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "N1_FOR_SITTARD",
         "N1_SPARTA_ROTTE"
@@ -5886,6 +9239,12 @@
           0.2550759145057268,
           0.3644294392257202
         ],
+        "dk_market": [
+          0.38049464626855306,
+          0.2550759145057268,
+          0.3644294392257202
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.38049464626855306,
           0.2550759145057268,
@@ -5983,7 +9342,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.0,
         "sh": 1.909,
@@ -6035,6 +9394,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.125,
+          3.604,
+          3.967
+        ],
+        "sharp_probs": [
+          0.47049,
+          0.27746,
+          0.25205
+        ],
+        "consensus": [
+          0.47049,
+          0.27746,
+          0.25205
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.0,
+          3.25,
+          3.55
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.0,
+              3.25,
+              3.55
+            ],
+            "probs": [
+              0.4705,
+              0.2775,
+              0.252
+            ],
+            "margin": 8.94
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05902,
+            -0.09826,
+            -0.10522
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_ROM",
         "I1_JUV"
@@ -6081,6 +9517,12 @@
           0.27745735160001456,
           0.2520497516174774
         ],
+        "dk_market": [
+          0.470492896782508,
+          0.27745735160001456,
+          0.2520497516174774
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4904868209685753,
           0.2729242475290354,
@@ -6142,7 +9584,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.3,
         "sh": 2.2,
@@ -6157,6 +9599,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.463,
+          3.761,
+          3.048
+        ],
+        "sharp_probs": [
+          0.40596,
+          0.26592,
+          0.32811
+        ],
+        "consensus": [
+          0.40596,
+          0.26592,
+          0.32811
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.3,
+          3.4,
+          2.8
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.3,
+              3.4,
+              2.8
+            ],
+            "probs": [
+              0.406,
+              0.2659,
+              0.3281
+            ],
+            "margin": 8.6
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06629,
+            -0.09587,
+            -0.08129
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "B1_LOMMEL_SK",
         "B1_RAAL_LA_LOUV"
@@ -6203,6 +9722,12 @@
           0.26592444775040086,
           0.32811211566277454
         ],
+        "dk_market": [
+          0.40596343658682466,
+          0.26592444775040086,
+          0.32811211566277454
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.40596343658682466,
           0.26592444775040086,
@@ -6254,17 +9779,17 @@
         "total": 2.5
       },
       "current": {
-        "h": 2.3,
-        "sh": 2.15,
-        "d": 3.4,
-        "a": 2.85,
-        "sa": 1.556,
+        "h": 2.25,
+        "sh": 2.1,
+        "d": 3.45,
+        "a": 2.9,
+        "sa": 1.588,
         "over": 1.645,
         "under": 2.05,
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.3,
         "sh": 2.15,
@@ -6276,55 +9801,200 @@
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [],
+      "moves": [
+        {
+          "key": "h",
+          "before": 2.3,
+          "after": 2.25,
+          "flag": false
+        },
+        {
+          "key": "d",
+          "before": 3.4,
+          "after": 3.45,
+          "flag": false
+        },
+        {
+          "key": "a",
+          "before": 2.85,
+          "after": 2.9,
+          "flag": false
+        },
+        {
+          "key": "sh",
+          "before": 2.15,
+          "after": 2.1,
+          "flag": false
+        },
+        {
+          "key": "sa",
+          "before": 1.556,
+          "after": 1.588,
+          "flag": false
+        }
+      ],
       "alert": false,
-      "vs_open": [],
+      "vs_open": [
+        {
+          "key": "h",
+          "before": 2.3,
+          "after": 2.25,
+          "flag": false
+        },
+        {
+          "key": "d",
+          "before": 3.4,
+          "after": 3.45,
+          "flag": false
+        },
+        {
+          "key": "a",
+          "before": 2.85,
+          "after": 2.9,
+          "flag": false
+        },
+        {
+          "key": "sh",
+          "before": 2.15,
+          "after": 2.1,
+          "flag": false
+        },
+        {
+          "key": "sa",
+          "before": 1.556,
+          "after": 1.588,
+          "flag": false
+        }
+      ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.393,
+          3.789,
+          3.143
+        ],
+        "sharp_probs": [
+          0.41797,
+          0.26391,
+          0.31812
+        ],
+        "consensus": [
+          0.41797,
+          0.26391,
+          0.31812
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.25,
+          3.45,
+          2.9
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.25,
+              3.45,
+              2.9
+            ],
+            "probs": [
+              0.418,
+              0.2639,
+              0.3181
+            ],
+            "margin": 7.91
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05957,
+            -0.08951,
+            -0.07745
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "B1_CHARLEROI",
         "B1_GENK"
       ],
       "decision": {
         "probs": [
-          0.4052217383837472,
-          0.26973734506781905,
-          0.3250409165484338
+          0.41519385023447963,
+          0.26578387725215236,
+          0.319022272513368
         ],
         "base": [
-          0.4053704059886254,
-          0.2696321039163028,
-          0.32499749009507184
+          0.41539615144080394,
+          0.2656452649093505,
+          0.3189585836498456
         ],
         "steam": [
-          0.405073070778869,
-          0.26984258621933527,
-          0.3250843430017958
+          0.4149915490281553,
+          0.26592248959495424,
+          0.3190859613768904
         ],
         "ev": [
-          -0.06799000171738157,
-          -0.08289302676941523,
-          -0.0736333878369636
+          -0.06581383697242082,
+          -0.08304562348007427,
+          -0.07483540971123281
         ],
         "odds": [
-          2.3,
-          3.4,
-          2.85
+          2.25,
+          3.45,
+          2.9
         ],
         "shift": [
-          0.0,
-          0.0,
-          0.0
+          0.00990756108417623,
+          -0.004040964233245625,
+          -0.0058665968509306055
         ],
         "best": 0,
         "likely": 0,
-        "threshold": 2.6,
-        "reason": "最高 EV -6.8%，低于 5%；两模型未同时给出正值",
+        "threshold": 2.53,
+        "reason": "最高 EV -6.6%，低于 5%；两模型未同时给出正值",
         "pick": null,
         "status": "放弃",
         "market": [
-          0.4080658433766952,
-          0.2679503530411331,
-          0.3239838035821716
+          0.41797340446087144,
+          0.2639093888078875,
+          0.318117206731241
         ],
+        "dk_market": [
+          0.41797340446087144,
+          0.2639093888078875,
+          0.318117206731241
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4080658433766952,
           0.2679503530411331,
@@ -6386,7 +10056,7 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 3.0,
         "sh": 1.645,
@@ -6401,6 +10071,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          3.266,
+          4.094,
+          2.224
+        ],
+        "sharp_probs": [
+          0.30615,
+          0.24424,
+          0.44961
+        ],
+        "consensus": [
+          0.30615,
+          0.24424,
+          0.44961
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          3.0,
+          3.7,
+          2.1
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              3.0,
+              3.7,
+              2.1
+            ],
+            "probs": [
+              0.3062,
+              0.2442,
+              0.4496
+            ],
+            "margin": 7.98
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.08155,
+            -0.09631,
+            -0.05582
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "N1_UTRECHT",
         "N1_HEERENVEEN"
@@ -6447,6 +10194,12 @@
           0.2442358731668125,
           0.4496092687387034
         ],
+        "dk_market": [
+          0.3061548580944841,
+          0.2442358731668125,
+          0.4496092687387034
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.3061548580944841,
           0.2442358731668125,
@@ -6508,7 +10261,7 @@
         "line": -2.5,
         "total": 4.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.125,
         "sh": 1.769,
@@ -6560,6 +10313,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.141,
+          13.215,
+          20.82
+        ],
+        "sharp_probs": [
+          0.8763,
+          0.07567,
+          0.04803
+        ],
+        "consensus": [
+          0.8763,
+          0.07567,
+          0.04803
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.125,
+          10.0,
+          15.0
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.125,
+              10.0,
+              15.0
+            ],
+            "probs": [
+              0.8763,
+              0.0757,
+              0.048
+            ],
+            "margin": 5.56
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.01416,
+            -0.2433,
+            -0.27955
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_BAR",
         "SP1_RSO"
@@ -6606,6 +10436,12 @@
           0.07566889794605636,
           0.048029112748502384
         ],
+        "dk_market": [
+          0.8763019893054413,
+          0.07566889794605636,
+          0.048029112748502384
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.8847927888696132,
           0.06873115979290792,
@@ -6698,7 +10534,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.444,
         "sh": 2.05,
@@ -6713,6 +10549,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.497,
+          5.603,
+          6.507
+        ],
+        "sharp_probs": [
+          0.66787,
+          0.17846,
+          0.15367
+        ],
+        "consensus": [
+          0.66787,
+          0.17846,
+          0.15367
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.444,
+          4.8,
+          5.5
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.444,
+              4.8,
+              5.5
+            ],
+            "probs": [
+              0.6679,
+              0.1785,
+              0.1537
+            ],
+            "margin": 8.27
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0356,
+            -0.14339,
+            -0.15482
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "N1_NIJMEGEN",
         "N1_DEN_HAAG"
@@ -6759,6 +10672,12 @@
           0.17846235262613314,
           0.15367108662080783
         ],
+        "dk_market": [
+          0.6678665607530591,
+          0.17846235262613314,
+          0.15367108662080783
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.6678665607530591,
           0.17846235262613314,
@@ -6820,7 +10739,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.2,
         "sh": 2.15,
@@ -6872,6 +10791,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.364,
+          3.559,
+          3.377
+        ],
+        "sharp_probs": [
+          0.42293,
+          0.28098,
+          0.29609
+        ],
+        "consensus": [
+          0.42293,
+          0.28098,
+          0.29609
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.2,
+          3.2,
+          3.05
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.2,
+              3.2,
+              3.05
+            ],
+            "probs": [
+              0.4229,
+              0.281,
+              0.2961
+            ],
+            "margin": 9.49
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06955,
+            -0.10086,
+            -0.09693
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_FIO",
         "I1_BOLOGNA"
@@ -6918,6 +10914,12 @@
           0.28097546380764343,
           0.2960906470471195
         ],
+        "dk_market": [
+          0.4229338891452371,
+          0.28097546380764343,
+          0.2960906470471195
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.40885824206191174,
           0.28210190063881296,
@@ -6979,7 +10981,7 @@
         "line": 0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 3.2,
         "sh": 1.69,
@@ -6994,6 +10996,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          3.496,
+          3.968,
+          2.165
+        ],
+        "sharp_probs": [
+          0.28607,
+          0.25202,
+          0.46191
+        ],
+        "consensus": [
+          0.28607,
+          0.25202,
+          0.46191
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          3.2,
+          3.6,
+          2.05
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              3.2,
+              3.6,
+              2.05
+            ],
+            "probs": [
+              0.2861,
+              0.252,
+              0.4619
+            ],
+            "margin": 7.81
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.08458,
+            -0.09273,
+            -0.05308
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "B1_STANDARD",
         "BEL_AND"
@@ -7040,6 +11119,12 @@
           0.2520180784617376,
           0.46191305347086875
         ],
+        "dk_market": [
+          0.2860688680673936,
+          0.2520180784617376,
+          0.46191305347086875
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.2860688680673936,
           0.2520180784617376,
@@ -7101,7 +11186,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.645,
         "sh": 1.588,
@@ -7147,6 +11232,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.7,
+          4.384,
+          5.443
+        ],
+        "sharp_probs": [
+          0.5882,
+          0.22809,
+          0.18371
+        ],
+        "consensus": [
+          0.5882,
+          0.22809,
+          0.18371
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.645,
+          4.0,
+          4.9
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.645,
+              4.0,
+              4.9
+            ],
+            "probs": [
+              0.5882,
+              0.2281,
+              0.1837
+            ],
+            "margin": 6.2
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03241,
+            -0.08764,
+            -0.09982
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_VALLECANO",
         "SP1_MALAGA"
@@ -7193,6 +11355,12 @@
           0.22808576717712958,
           0.18370865502565378
         ],
+        "dk_market": [
+          0.5882055777972166,
+          0.22808576717712958,
+          0.18370865502565378
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.599798446430208,
           0.22407388434047257,
@@ -7254,7 +11422,7 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.5,
         "sh": 1.5,
@@ -7269,6 +11437,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.687,
+          4.041,
+          2.629
+        ],
+        "sharp_probs": [
+          0.37218,
+          0.24744,
+          0.38038
+        ],
+        "consensus": [
+          0.37218,
+          0.24744,
+          0.38038
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.5,
+          3.65,
+          2.45
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.5,
+              3.65,
+              2.45
+            ],
+            "probs": [
+              0.3722,
+              0.2474,
+              0.3804
+            ],
+            "margin": 8.21
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06955,
+            -0.09684,
+            -0.06807
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "N1_CAMBUUR",
         "N1_GRONINGEN"
@@ -7315,6 +11560,12 @@
           0.24744020717433962,
           0.380379698821764
         ],
+        "dk_market": [
+          0.3721800940038964,
+          0.24744020717433962,
+          0.380379698821764
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.3721800940038964,
           0.24744020717433962,
@@ -7381,7 +11632,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.3,
         "sh": 2.2,
@@ -7396,6 +11647,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.464,
+          4.063,
+          2.873
+        ],
+        "sharp_probs": [
+          0.4058,
+          0.24611,
+          0.34809
+        ],
+        "consensus": [
+          0.4058,
+          0.24611,
+          0.34809
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.3,
+          3.65,
+          2.65
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.3,
+              3.65,
+              2.65
+            ],
+            "probs": [
+              0.4058,
+              0.2461,
+              0.3481
+            ],
+            "margin": 8.61
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06666,
+            -0.1017,
+            -0.07756
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "N1_FEYENOORD",
         "N1_TWENTE"
@@ -7442,6 +11770,12 @@
           0.24611043952104497,
           0.34809266960543084
         ],
+        "dk_market": [
+          0.4057968908735241,
+          0.24611043952104497,
+          0.34809266960543084
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4057968908735241,
           0.24611043952104497,
@@ -7508,7 +11842,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.0,
         "sh": 1.952,
@@ -7566,6 +11900,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.137,
+          3.331,
+          4.315
+        ],
+        "sharp_probs": [
+          0.46805,
+          0.30021,
+          0.23173
+        ],
+        "consensus": [
+          0.46805,
+          0.30021,
+          0.23173
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.0,
+          3.0,
+          3.8
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.0,
+              3.0,
+              3.8
+            ],
+            "probs": [
+              0.4681,
+              0.3002,
+              0.2317
+            ],
+            "margin": 9.65
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0639,
+            -0.09937,
+            -0.11943
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_TORINO",
         "I1_CAGLIARI"
@@ -7612,6 +12023,12 @@
           0.30021346929473014,
           0.231733406989504
         ],
+        "dk_market": [
+          0.46805312371576585,
+          0.30021346929473014,
+          0.231733406989504
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4534856027592025,
           0.2825189597947896,
@@ -7673,7 +12090,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.15,
         "sh": 2.1,
@@ -7719,6 +12136,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.301,
+          3.728,
+          3.366
+        ],
+        "sharp_probs": [
+          0.43468,
+          0.26824,
+          0.29708
+        ],
+        "consensus": [
+          0.43468,
+          0.26824,
+          0.29708
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.15,
+          3.35,
+          3.05
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.15,
+              3.35,
+              3.05
+            ],
+            "probs": [
+              0.4347,
+              0.2682,
+              0.2971
+            ],
+            "margin": 9.15
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06544,
+            -0.1014,
+            -0.09391
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_VENEZIA",
         "I1_MONZA"
@@ -7765,6 +12259,12 @@
           0.26824263633286477,
           0.2970815446159818
         ],
+        "dk_market": [
+          0.4346758190511534,
+          0.26824263633286477,
+          0.2970815446159818
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.41988518969601096,
           0.2643243394856049,
@@ -7826,7 +12326,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.3,
         "sh": 2.15,
@@ -7878,6 +12378,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.403,
+          3.571,
+          3.291
+        ],
+        "sharp_probs": [
+          0.41608,
+          0.28005,
+          0.30387
+        ],
+        "consensus": [
+          0.41608,
+          0.28005,
+          0.30387
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.3,
+          3.35,
+          3.1
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.3,
+              3.35,
+              3.1
+            ],
+            "probs": [
+              0.4161,
+              0.28,
+              0.3039
+            ],
+            "margin": 5.59
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.04302,
+            -0.06183,
+            -0.058
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_SUN",
         "E0_CRY"
@@ -7924,6 +12501,12 @@
           0.2800485261914672,
           0.3038749100157682
         ],
+        "dk_market": [
+          0.4160765637927646,
+          0.2800485261914672,
+          0.3038749100157682
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4640139670199776,
           0.27008541959105564,
@@ -7985,7 +12568,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.323,
         "sh": 1.833,
@@ -8043,6 +12626,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.351,
+          6.255,
+          9.991
+        ],
+        "sharp_probs": [
+          0.74005,
+          0.15986,
+          0.10009
+        ],
+        "consensus": [
+          0.74005,
+          0.15986,
+          0.10009
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.323,
+          5.5,
+          8.5
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.323,
+              5.5,
+              8.5
+            ],
+            "probs": [
+              0.7401,
+              0.1599,
+              0.1001
+            ],
+            "margin": 5.53
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.02091,
+            -0.12077,
+            -0.14924
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_BHA",
         "E0_IPSWICH"
@@ -8089,6 +12749,12 @@
           0.15985739700731966,
           0.10009235758732238
         ],
+        "dk_market": [
+          0.740050245405358,
+          0.15985739700731966,
+          0.10009235758732238
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.7137964592778154,
           0.17411226910319674,
@@ -8150,7 +12816,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.1,
         "sh": 2.0,
@@ -8202,6 +12868,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.186,
+          3.577,
+          3.802
+        ],
+        "sharp_probs": [
+          0.45742,
+          0.27958,
+          0.263
+        ],
+        "consensus": [
+          0.45742,
+          0.27958,
+          0.263
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.1,
+          3.35,
+          3.55
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.1,
+              3.35,
+              3.55
+            ],
+            "probs": [
+              0.4574,
+              0.2796,
+              0.263
+            ],
+            "margin": 5.64
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03942,
+            -0.06341,
+            -0.06635
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_NFO",
         "E0_EVE"
@@ -8248,6 +12991,12 @@
           0.27957729319504626,
           0.26299869878520277
         ],
+        "dk_market": [
+          0.457424008019751,
+          0.27957729319504626,
+          0.26299869878520277
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4757591570407404,
           0.278170029873845,
@@ -8309,7 +13058,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.952,
         "sh": 1.909,
@@ -8361,6 +13110,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.077,
+          4.117,
+          3.627
+        ],
+        "sharp_probs": [
+          0.48139,
+          0.24288,
+          0.27573
+        ],
+        "consensus": [
+          0.48139,
+          0.24288,
+          0.27573
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.952,
+          3.65,
+          3.25
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.952,
+              3.65,
+              3.25
+            ],
+            "probs": [
+              0.4814,
+              0.2429,
+              0.2757
+            ],
+            "margin": 9.4
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06033,
+            -0.11349,
+            -0.10388
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "D1_SCF",
         "D1_VFB"
@@ -8407,6 +13233,12 @@
           0.24287954885429408,
           0.27573417229195324
         ],
+        "dk_market": [
+          0.4813862788537526,
+          0.24287954885429408,
+          0.27573417229195324
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4542310011257912,
           0.2522810858415417,
@@ -8468,7 +13300,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.385,
         "sh": 1.952,
@@ -8483,6 +13315,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.436,
+          5.982,
+          7.325
+        ],
+        "sharp_probs": [
+          0.6963,
+          0.16718,
+          0.13652
+        ],
+        "consensus": [
+          0.6963,
+          0.16718,
+          0.13652
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.385,
+          5.0,
+          6.0
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.385,
+              5.0,
+              6.0
+            ],
+            "probs": [
+              0.6963,
+              0.1672,
+              0.1365
+            ],
+            "margin": 8.87
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03562,
+            -0.1641,
+            -0.18088
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "B1_ST_TRUIDEN",
         "B1_KORTRIJK"
@@ -8529,6 +13438,12 @@
           0.16718117641227456,
           0.13651736740247586
         ],
+        "dk_market": [
+          0.6963014561852496,
+          0.16718117641227456,
+          0.13651736740247586
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.6963014561852496,
           0.16718117641227456,
@@ -8590,7 +13505,7 @@
         "line": 0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 4.1,
         "sh": 1.833,
@@ -8630,6 +13545,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          4.418,
+          3.74,
+          1.975
+        ],
+        "sharp_probs": [
+          0.22637,
+          0.2674,
+          0.50623
+        ],
+        "consensus": [
+          0.22637,
+          0.2674,
+          0.50623
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          4.1,
+          3.5,
+          1.909
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              4.1,
+              3.5,
+              1.909
+            ],
+            "probs": [
+              0.2264,
+              0.2674,
+              0.5062
+            ],
+            "margin": 5.35
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.07188,
+            -0.0641,
+            -0.03361
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_CEL",
         "SP1_ATM"
@@ -8676,6 +13668,12 @@
           0.2674024169762422,
           0.5062289282248609
         ],
+        "dk_market": [
+          0.22636865479889687,
+          0.2674024169762422,
+          0.5062289282248609
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.2254123315247858,
           0.26425069034765003,
@@ -8768,7 +13766,7 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 4.5,
         "sh": 2.2,
@@ -8783,6 +13781,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          5.126,
+          5.002,
+          1.653
+        ],
+        "sharp_probs": [
+          0.19509,
+          0.19991,
+          0.605
+        ],
+        "consensus": [
+          0.19509,
+          0.19991,
+          0.605
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          4.5,
+          4.4,
+          1.588
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              4.5,
+              4.4,
+              1.588
+            ],
+            "probs": [
+              0.1951,
+              0.1999,
+              0.605
+            ],
+            "margin": 7.92
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.12209,
+            -0.1204,
+            -0.03926
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "N1_GO_AHEAD_EAG",
         "N1_AJAX"
@@ -8829,6 +13904,12 @@
           0.19990908677207853,
           0.6050042320311046
         ],
+        "dk_market": [
+          0.19508668119681677,
+          0.19990908677207853,
+          0.6050042320311046
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.19508668119681677,
           0.19990908677207853,
@@ -8890,7 +13971,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.357,
         "sh": 1.87,
@@ -8942,6 +14023,83 @@
           "flag": true
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.39,
+          5.987,
+          8.798
+        ],
+        "sharp_probs": [
+          0.71931,
+          0.16703,
+          0.11366
+        ],
+        "consensus": [
+          0.71931,
+          0.16703,
+          0.11366
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.357,
+          5.25,
+          7.5
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.357,
+              5.25,
+              7.5
+            ],
+            "probs": [
+              0.7193,
+              0.167,
+              0.1137
+            ],
+            "margin": 6.07
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.0239,
+            -0.12309,
+            -0.14755
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "E0_ARS",
         "E0_MUN"
@@ -8988,6 +14146,12 @@
           0.16702730315886968,
           0.11366158315909719
         ],
+        "dk_market": [
+          0.7193111136820332,
+          0.16702730315886968,
+          0.11366158315909719
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.6695790458409135,
           0.18900483744123817,
@@ -9049,7 +14213,7 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 3.55,
         "sh": 1.952,
@@ -9107,6 +14271,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          3.996,
+          4.677,
+          1.866
+        ],
+        "sharp_probs": [
+          0.25025,
+          0.21379,
+          0.53596
+        ],
+        "consensus": [
+          0.25025,
+          0.21379,
+          0.53596
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          3.55,
+          4.1,
+          1.769
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              3.55,
+              4.1,
+              1.769
+            ],
+            "probs": [
+              0.2503,
+              0.2138,
+              0.536
+            ],
+            "margin": 9.09
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.11161,
+            -0.12346,
+            -0.05189
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "D1_UNION_BERLIN",
         "D1_TSG"
@@ -9153,6 +14394,12 @@
           0.21378627590423696,
           0.5359613273887593
         ],
+        "dk_market": [
+          0.2502523967070036,
+          0.21378627590423696,
+          0.5359613273887593
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.27393403742982364,
           0.2166921894052792,
@@ -9214,7 +14461,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.15,
         "sh": 2.05,
@@ -9266,6 +14513,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.298,
+          3.481,
+          3.602
+        ],
+        "sharp_probs": [
+          0.4351,
+          0.28725,
+          0.27765
+        ],
+        "consensus": [
+          0.4351,
+          0.28725,
+          0.27765
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.15,
+          3.15,
+          3.25
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.15,
+              3.15,
+              3.25
+            ],
+            "probs": [
+              0.4351,
+              0.2872,
+              0.2777
+            ],
+            "margin": 9.03
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06454,
+            -0.09516,
+            -0.09764
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_GENOA",
         "I1_UDINESE"
@@ -9312,6 +14636,12 @@
           0.2872488045639429,
           0.27765305645426885
         ],
+        "dk_market": [
+          0.43509813898178823,
+          0.2872488045639429,
+          0.27765305645426885
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4426398468765636,
           0.27868007656171817,
@@ -9373,7 +14703,7 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.15,
         "sh": 2.0,
@@ -9413,6 +14743,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.281,
+          4.095,
+          3.15
+        ],
+        "sharp_probs": [
+          0.43831,
+          0.24419,
+          0.3175
+        ],
+        "consensus": [
+          0.43831,
+          0.24419,
+          0.3175
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.15,
+          3.7,
+          2.9
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.15,
+              3.7,
+              2.9
+            ],
+            "probs": [
+              0.4383,
+              0.2442,
+              0.3175
+            ],
+            "margin": 8.02
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.05763,
+            -0.0965,
+            -0.07925
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "BEL_USG",
         "B1_CLUB_BRUGGE"
@@ -9459,6 +14866,12 @@
           0.24419273076465203,
           0.31749860108501554
         ],
+        "dk_market": [
+          0.43830866815033237,
+          0.24419273076465203,
+          0.31749860108501554
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4386170862529435,
           0.23756662716260057,
@@ -9525,7 +14938,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.3,
         "sh": 2.2,
@@ -9577,6 +14990,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.414,
+          3.593,
+          3.253
+        ],
+        "sharp_probs": [
+          0.41431,
+          0.27832,
+          0.30737
+        ],
+        "consensus": [
+          0.41431,
+          0.27832,
+          0.30737
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.3,
+          3.35,
+          3.05
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.3,
+              3.35,
+              3.05
+            ],
+            "probs": [
+              0.4143,
+              0.2783,
+              0.3074
+            ],
+            "margin": 6.12
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.04709,
+            -0.06763,
+            -0.06252
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_GETAFE",
         "SP1_LEVANTE"
@@ -9623,6 +15113,12 @@
           0.278324278576488,
           0.30736577278053606
         ],
+        "dk_market": [
+          0.41430994864297593,
+          0.278324278576488,
+          0.30736577278053606
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.43101926508039434,
           0.2751472049225552,
@@ -9684,7 +15180,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.769,
         "sh": 1.69,
@@ -9736,6 +15232,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.829,
+          3.935,
+          5.026
+        ],
+        "sharp_probs": [
+          0.54689,
+          0.25414,
+          0.19897
+        ],
+        "consensus": [
+          0.54689,
+          0.25414,
+          0.19897
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.769,
+          3.65,
+          4.6
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.769,
+              3.65,
+              4.6
+            ],
+            "probs": [
+              0.5469,
+              0.2541,
+              0.199
+            ],
+            "margin": 5.67
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.03255,
+            -0.07239,
+            -0.08474
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_ALAVES",
         "SP1_ELCHE"
@@ -9782,6 +15355,12 @@
           0.2541439817001007,
           0.19896896276933845
         ],
+        "dk_market": [
+          0.5468870555305608,
+          0.2541439817001007,
+          0.19896896276933845
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.5511953549692103,
           0.24522834535418447,
@@ -9874,7 +15453,7 @@
         "line": 0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.75,
         "sh": 1.541,
@@ -9920,6 +15499,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.968,
+          3.787,
+          2.506
+        ],
+        "sharp_probs": [
+          0.33696,
+          0.26404,
+          0.39901
+        ],
+        "consensus": [
+          0.33696,
+          0.26404,
+          0.39901
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.75,
+          3.45,
+          2.35
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.75,
+              3.45,
+              2.35
+            ],
+            "probs": [
+              0.337,
+              0.264,
+              0.399
+            ],
+            "margin": 7.9
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.07336,
+            -0.08906,
+            -0.06233
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "B1_WESTERLO",
         "B1_GENT"
@@ -9966,6 +15622,12 @@
           0.2640383850309579,
           0.3990062032371401
         ],
+        "dk_market": [
+          0.33695541173190213,
+          0.2640383850309579,
+          0.3990062032371401
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.343008101116893,
           0.26757974665423795,
@@ -10027,7 +15689,7 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.05,
         "sh": 2.0,
@@ -10085,6 +15747,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          2.201,
+          4.149,
+          3.283
+        ],
+        "sharp_probs": [
+          0.45437,
+          0.24104,
+          0.30459
+        ],
+        "consensus": [
+          0.45437,
+          0.24104,
+          0.30459
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.05,
+          3.65,
+          2.95
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.05,
+              3.65,
+              2.95
+            ],
+            "probs": [
+              0.4544,
+              0.241,
+              0.3046
+            ],
+            "margin": 10.08
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.06854,
+            -0.1202,
+            -0.10146
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "D1_SCHALKE_04",
         "D1_M_GLADBACH"
@@ -10131,6 +15870,12 @@
           0.24104205733132306,
           0.30458578008099957
         ],
+        "dk_market": [
+          0.4543721625876773,
+          0.24104205733132306,
+          0.30458578008099957
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.4211313214840987,
           0.2491656868025912,
@@ -10192,7 +15937,7 @@
         "line": -2.5,
         "total": 4.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 1.111,
         "sh": 1.8,
@@ -10207,6 +15952,83 @@
       "moves": [],
       "alert": false,
       "vs_open": [],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          1.133,
+          13.559,
+          22.904
+        ],
+        "sharp_probs": [
+          0.88259,
+          0.07375,
+          0.04366
+        ],
+        "consensus": [
+          0.88259,
+          0.07375,
+          0.04366
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          1.111,
+          9.0,
+          14.0
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              1.111,
+              9.0,
+              14.0
+            ],
+            "probs": [
+              0.8826,
+              0.0738,
+              0.0437
+            ],
+            "margin": 8.26
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.01944,
+            -0.33625,
+            -0.38876
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "N1_PSV_EINDHOVE",
         "N1_ZWOLLE"
@@ -10253,6 +16075,12 @@
           0.07375010883684185,
           0.043660101217637415
         ],
+        "dk_market": [
+          0.8825897899455206,
+          0.07375010883684185,
+          0.043660101217637415
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.8825897899455206,
           0.07375010883684185,
@@ -10314,7 +16142,7 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 2.85,
         "sh": 1.625,
@@ -10360,6 +16188,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          3.135,
+          4.045,
+          2.305
+        ],
+        "sharp_probs": [
+          0.31898,
+          0.24721,
+          0.43381
+        ],
+        "consensus": [
+          0.31898,
+          0.24721,
+          0.43381
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          2.85,
+          3.6,
+          2.15
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              2.85,
+              3.6,
+              2.15
+            ],
+            "probs": [
+              0.319,
+              0.2472,
+              0.4338
+            ],
+            "margin": 9.38
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.09091,
+            -0.11004,
+            -0.06731
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "I1_ATA",
         "I1_NAP"
@@ -10406,6 +16311,12 @@
           0.2472096273943226,
           0.43381494153655614
         ],
+        "dk_market": [
+          0.3189754310691213,
+          0.2472096273943226,
+          0.43381494153655614
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.33421534551626075,
           0.23606805030733688,
@@ -10472,7 +16383,7 @@
         "line": 1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T06:04:19+00:00",
+      "last": "2026-12-14T06:32:48+00:00",
       "prior": {
         "h": 9.0,
         "sh": 2.0,
@@ -10524,6 +16435,83 @@
           "flag": false
         }
       ],
+      "multibook": {
+        "book_count": 1,
+        "has_sharp": false,
+        "sharp_key": null,
+        "sharp_source": "DraftKings",
+        "sharp_odds": [
+          10.909,
+          7.019,
+          1.306
+        ],
+        "sharp_probs": [
+          0.09167,
+          0.14248,
+          0.76585
+        ],
+        "consensus": [
+          0.09167,
+          0.14248,
+          0.76585
+        ],
+        "dispersion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_odds": [
+          9.0,
+          6.0,
+          1.278
+        ],
+        "best_books": [
+          "DraftKings",
+          "DraftKings",
+          "DraftKings"
+        ],
+        "books": [
+          {
+            "key": "draftkings",
+            "name": "DraftKings",
+            "odds": [
+              9.0,
+              6.0,
+              1.278
+            ],
+            "probs": [
+              0.0917,
+              0.1425,
+              0.7659
+            ],
+            "margin": 6.03
+          }
+        ],
+        "trend": {
+          "samples": 1,
+          "since_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recent_3h": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead_side": null,
+          "lead_delta": 0.0,
+          "breadth_agree": 0,
+          "breadth_total": 1,
+          "tag": "首次建档",
+          "dk_ev_vs_sharp": [
+            -0.17497,
+            -0.14512,
+            -0.02124
+          ]
+        },
+        "fetched_at": null
+      },
       "teams": [
         "SP1_LA_CORUNA",
         "SP1_RMA"
@@ -10570,6 +16558,12 @@
           0.14247568414350423,
           0.7658522466424549
         ],
+        "dk_market": [
+          0.09167206921404081,
+          0.14247568414350423,
+          0.7658522466424549
+        ],
+        "market_source": "DraftKings",
         "opening_market": [
           0.12111973067284369,
           0.15733836184456101,
@@ -10632,6 +16626,15 @@
       }
     }
   ],
+  "multibook_meta": {
+    "enabled": false,
+    "regions": "eu",
+    "fetched_leagues": 0,
+    "matched_multi": 0,
+    "sharp_matches": 0,
+    "quota": {},
+    "errors": []
+  },
   "performance": {
     "scored": 0,
     "hit": null,
@@ -10641,9 +16644,41 @@
     "profit": 0,
     "wins": 0,
     "roi": null,
+    "clv": -0.09248,
+    "clv_n": 10,
     "tracked": 77,
-    "locked": 10
+    "locked": 10,
+    "by_version": {
+      "1.0": {
+        "scored": 0,
+        "hit": null,
+        "brier": null,
+        "market": null,
+        "settled": 0,
+        "profit": 0,
+        "wins": 0,
+        "roi": null,
+        "clv": -0.09248,
+        "clv_n": 10,
+        "tracked": 10,
+        "locked": 10
+      },
+      "1.2": {
+        "scored": 0,
+        "hit": null,
+        "brier": null,
+        "market": null,
+        "settled": 0,
+        "profit": 0,
+        "wins": 0,
+        "roi": null,
+        "clv": null,
+        "clv_n": 0,
+        "tracked": 67,
+        "locked": 0
+      }
+    }
   },
   "model_errors": {},
-  "decision_version": "1.1"
+  "decision_version": "1.2"
 }
