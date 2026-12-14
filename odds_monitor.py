@@ -130,8 +130,60 @@ def observe():
 
 from championship import NAMES as ENGLISH_NAMES, refresh
 NAMES.update(ENGLISH_NAMES)
+NAMES.update({"Frosinone":"弗罗西诺内","Lazio":"拉齐奥","Telstar":"特尔斯达","Willem II":"威廉二世","Bayern Munich":"拜仁","Werder Bremen":"不来梅","Lecce":"莱切","Internazionale":"国际米兰","Antwerp":"安特卫普","OH Leuven":"勒芬","Brentford":"布伦特福德","Newcastle United":"纽卡斯尔","Sevilla":"塞维利亚","Racing Santander":"桑坦德","Sassuolo":"萨索洛","Parma":"帕尔马","SV Elversberg":"埃弗斯堡","Hamburg SV":"汉堡","Mainz":"美因茨","FC Cologne":"科隆","FC Augsburg":"奥格斯堡","SC Paderborn 07":"帕德博恩","Bayer Leverkusen":"勒沃库森","Eintracht Frankfurt":"法兰克福","AFC Bournemouth":"伯恩茅斯","Coventry City":"考文垂","Waasland-Beveren":"贝弗伦","KV Mechelen":"梅赫伦","Manchester City":"曼城","Leeds United":"利兹联","Fulham":"富勒姆","Valencia":"巴伦西亚","Excelsior":"精英","AZ Alkmaar":"阿尔克马尔","AC Milan":"AC米兰","Como":"科莫","Cercle Brugge KSV":"色格拉布鲁日","Zulte-Waregem":"聚尔特瓦雷赫姆","Liverpool":"利物浦","Osasuna":"奥萨苏纳","Villarreal":"比利亚雷亚尔","RB Leipzig":"莱比锡","Borussia Dortmund":"多特蒙德","Fortuna Sittard":"锡塔德幸运","Sparta Rotterdam":"鹿特丹斯巴达","Alverca":"阿尔韦卡","Gil Vicente":"吉维森特","AS Roma":"罗马","Lommel SK":"洛默尔","RAAL La Louvière":"拉卢维耶","Royal Charleroi SC":"沙勒罗瓦","Racing Genk":"亨克","FC Utrecht":"乌德勒支","Heerenveen":"海伦芬","Barcelona":"巴萨","Real Sociedad":"皇家社会","Arouca":"阿罗卡","Casa Pia":"卡萨皮亚","NEC Nijmegen":"奈梅亨","ADO Den Haag":"海牙","Fiorentina":"佛罗伦萨","Bologna":"博洛尼亚","Standard Liege":"标准列日","Anderlecht":"安德莱赫特","Rayo Vallecano":"巴列卡诺","Málaga":"马拉加","SC Cambuur":"坎布尔","FC Groningen":"格罗宁根","Feyenoord Rotterdam":"费耶诺德","FC Twente":"特温特","Torino":"都灵","Cagliari":"卡利亚里","Venezia":"威尼斯","Sunderland":"桑德兰","Crystal Palace":"水晶宫","Brighton & Hove Albion":"布赖顿","Ipswich Town":"伊普斯","Nottingham Forest":"诺丁汉森林","Everton":"埃弗顿","SC Freiburg":"弗赖堡","VfB Stuttgart":"斯图加特","Sint-Truidense":"圣图尔登","KV Kortrijk":"科特赖克","Atlético Madrid":"马竞","C.D. Nacional":"马德拉国民","Moreirense":"莫雷拉","Go Ahead Eagles":"前进之鹰","Ajax Amsterdam":"阿贾克斯","Arsenal":"阿森纳","Manchester United":"曼联","1. FC Union Berlin":"柏林联合","TSG Hoffenheim":"霍芬海姆","Udinese":"乌迪内斯","Union St.-Gilloise":"圣吉罗斯","Club Brugge":"布鲁日","Getafe":"赫塔费","Levante":"莱万特","Alavés":"阿拉维斯","Elche":"埃尔切","Estrela":"阿马多拉","Maritimo":"马里迪莫","KVC Westerlo":"韦斯特洛","KAA Gent":"根特","Schalke 04":"沙尔克04","Borussia Mönchengladbach":"门兴","PSV Eindhoven":"埃因霍温","PEC Zwolle":"兹沃勒","Napoli":"那不勒斯","Deportivo":"拉科鲁尼亚","Real Madrid":"皇马","Santa Clara":"圣克拉拉","Vitória de Guimaraes":"吉马良斯"})
 from decision import OUT
 from review import run as make_decisions
+
+NAMES.update({"Chelsea":"切尔西","West Ham United":"西汉姆联","Aston Villa":"阿斯顿维拉","Wolverhampton Wanderers":"狼队","Leicester City":"莱斯特城","Paris Saint-Germain":"巴黎圣日耳曼","Marseille":"马赛","Lyon":"里昂","Lille":"里尔","Strasbourg":"斯特拉斯堡","Nice":"尼斯","Toulouse":"图卢兹","Rennes":"雷恩","Lorient":"洛里昂","Lens":"朗斯","Angers":"昂热","Nantes":"南特","Brest":"布雷斯特","Paris FC":"巴黎FC","Bordeaux":"波尔多","AJ Auxerre":"欧塞尔","Le Havre AC":"勒阿弗尔","Metz":"梅斯","Saint-Etienne":"圣埃蒂安","Real Betis":"贝蒂斯","Athletic Club":"毕尔巴鄂","Mallorca":"马略卡","Girona":"赫罗纳","Sporting CP":"葡萄牙体育","FC Porto":"波尔图","Rio Ave":"里奥阿维","FC Famalicao":"法马利康","Famalicao":"法马利康","Vitória SC":"吉马良斯","VfL Wolfsburg":"沃尔夫斯堡","Werder Bremen":"不来梅","1. FC Heidenheim 1846":"海登海姆","St. Pauli":"圣保利","Eintracht Frankfurt":"法兰克福","AFC Ajax":"阿贾克斯","Inter Milan":"国际米兰","Inter":"国际米兰","Monaco":"摩纳哥","FC Barcelona":"巴塞罗那","Tottenham":"热刺","FC Bayern München":"拜仁","ACF Fiorentina":"佛罗伦萨","Roma":"罗马","Juventus":"尤文图斯","Manchester United":"曼联"})
+def cn_market(mode,day,when):
+    url=('https://www.cpbao.com/jczq/scheme%21editNew.action?passMode=SINGLE&playType=SPF' if mode=='single' else 'https://cpbao.com/jczq/scheme%21editNew.action?passMode=PASS&playType=SPF')
+    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=12) as response:
+        page=response.read().decode('utf-8')
+    data={}
+    if '胜平负' not in page or 'mk="' not in page:raise ValueError('listing missing')
+    for tr in re.findall(r'<tr\b[^>]*>.*?</tr>',page,re.I|re.S):
+        row=' '.join(html.unescape(re.sub('<[^>]+>',' ',tr)).split())
+        mk=re.search(r'mk="(\d{8})-(\d{3})"',tr)
+        if not mk or mk[1]!=day.strftime('%Y%m%d') or 'end="false"' not in tr:continue
+        nm=re.match(r'(周[一二三四五六日天])\s*(\d{3})\s+(\S+)',row)
+        kt=re.search(r'比赛开始时间[：:](\d{4}-\d\d-\d\d \d\d:\d\d)',tr)
+        et=re.search(r'endtime="(\d{4}-\d\d-\d\d \d\d:\d\d)"',tr)
+        pair=re.search(r'\d\d:\d\d\s+(?:\[[^\]]*\]\s*)?(\S+)\s+vs\s+(\S+?)\s*(?:\[[^\]]*\]\s*)?0\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)',row,re.I)
+        if not(nm and kt and et and pair and mk[2]==nm[2]):continue
+        kick=parse(kt[1]+'+08:00');endtime=parse(et[1]+'+08:00')
+        if endtime.date()!=day or not when<endtime<=kick:continue
+        prices=[float(x) for x in pair.groups()[2:]]
+        if not all(1<x<100 for x in prices):continue
+        data[nm[1]+nm[2]]=dict(league=nm[3],home=pair[1],away=pair[2],kick=kick.isoformat(),until=endtime.isoformat(),sp=prices)
+    return data
+
+def daily(s):
+    when=parse(s['asof']).astimezone(timezone(timedelta(hours=8)))
+    day=when.date()
+    info=dict(day=day.isoformat(),asof=s['asof'],expires=s['expires'],ok=False,issues=len(s['errors']),listed=0,matched=0,scored=0,singles=0,entries=[])
+    try:
+        with ThreadPoolExecutor(2) as pool:
+            singles,offers=pool.map(lambda mode:cn_market(mode,day,when),['single','pass'])
+        offers={**offers,**{k:v for k,v in singles.items() if k not in offers}}
+        alias={'曼彻斯特城':'曼城','曼彻斯特联':'曼联','诺丁汉':'诺丁汉森林','埃弗顿':'埃弗顿','纽卡斯尔联':'纽卡斯尔','纽卡':'纽卡斯尔','莱切城':'莱斯特城','狼队':'狼队','亚特兰':'亚特兰大','国米':'国际米兰','尤文':'尤文图斯','皇马':'皇家马德里','巴萨':'巴塞罗那','马竞':'马德里竞技','马德里竞技':'马德里竞技','拉科':'拉科鲁尼亚','莱比锡红牛':'莱比锡','拜仁慕尼黑':'拜仁','霍芬海姆':'霍芬海姆','葡国民':'马德拉国民','维拉':'阿斯顿维拉','瓦伦西亚':'巴伦西亚','布莱顿':'布赖顿','毕尔巴鄂竞技':'毕尔巴鄂','皇家贝蒂斯':'贝蒂斯','里斯本竞技':'葡萄牙体育','多特':'多特蒙德','门兴格拉德巴赫':'门兴','热刺':'托特纳姆热刺'}
+        norm=lambda x:alias.get(name(x),name(x))
+        info['listed']=len(offers)
+        for num,o in offers.items():
+            hits=[g for g in s['games'] if LG[g['league']]==o['league'] and parse(g['kick'])==parse(o['kick']) and all(norm(g[k])==norm(o[k]) for k in ('home','away'))]
+            if len(hits)!=1:continue
+            g=hits[0];d=g['decision'];single=singles.get(num)==o
+            info['matched']+=1;info['singles']+=int(single);info['scored']+=int('probs' in d)
+            j=d.get('pick')
+            item=dict(num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,valid=False)
+            if j is not None and d.get('probs'):
+                sp=o['sp'][j];ev=d['probs'][j]*sp-1
+                item.update(side=OUT[j],sp=sp,external=d['odds'][j],floor=d['threshold'],p=round(d['probs'][j],5),ev=round(ev,5),valid=bool(single and ev>=.05 and sp>=d['threshold'] and min(d['base'][j],d['steam'][j])*sp>1))
+            info['entries'].append(item)
+        info['ok']=True
+        print('CN inputs',len(offers),'matched',info['matched'],'single',info['singles'],'pass',sum(m['valid'] for m in info['entries']))
+    except Exception as exc:
+        print('CN unavailable',type(exc).__name__);info['entries']=[]
+    (ROOT/'daily.json').write_text(encode(info)+'\n')
 
 def action(m):
     d=m['decision'];j=d['pick']
@@ -273,3 +325,4 @@ if __name__=='__main__':
     except Exception as e:
         print('Roster refresh failed:',type(e).__name__);snapshot['squads_error']=True
     publish(snapshot,state)
+    daily(snapshot)
