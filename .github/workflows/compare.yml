@@ -14,6 +14,8 @@ jobs:
       - name: Compare current club and player coverage
         shell: python
         run: |
+          import sys
+          sys.path.insert(0,'.')
           from decision import Engine
           import odds_monitor as om
           from pathlib import Path
