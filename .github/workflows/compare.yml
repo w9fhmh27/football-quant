@@ -14,17 +14,31 @@ jobs:
       - name: Check Sporttery schedule
         shell: python
         run: |
-          import re,urllib.request as u,concurrent.futures as cf
-          urls=['https://zx.500star.com/jczq/jjzs.php?play=2','https://www.cpbao.com/jczq/scheme%21editNew.action?passMode=SINGLE&playType=SPF','https://cpbao.com/jczq/scheme%21editNew.action?passMode=PASS&playType=SPF','https://open.500.com/iframe/kaijiang/jczq.php','https://www.csh.space/sporttery/']
-          for url in urls[1:3]:
-              with u.urlopen(u.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=12) as f:
-                  a=f.read().decode('utf-8','replace')
-              a=' '.join(a.split())
-              print('matches',url)
-              for m in re.finditer(r'<tr\b[^>]*>.*?</tr>',a,flags=re.S):
-                  row=m.group();z=' '.join(re.sub('<[^>]+>',' ',row).split())
-                  if re.search('周一|周二|周日',z) and len(z)<450:
-                      print(z[:210]);
-                      if '周一' in z and 'PASS' in url: print(row[:550]);
-                      if '热刺' in z: print(row[550:1670])
-              print('times',re.findall(r'2026-12-1[45] [\d:]+',a)[:10],re.findall('charset=.{1,10}',a)[:1])
+          import re,html,urllib.request
+          from datetime import datetime, timezone, timedelta
+          parse=datetime.fromisoformat
+          def cn_market(mode,day,when):
+              url=('https://www.cpbao.com/jczq/scheme%21editNew.action?passMode=SINGLE&playType=SPF' if mode=='single' else 'https://cpbao.com/jczq/scheme%21editNew.action?passMode=PASS&playType=SPF')
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=12) as response:
+                  page=response.read().decode('utf-8')
+              data={}
+              if '胜平负' not in page or 'mk="' not in page:raise ValueError('listing missing')
+              for tr in re.findall(r'<tr\b[^>]*>.*?</tr>',page,re.I|re.S):
+                  row=' '.join(html.unescape(re.sub('<[^>]+>',' ',tr)).split())
+                  mk=re.search(r'mk="(\d{8})-(\d{3})"',tr)
+                  if not mk or mk[1]!=day.strftime('%Y%m%d') or 'end="false"' not in tr:continue
+                  nm=re.match(r'(周[一二三四五六日天])\s*(\d{3})\s+(\S+)',row)
+                  kt=re.search(r'比赛开始时间[：:](\d{4}-\d\d-\d\d \d\d:\d\d)',tr)
+                  et=re.search(r'endtime="(\d{4}-\d\d-\d\d \d\d:\d\d)"',tr)
+                  pair=re.search(r'\d\d:\d\d\s+(?:\[[^\]]*\]\s*)?(\S+)\s+vs\s+(\S+?)\s*(?:\[[^\]]*\]\s*)?0\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)',row,re.I)
+                  if not(nm and kt and et and pair and mk[2]==nm[2]):continue
+                  kick=parse(kt[1]+'+08:00');endtime=parse(et[1]+'+08:00')
+                  if endtime.date()!=day or not when<endtime<=kick:continue
+                  prices=[float(x) for x in pair.groups()[2:]]
+                  if not all(1<x<100 for x in prices):continue
+                  data[nm[1]+nm[2]]=dict(league=nm[3],home=pair[1],away=pair[2],kick=kick.isoformat(),until=endtime.isoformat(),sp=prices)
+              return data
+          
+          t=datetime.now(timezone(timedelta(hours=8)))
+          for mode in ['single','pass']:
+              print(mode,cn_market(mode,t.date(),t))
