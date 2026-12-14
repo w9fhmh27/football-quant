@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>今日五大联赛</title>
+<title>足彩预测系统</title>
 <style>
   :root {
     --bg: #0b111c;
@@ -126,13 +126,10 @@
 <div class="wrap">
   <header>
     <div>
-      <h1 id="page-title">今日五大联赛</h1>
+      <h1>足彩预测系统</h1>
       <div class="meta" id="page-meta">加载中...</div>
     </div>
-    <div class="actions">
-      <a class="btn" href="https://github.com/w9fhmh27/football-quant/blob/main/monitor/review.md" target="_blank">复盘</a>
-      <button class="btn refresh-btn" onclick="reloadData(true)">刷新</button>
-    </div>
+    <a class="btn" href="https://github.com/w9fhmh27/football-quant/blob/main/monitor/review.md" target="_blank">复盘</a>
   </header>
 
   <div class="sec-title"><span>当日建议</span></div>
@@ -210,8 +207,7 @@ function render() {
   const isWeekend = (nowCN.getUTCDay() === 0 || nowCN.getUTCDay() === 6);
   const cutLabel = isWeekend ? '22:30' : '21:30';
 
-  document.getElementById('page-title').textContent = `${fmtDayLabel(asofDay)} · 五大联赛`;
-  document.getElementById('page-meta').textContent = `${fmtHM(DATA.asof)} 更新 · ${cutLabel} 截单`;
+  document.getElementById('page-meta').textContent = `${fmtDayLabel(asofDay)} · ${fmtHM(DATA.asof)} · ${cutLabel} 截单`;
 
   const cnPlan = (DATA.cn && DATA.cn.plan) || {};
   const cnSingles = cnPlan.singles || [];
@@ -370,9 +366,7 @@ function render() {
   }).join('');
 }
 
-async function reloadData(manual) {
-  const btn = document.querySelector('.refresh-btn');
-  if (manual && btn) btn.textContent = '刷新中';
+async function reloadData() {
   try {
     const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
     if (r.ok) {
@@ -381,14 +375,12 @@ async function reloadData(manual) {
     }
   } catch (e) {
     if (DATA) render();
-  } finally {
-    if (manual && btn) btn.textContent = '刷新';
   }
 }
 
 if (DATA) render();
-reloadData(false);
-setInterval(() => reloadData(false), 120000);
+reloadData();
+setInterval(reloadData, 120000);
 </script>
 </body>
 </html>
