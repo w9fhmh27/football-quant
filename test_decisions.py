@@ -134,5 +134,36 @@ class Checks(unittest.TestCase):
         s,_=totals(ledger,{})
         self.assertAlmostEqual(s['clv'],2.0*0.55-1.0,places=5)
         self.assertIn('1.2',s['by_version'])
+    def test_free_crawler_parsers(self):
+        import multibook as mb
+        # 1. Pinnacle parser
+        pin_evs=mb.parse_pinnacle_league(
+            [{'id':1,'type':'matchup','isLive':False,'parentId':None,'startTime':'2026-12-19T17:30:00Z',
+              'participants':[{'alignment':'home','name':'Liverpool'},{'alignment':'away','name':'Tottenham Hotspur'}]}],
+            [{'matchupId':1,'period':0,'type':'moneyline','isAlternate':False,'status':'open',
+              'prices':[{'designation':'home','price':-103},{'designation':'draw','price':290},{'designation':'away','price':273}],
+              'limits':[{'amount':3000,'type':'maxRiskStake'}]}],
+        )
+        self.assertEqual(len(pin_evs),1)
+        self.assertAlmostEqual(pin_evs[0]['books']['pinnacle']['odds'][0],1.971,places=2)
+        # 2. Kambi/Unibet parser
+        kb_evs=mb.parse_kambi_league({'events':[{'event':{'state':'NOT_STARTED','homeName':'Hull City','awayName':'Tottenham','start':'2026-12-14T20:00:00Z'},
+            'betOffers':[{'outcomes':[{'type':'OT_ONE','odds':4500},{'type':'OT_CROSS','odds':3700},{'type':'OT_TWO','odds':1790}]}]}]})
+        self.assertEqual(kb_evs[0]['books']['unibet']['odds'],[4.5,3.7,1.79])
+        # 3. Polymarket parser
+        pm_evs=mb.parse_polymarket_events([{'title':'Hull City AFC vs. Tottenham Hotspur FC','startTime':'2026-12-14T20:00:00Z',
+            'markets':[
+                {'sportsMarketType':'moneyline','groupItemTitle':'Hull City AFC','outcomePrices':'["0.215","0.785"]'},
+                {'sportsMarketType':'moneyline','groupItemTitle':'Draw (Hull City vs Spurs)','outcomePrices':'["0.265","0.735"]'},
+                {'sportsMarketType':'moneyline','groupItemTitle':'Tottenham Hotspur FC','outcomePrices':'["0.515","0.485"]'},
+            ]}])
+        self.assertEqual(len(pm_evs),1)
+        self.assertIn('polymarket',pm_evs[0]['books'])
+        # 4. ESPN Bet365 parser
+        b365=mb.parse_espn_core_bet365({'items':[
+            {'provider':{'id':'100'}},
+            {'provider':{'id':'2000'},'homeTeamOdds':{'odds':{'value':4.1}},'drawOdds':{'value':3.6},'awayTeamOdds':{'odds':{'value':1.9}}}
+        ]})
+        self.assertEqual(b365,[4.1,3.6,1.9])
 
 if __name__=='__main__':unittest.main(verbosity=2)

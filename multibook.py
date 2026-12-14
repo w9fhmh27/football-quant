@@ -1,20 +1,28 @@
-"""Multi-bookmaker odds aggregation, sharp-to-soft lead-lag, and time-series trend analysis.
+"""Free multi-bookmaker odds scraper, sharp-to-soft lead-lag, and time-series trend engine.
 
-Supports The Odds API v4 (regions=eu, markets=h2h, 1 credit/league/request) with strict
-quota protection, active-league filtering, dynamic TTL caching, and graceful fallback to
-single-book time-series tracking when ODDS_API_KEY is not configured.
+Collects real-time Top-5 European league 1X2 odds directly from open public JSON endpoints
+without requiring any API key or credit card:
+  1. Pinnacle (sharpest global bookmaker, guest Arcadia JSON)
+  2. Polymarket (global real-money prediction exchange, Gamma API)
+  3. Unibet / Kambi (major European retail bookmaker, Kambi CDN)
+  4. Bet365 (world's largest retail bookmaker, via ESPN Core API provider 2000)
+  5. DraftKings (existing ESPN provider 100)
+Optionally merges extra EU bookmakers from The Odds API v4 if ODDS_API_KEY is set.
 """
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import os
 import re
 import sys
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -27,8 +35,9 @@ if str(CORE_DIR) not in sys.path:
 from layer2_model.quant_baseline import power_devig
 
 UTC = timezone.utc
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}
 
-# ESPN league code -> The Odds API v4 sport key (Top 5 European leagues)
+# ESPN league code -> The Odds API v4 sport key (optional)
 SPORT_KEYS: Dict[str, str] = {
     "eng.1": "soccer_epl",
     "esp.1": "soccer_spain_la_liga",
@@ -37,9 +46,37 @@ SPORT_KEYS: Dict[str, str] = {
     "fra.1": "soccer_france_ligue_one",
 }
 
-# Ordered preference for sharpest market benchmark among EU/global bookmakers
+# Pinnacle public guest API league IDs (sportId=29 Soccer)
+PINNACLE_LEAGUES: Dict[str, int] = {
+    "eng.1": 1980,
+    "esp.1": 2196,
+    "ita.1": 2436,
+    "ger.1": 1842,
+    "fra.1": 2036,
+}
+
+# Kambi (Unibet) public offering paths
+KAMBI_LEAGUES: Dict[str, str] = {
+    "eng.1": "football/england/premier_league",
+    "esp.1": "football/spain/la_liga",
+    "ita.1": "football/italy/serie_a",
+    "ger.1": "football/germany/bundesliga",
+    "fra.1": "football/france/ligue_1",
+}
+
+# Polymarket Gamma API series IDs
+POLYMARKET_SERIES: Dict[str, int] = {
+    "eng.1": 10188,
+    "esp.1": 10193,
+    "ita.1": 10203,
+    "ger.1": 10194,
+    "fra.1": 10195,
+}
+
+# Ordered preference for sharpest market benchmark
 SHARP_PRIORITY: Tuple[str, ...] = (
     "pinnacle",
+    "polymarket",
     "betfair_ex_eu",
     "matchbook",
     "smarkets",
@@ -48,30 +85,31 @@ SHARP_PRIORITY: Tuple[str, ...] = (
 
 BOOK_LABELS: Dict[str, str] = {
     "pinnacle": "Pinnacle",
+    "polymarket": "Polymarket交易所",
     "betfair_ex_eu": "Betfair交易所",
     "betfair_ex_uk": "Betfair UK",
     "matchbook": "Matchbook",
     "smarkets": "Smarkets",
+    "unibet": "Unibet",
+    "unibet_eu": "Unibet",
+    "bet365": "Bet365",
+    "draftkings": "DraftKings",
     "onexbet": "1xBet",
     "marathonbet": "Marathonbet",
-    "unibet_eu": "Unibet",
-    "unibet": "Unibet",
     "betsson": "Betsson",
     "coolbet": "Coolbet",
     "tipico_de": "Tipico",
     "nordicbet": "NordicBet",
     "williamhill": "William Hill",
-    "bet365": "Bet365",
-    "draftkings": "DraftKings",
 }
 
 _STOPWORDS = {
     "fc", "cf", "sc", "ac", "as", "sv", "rc", "cd", "ud", "sd", "ss", "us",
-    "afc", "cfc", "kv", "kvc", "kaa", "ksv", "rkc", "vvv", "pec", "nec",
-    "de", "la", "el", "le", "les", "st", "saint", "club", "sporting",
-    "athletic", "atletico", "real", "racing", "olympique", "calcio",
-    "united", "city", "town", "rovers", "wanderers", "albion", "hotspur",
-    "1", "04", "05", "07", "1846", "1899", "1909", "98", "96", "bsc", "vfl", "vfb", "tsg", "fsv", "rb", "sl", "sk",
+    "afc", "cfc", "bc", "rcd", "ogc", "aj", "stade", "de", "la", "el", "le", "les",
+    "st", "saint", "club", "sporting", "athletic", "atletico", "real", "racing",
+    "olympique", "calcio", "united", "city", "town", "rovers", "wanderers",
+    "albion", "hotspur", "1", "04", "05", "07", "1846", "1899", "1909", "98",
+    "96", "bsc", "vfl", "vfb", "tsg", "fsv", "rb", "sl", "sk", "bc", "hsv",
 }
 
 _TEAM_CANON: Dict[str, str] = {
@@ -82,24 +120,43 @@ _TEAM_CANON: Dict[str, str] = {
     "wolverhampton wanderers": "wolverhampton",
     "spurs": "tottenham",
     "tottenham hotspur": "tottenham",
+    "tottenham hotspur fc": "tottenham",
+    "hull city afc": "hull city",
     "nottm forest": "nottingham forest",
+    "nottingham forest fc": "nottingham forest",
     "brighton and hove albion": "brighton",
+    "brighton and hove albion fc": "brighton",
+    "west ham": "west ham united",
+    "newcastle": "newcastle united",
     "west brom": "west bromwich",
-    "west bromwich albion": "west bromwich",
     "sheff utd": "sheffield united",
-    "sheff wed": "sheffield wednesday",
-    "qpr": "queens park rangers",
     "inter": "internazionale",
     "inter milan": "internazionale",
+    "fc internazionale milano": "internazionale",
     "ac milan": "milan",
     "as roma": "roma",
     "ss lazio": "lazio",
+    "ssc napoli": "napoli",
+    "atalanta bc": "atalanta",
+    "genoa cfc": "genoa",
     "hellas verona": "verona",
+    "ac monza": "monza",
     "psg": "paris saint germain",
     "paris sg": "paris saint germain",
+    "olympique marseille": "marseille",
+    "olympique de marseille": "marseille",
+    "olympique lyonnais": "lyon",
+    "as monaco": "monaco",
+    "stade brestois": "brest",
+    "stade brestois 29": "brest",
+    "stade rennais": "rennes",
+    "rc lens": "lens",
+    "rc strasbourg": "strasbourg",
+    "lille osc": "lille",
     "bayern": "bayern munich",
     "fc bayern munchen": "bayern munich",
     "fc bayern munich": "bayern munich",
+    "sv werder bremen": "werder bremen",
     "borussia monchengladbach": "monchengladbach",
     "gladbach": "monchengladbach",
     "1 fc koln": "cologne",
@@ -107,6 +164,7 @@ _TEAM_CANON: Dict[str, str] = {
     "fc cologne": "cologne",
     "1 fc union berlin": "union berlin",
     "fsv mainz 05": "mainz",
+    "1 fsv mainz 05": "mainz",
     "mainz 05": "mainz",
     "fc st pauli": "st pauli",
     "bayer 04 leverkusen": "leverkusen",
@@ -117,42 +175,50 @@ _TEAM_CANON: Dict[str, str] = {
     "vfb stuttgart": "stuttgart",
     "sc freiburg": "freiburg",
     "tsg hoffenheim": "hoffenheim",
-    "werder bremen": "bremen",
+    "tsg 1899 hoffenheim": "hoffenheim",
+    "hamburger sv": "hamburg sv",
+    "hamburg": "hamburg sv",
+    "fc schalke 04": "schalke 04",
+    "fc augsburg": "augsburg",
+    "sc paderborn 07": "paderborn",
+    "sv elversberg": "elversberg",
     "athletic bilbao": "athletic club",
     "atletico madrid": "atletico madrid",
+    "atletico de madrid": "atletico madrid",
     "real betis": "betis",
+    "real betis balompie": "betis",
     "celta de vigo": "celta vigo",
+    "rc celta de vigo": "celta vigo",
+    "rcd espanyol": "espanyol",
+    "rcd espanyol de barcelona": "espanyol",
     "deportivo alaves": "alaves",
     "deportivo la coruna": "deportivo",
-    "sporting cp": "sporting lisbon",
-    "sporting braga": "braga",
-    "vitoria sc": "vitoria guimaraes",
-    "vitoria de guimaraes": "vitoria guimaraes",
-    "psv": "psv eindhoven",
-    "az": "az alkmaar",
-    "ajax": "ajax amsterdam",
-    "feyenoord": "feyenoord rotterdam",
-    "union saint gilloise": "union st gilloise",
-    "royale union saint gilloise": "union st gilloise",
-    "union sg": "union st gilloise",
-    "royal antwerp": "antwerp",
-    "oh leuven": "oud heverlee leuven",
-    "st truiden": "sint truidense",
-    "sint truiden": "sint truidense",
-    "standard liege": "standard liege",
-    "cercle brugge": "cercle brugge",
-    "club brugge": "club brugge",
-    "kaa gent": "gent",
-    "krc genk": "genk",
-    "racing genk": "genk",
-    "rsc anderlecht": "anderlecht",
-    "sporting charleroi": "charleroi",
-    "royal charleroi": "charleroi",
+    "rc deportivo la coruna": "deportivo",
+    "fc barcelona": "barcelona",
+    "real madrid cf": "real madrid",
+    "real sociedad": "real sociedad",
+    "villarreal cf": "villarreal",
+    "ca osasuna": "osasuna",
+    "valencia cf": "valencia",
+    "sevilla fc": "sevilla",
+    "getafe cf": "getafe",
+    "rayo vallecano": "rayo vallecano",
 }
 
 
 def _parse_iso(ts: str) -> datetime:
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+
+
+def _american_to_decimal(price: Any) -> Optional[float]:
+    try:
+        v = float(price)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(v) or abs(v) < 100.0:
+        return None
+    dec = 1.0 + (v / 100.0 if v > 0 else 100.0 / abs(v))
+    return round(dec, 3) if 1.01 < dec < 100.0 else None
 
 
 def _valid_trio(odds: Any) -> bool:
@@ -161,7 +227,7 @@ def _valid_trio(odds: Any) -> bool:
     if not all(isinstance(x, (int, float)) and math.isfinite(x) and 1.01 < x < 100.0 for x in odds):
         return False
     overround = sum(1.0 / float(x) for x in odds)
-    return 0.98 <= overround <= 1.25
+    return 0.96 <= overround <= 1.25
 
 
 def normalize_team(name: str) -> str:
@@ -172,7 +238,12 @@ def normalize_team(name: str) -> str:
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     text = text.lower().replace("&", " and ")
     text = re.sub(r"[^a-z0-9]+", " ", text).strip()
-    return _TEAM_CANON.get(text, text)
+    if text in _TEAM_CANON:
+        return _TEAM_CANON[text]
+    # Strip trailing fc/afc/cf/sc/bc if not matched directly
+    stripped = re.sub(r"\b(?:fc|afc|cf|sc|ac|bc|cfc|rcd|rc|ud|cd|sd|ss|sv|vfb|vfl|tsg|fsv)\b", " ", text)
+    stripped = re.sub(r"\s+", " ", stripped).strip()
+    return _TEAM_CANON.get(stripped, stripped or text)
 
 
 def _team_tokens(name: str) -> set[str]:
@@ -198,6 +269,255 @@ def team_similarity(a: str, b: str) -> float:
         return 0.0
     return inter / max(len(ta), len(tb))
 
+
+def _http_json(url: str, timeout: int = 10) -> Any:
+    req = urllib.request.Request(url, headers={**UA, "Accept-Encoding": "gzip"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+        if raw[:2] == b"\x1f\x8b":
+            raw = gzip.decompress(raw)
+        return json.loads(raw.decode("utf-8"))
+
+
+# ---------------------------------------------------------------------------
+# Free Source 1: Pinnacle public guest Arcadia API (sharpest global benchmark)
+# ---------------------------------------------------------------------------
+
+def parse_pinnacle_league(
+    matchups: List[Dict[str, Any]],
+    markets: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """Joins Pinnacle matchups + straight moneyline (period=0) markets into normalized events."""
+    ml_by_mid: Dict[int, Dict[str, Any]] = {}
+    for mk in markets or []:
+        if mk.get("period") != 0 or mk.get("type") != "moneyline":
+            continue
+        if mk.get("isAlternate") or mk.get("status") not in ("open", None):
+            continue
+        mid = mk.get("matchupId")
+        if mid is not None and mid not in ml_by_mid:
+            ml_by_mid[mid] = mk
+
+    events: List[Dict[str, Any]] = []
+    for m in matchups or []:
+        if m.get("type") != "matchup" or m.get("isLive") or m.get("parentId") is not None:
+            continue
+        mid = m.get("id")
+        mk = ml_by_mid.get(mid)
+        if not mk:
+            continue
+        parts = m.get("participants") or []
+        home = next((p.get("name") for p in parts if p.get("alignment") == "home"), None)
+        away = next((p.get("name") for p in parts if p.get("alignment") == "away"), None)
+        kick = m.get("startTime")
+        if not (home and away and kick):
+            continue
+        pmap = {p.get("designation"): _american_to_decimal(p.get("price")) for p in mk.get("prices") or []}
+        trio = [pmap.get("home"), pmap.get("draw"), pmap.get("away")]
+        if not _valid_trio(trio):
+            continue
+        lim = next((x.get("amount") for x in mk.get("limits") or [] if x.get("type") == "maxRiskStake"), None)
+        events.append({
+            "home": home,
+            "away": away,
+            "kick": kick,
+            "books": {
+                "pinnacle": {
+                    "title": "Pinnacle",
+                    "odds": trio,
+                    "limit": lim,
+                }
+            },
+        })
+    return events
+
+
+def fetch_pinnacle_league(league: str, timeout: int = 10) -> Tuple[List[Dict[str, Any]], Optional[str]]:
+    lid = PINNACLE_LEAGUES.get(league)
+    if not lid:
+        return [], None
+    try:
+        base = f"https://guest.api.arcadia.pinnacle.com/0.1/leagues/{lid}"
+        matchups = _http_json(f"{base}/matchups", timeout=timeout)
+        markets = _http_json(f"{base}/markets/straight", timeout=timeout)
+        return parse_pinnacle_league(matchups, markets), None
+    except Exception as exc:
+        return [], f"pinnacle:{league}:{type(exc).__name__}"
+
+
+# ---------------------------------------------------------------------------
+# Free Source 2: Kambi / Unibet European public CDN
+# ---------------------------------------------------------------------------
+
+def parse_kambi_league(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Parses Kambi listView matches.json into normalized Unibet 1X2 events."""
+    events: List[Dict[str, Any]] = []
+    for item in (payload or {}).get("events") or []:
+        ev = item.get("event") or {}
+        if ev.get("state") == "STARTED":
+            continue
+        home = ev.get("homeName")
+        away = ev.get("awayName")
+        kick = ev.get("start")
+        if not (home and away and kick):
+            continue
+        trio = None
+        for offer in item.get("betOffers") or []:
+            outcomes = offer.get("outcomes") or []
+            if len(outcomes) != 3:
+                continue
+            omap = {}
+            for oc in outcomes:
+                t = oc.get("type")
+                raw_o = oc.get("odds")
+                if t in ("OT_ONE", "OT_CROSS", "OT_TWO") and isinstance(raw_o, (int, float)) and raw_o > 1000:
+                    omap[t] = round(float(raw_o) / 1000.0, 3)
+            if len(omap) == 3:
+                cand = [omap["OT_ONE"], omap["OT_CROSS"], omap["OT_TWO"]]
+                if _valid_trio(cand):
+                    trio = cand
+                    break
+        if trio:
+            events.append({
+                "home": home,
+                "away": away,
+                "kick": kick,
+                "books": {
+                    "unibet": {
+                        "title": "Unibet",
+                        "odds": trio,
+                    }
+                },
+            })
+    return events
+
+
+def fetch_kambi_league(league: str, timeout: int = 10) -> Tuple[List[Dict[str, Any]], Optional[str]]:
+    path = KAMBI_LEAGUES.get(league)
+    if not path:
+        return [], None
+    try:
+        url = f"https://eu-offering-api.kambicdn.com/offering/v2018/ub/listView/{path}/all/matches.json?lang=en_GB&market=GB"
+        return parse_kambi_league(_http_json(url, timeout=timeout)), None
+    except Exception as exc:
+        return [], f"unibet:{league}:{type(exc).__name__}"
+
+
+# ---------------------------------------------------------------------------
+# Free Source 3: Polymarket Gamma API (real-money global prediction exchange)
+# ---------------------------------------------------------------------------
+
+def parse_polymarket_events(raw_events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Extracts 3-way match moneyline probabilities from Polymarket Gamma events."""
+    events: List[Dict[str, Any]] = []
+    for ev in raw_events or []:
+        title = str(ev.get("title") or "")
+        if " - " in title or " vs. " not in title and " vs " not in title:
+            continue
+        parts = re.split(r"\s+vs\.?\s+", title, maxsplit=1)
+        if len(parts) != 2:
+            continue
+        home, away = parts[0].strip(), parts[1].strip()
+        kick = ev.get("startTime") or ev.get("endDate")
+        if not kick:
+            continue
+
+        ml_markets = [mk for mk in ev.get("markets") or [] if mk.get("sportsMarketType") == "moneyline"]
+        if len(ml_markets) != 3:
+            continue
+
+        p_h = p_d = p_a = None
+        for mk in ml_markets:
+            lbl = str(mk.get("groupItemTitle") or mk.get("question") or "")
+            raw_prices = mk.get("outcomePrices")
+            if isinstance(raw_prices, str):
+                try:
+                    raw_prices = json.loads(raw_prices)
+                except Exception:
+                    continue
+            if not isinstance(raw_prices, list) or not raw_prices:
+                continue
+            try:
+                yes_p = float(raw_prices[0])
+            except (TypeError, ValueError):
+                continue
+            if not (0.01 < yes_p < 0.99):
+                continue
+            if lbl.lower().startswith("draw"):
+                p_d = yes_p
+            else:
+                sh = team_similarity(home, lbl)
+                sa = team_similarity(away, lbl)
+                if sh >= sa and sh >= 0.45:
+                    p_h = yes_p
+                elif sa > sh and sa >= 0.45:
+                    p_a = yes_p
+
+        if p_h and p_d and p_a:
+            trio = [round(1.0 / p_h, 3), round(1.0 / p_d, 3), round(1.0 / p_a, 3)]
+            if _valid_trio(trio):
+                events.append({
+                    "home": home,
+                    "away": away,
+                    "kick": kick,
+                    "books": {
+                        "polymarket": {
+                            "title": "Polymarket交易所",
+                            "odds": trio,
+                        }
+                    },
+                })
+    return events
+
+
+def fetch_polymarket_league(league: str, now: datetime, timeout: int = 12) -> Tuple[List[Dict[str, Any]], Optional[str]]:
+    sid = POLYMARKET_SERIES.get(league)
+    if not sid:
+        return [], None
+    try:
+        min_end = (now - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        url = (
+            f"https://gamma-api.polymarket.com/events?series_id={sid}"
+            f"&active=true&closed=false&end_date_min={min_end}&limit=30"
+        )
+        return parse_polymarket_events(_http_json(url, timeout=timeout)), None
+    except Exception as exc:
+        return [], f"polymarket:{league}:{type(exc).__name__}"
+
+
+# ---------------------------------------------------------------------------
+# Free Source 4: Bet365 via ESPN Core Odds API (provider id=2000)
+# ---------------------------------------------------------------------------
+
+def parse_espn_core_bet365(payload: Dict[str, Any]) -> Optional[List[float]]:
+    """Extracts Bet365 (provider 2000) decimal 1X2 odds from ESPN Core API."""
+    for item in (payload or {}).get("items") or []:
+        pid = str((item.get("provider") or {}).get("id") or "")
+        if pid != "2000":
+            continue
+        h = ((item.get("homeTeamOdds") or {}).get("odds") or {}).get("value")
+        d = (item.get("drawOdds") or {}).get("value")
+        a = ((item.get("awayTeamOdds") or {}).get("odds") or {}).get("value")
+        trio = [h, d, a]
+        if _valid_trio(trio):
+            return [round(float(x), 3) for x in trio]
+    return None
+
+
+def fetch_espn_bet365(game: Dict[str, Any], timeout: int = 8) -> Tuple[str, Optional[List[float]]]:
+    gid = game["id"]
+    lg = game["league"]
+    url = f"https://sports.core.api.espn.com/v2/sports/soccer/leagues/{lg}/events/{gid}/competitions/{gid}/odds"
+    try:
+        time.sleep(0.08)
+        return gid, parse_espn_core_bet365(_http_json(url, timeout=timeout))
+    except Exception:
+        return gid, None
+
+
+# ---------------------------------------------------------------------------
+# Optional Source 5: The Odds API v4 (only if ODDS_API_KEY env var is set)
+# ---------------------------------------------------------------------------
 
 def parse_odds_api_events(raw_events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Parses The Odds API v4 /odds response into normalized per-event bookmaker quotes."""
@@ -247,28 +567,6 @@ def parse_odds_api_events(raw_events: List[Dict[str, Any]]) -> List[Dict[str, An
     return parsed
 
 
-def match_event_to_game(game: Dict[str, Any], events: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
-    """Matches an ESPN game dict to a parsed Odds API event by kickoff time + team similarity."""
-    g_kick = _parse_iso(game["kick"])
-    best_ev = None
-    best_score = 0.0
-    for ev in events:
-        try:
-            e_kick = _parse_iso(ev["kick"])
-        except Exception:
-            continue
-        if abs((e_kick - g_kick).total_seconds()) > 2400:  # ±40 min tolerance
-            continue
-        sh = team_similarity(game["home"], ev["home"])
-        sa = team_similarity(game["away"], ev["away"])
-        if sh >= 0.5 and sa >= 0.5:
-            score = sh + sa
-            if score > best_score:
-                best_score = score
-                best_ev = ev
-    return best_ev
-
-
 def fetch_league_odds(
     sport_key: str,
     api_key: str,
@@ -285,7 +583,7 @@ def fetch_league_odds(
         "dateFormat": "iso",
     })
     url = f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds/?{qs}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; FootballQuant/1.1)"})
+    req = urllib.request.Request(url, headers=UA)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             raw = json.load(resp)
@@ -300,6 +598,35 @@ def fetch_league_odds(
         return [], {}, f"HTTP {exc.code}"
     except Exception as exc:
         return [], {}, f"{type(exc).__name__}: {str(exc)[:80]}"
+
+
+# ---------------------------------------------------------------------------
+# Event matching, consensus summary & trend analysis
+# ---------------------------------------------------------------------------
+
+def match_event_to_game(game: Dict[str, Any], events: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Matches an ESPN game dict to a parsed external event by kickoff time + team similarity."""
+    g_kick = _parse_iso(game["kick"])
+    best_ev = None
+    best_score = 0.0
+    for ev in events:
+        try:
+            e_kick = _parse_iso(ev["kick"])
+        except Exception:
+            continue
+        # Polymarket endDate can differ by a few hours from kickoff; allow ±18h only if exact teams match, else ±40m
+        dt_sec = abs((e_kick - g_kick).total_seconds())
+        sh = team_similarity(game["home"], ev["home"])
+        sa = team_similarity(game["away"], ev["away"])
+        if dt_sec > 2400:
+            if not (dt_sec <= 64800 and sh >= 0.85 and sa >= 0.85):
+                continue
+        if sh >= 0.5 and sa >= 0.5:
+            score = sh + sa - (dt_sec / 86400.0) * 0.1
+            if score > best_score:
+                best_score = score
+                best_ev = ev
+    return best_ev
 
 
 def summarize_books(
@@ -327,11 +654,7 @@ def summarize_books(
         return {}
 
     n = len(probs_by_book)
-    cons = [
-        round(sum(p[i] for p in probs_by_book.values()) / n, 5)
-        for i in range(3)
-    ]
-    # Re-normalize tiny rounding residual
+    cons = [round(sum(p[i] for p in probs_by_book.values()) / n, 5) for i in range(3)]
     s_cons = sum(cons)
     cons = [round(x / s_cons, 5) for x in cons]
 
@@ -357,7 +680,6 @@ def summarize_books(
         best_odds.append(round(float(merged[bk]["odds"][i]), 3))
         best_books.append(merged[bk]["title"])
 
-    # Per-book compact summary for UI display (sharpest first, then alphabetical)
     order_rank = {k: idx for idx, k in enumerate(SHARP_PRIORITY)}
     ordered_keys = sorted(probs_by_book.keys(), key=lambda k: (order_rank.get(k, 99), k == "draftkings", k))
     book_rows = [
@@ -385,6 +707,15 @@ def summarize_books(
         "books": book_rows,
         "_probs_map": {k: [round(x, 5) for x in v] for k, v in probs_by_book.items()},
     }
+
+
+def _dk_ev(sharp_probs: List[float], dk_current: Optional[Dict[str, Any]]) -> Optional[List[float]]:
+    if not dk_current or not all(k in dk_current for k in ("h", "d", "a")):
+        return None
+    odds = [float(dk_current["h"]), float(dk_current["d"]), float(dk_current["a"])]
+    if not _valid_trio(odds):
+        return None
+    return [round(sharp_probs[i] * odds[i] - 1.0, 5) for i in range(3)]
 
 
 def compute_trend(
@@ -415,7 +746,6 @@ def compute_trend(
     first_p = first.get("sharp_probs") or cur_p
     since_first = [round(cur_p[i] - first_p[i], 5) for i in range(3)]
 
-    # Pick reference point ~3h ago (or earliest point within 6h if younger)
     ref_3h = first
     cutoff = now - timedelta(hours=3)
     for pt in series:
@@ -430,20 +760,15 @@ def compute_trend(
     ref_p = ref_3h.get("sharp_probs") or first_p
     recent_3h = [round(cur_p[i] - ref_p[i], 5) for i in range(3)]
 
-    # Leading direction = largest positive probability push since first multi-book snapshot
     j = max(range(3), key=lambda i: since_first[i])
     delta_j = since_first[j]
 
-    # Cross-book breadth: how many common books moved in the same direction (+0.3pp threshold)
     first_map = first.get("probs_map") or {}
     common_keys = [k for k in cur_map if k in first_map]
     agree = sum(1 for k in common_keys if (cur_map[k][j] - first_map[k][j]) >= 0.003)
     breadth_total = len(common_keys) or n_books
     breadth_ratio = (agree / breadth_total) if breadth_total else 0.0
 
-    # Classify trend regime based on 14,583-match empirical calibration:
-    # +3pp..+8pp with cross-book consensus = sharp steam; >=+8pp = overheated risk;
-    # single-book jump without sharp/consensus move = noise.
     dk_only_jump = False
     if n_books >= 3 and "draftkings" in cur_map and "draftkings" in first_map:
         dk_max_move = max(abs(cur_map["draftkings"][i] - first_map["draftkings"][i]) for i in range(3))
@@ -475,25 +800,16 @@ def compute_trend(
     }
 
 
-def _dk_ev(sharp_probs: List[float], dk_current: Optional[Dict[str, Any]]) -> Optional[List[float]]:
-    if not dk_current or not all(k in dk_current for k in ("h", "d", "a")):
-        return None
-    odds = [float(dk_current["h"]), float(dk_current["d"]), float(dk_current["a"])]
-    if not _valid_trio(odds):
-        return None
-    return [round(sharp_probs[i] * odds[i] - 1.0, 5) for i in range(3)]
-
-
 def should_refresh_league(
     league: str,
     games: List[Dict[str, Any]],
     cache_entry: Optional[Dict[str, Any]],
     now: datetime,
     horizon_hours: int = 72,
-    ttl_minutes: int = 180,
-    near_ttl_minutes: int = 60,
+    ttl_minutes: int = 120,
+    near_ttl_minutes: int = 45,
 ) -> bool:
-    """Budget-aware refresh policy: only poll leagues with upcoming games within horizon."""
+    """Budget-aware refresh policy for optional The Odds API key."""
     upcoming = []
     for g in games:
         if g.get("league") != league:
@@ -530,8 +846,59 @@ def _save_json(path: Path, obj: Any) -> None:
     path.write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
-def enrich(snapshot: Dict[str, Any], root: Path = Path("monitor")) -> Dict[str, Any]:
-    """Enriches snapshot['games'] in-place with multi-book quotes, sharp consensus & trend."""
+def _collect_free_sources(
+    leagues_present: List[str],
+    games: List[Dict[str, Any]],
+    now: datetime,
+) -> Tuple[Dict[str, List[Dict[str, Any]]], Dict[str, List[float]], Dict[str, int], List[str]]:
+    """Concurrently crawls Pinnacle, Unibet/Kambi, Polymarket, and ESPN Bet365 (all free, zero key)."""
+    by_league: Dict[str, List[Dict[str, Any]]] = {lg: [] for lg in leagues_present}
+    source_hits = {"pinnacle": 0, "polymarket": 0, "unibet": 0, "bet365": 0}
+    errors: List[str] = []
+
+    jobs: List[Tuple[str, str]] = []
+    for lg in leagues_present:
+        jobs.append(("pinnacle", lg))
+        jobs.append(("unibet", lg))
+        jobs.append(("polymarket", lg))
+
+    def run_job(job: Tuple[str, str]) -> Tuple[str, str, List[Dict[str, Any]], Optional[str]]:
+        src, lg = job
+        if src == "pinnacle":
+            evs, err = fetch_pinnacle_league(lg)
+        elif src == "unibet":
+            evs, err = fetch_kambi_league(lg)
+        else:
+            evs, err = fetch_polymarket_league(lg, now)
+        return src, lg, evs, err
+
+    with ThreadPoolExecutor(6) as pool:
+        for src, lg, evs, err in pool.map(run_job, jobs):
+            if err:
+                errors.append(err)
+            if evs:
+                by_league[lg].extend(evs)
+                source_hits[src] += len(evs)
+
+    # Fetch Bet365 odds from ESPN Core API for upcoming priced games
+    bet365_map: Dict[str, List[float]] = {}
+    targets = [g for g in games if g.get("league") in SPORT_KEYS]
+    if targets:
+        with ThreadPoolExecutor(4) as pool:
+            for gid, trio in pool.map(fetch_espn_bet365, targets):
+                if trio:
+                    bet365_map[gid] = trio
+                    source_hits["bet365"] += 1
+
+    return by_league, bet365_map, source_hits, errors
+
+
+def enrich(
+    snapshot: Dict[str, Any],
+    root: Path = Path("monitor"),
+    enable_live_crawl: bool = True,
+) -> Dict[str, Any]:
+    """Enriches snapshot['games'] in-place with free multi-book quotes, sharp benchmark & trend."""
     now = _parse_iso(snapshot["asof"])
     api_key = (os.getenv("ODDS_API_KEY") or "").strip()
     regions = (os.getenv("ODDS_API_REGIONS") or "eu").strip()
@@ -548,30 +915,35 @@ def enrich(snapshot: Dict[str, Any], root: Path = Path("monitor")) -> Dict[str, 
     games = snapshot.get("games") or []
     leagues_present = sorted({g["league"] for g in games if g.get("league") in SPORT_KEYS})
 
-    fetched_count = 0
+    free_by_league: Dict[str, List[Dict[str, Any]]] = {lg: [] for lg in leagues_present}
+    bet365_map: Dict[str, List[float]] = {}
+    source_hits = {"pinnacle": 0, "polymarket": 0, "unibet": 0, "bet365": 0}
     errors: List[str] = []
-    quota = dict(cache.get("quota") or {})
 
-    if api_key:
+    if enable_live_crawl and leagues_present:
+        free_by_league, bet365_map, source_hits, free_errs = _collect_free_sources(leagues_present, games, now)
+        errors.extend(free_errs)
+
+    # Optional The Odds API merge (only if ODDS_API_KEY is configured)
+    fetched_api = 0
+    quota = dict(cache.get("quota") or {})
+    if enable_live_crawl and api_key:
         for lg in leagues_present:
             rem = quota.get("remaining")
             if rem is not None and rem <= min_reserve:
-                errors.append(f"额度保护暂停刷新(剩余 {rem})")
+                errors.append(f"OddsAPI额度保护(剩余 {rem})")
                 break
             entry = (cache.get("leagues") or {}).get(lg)
             if not should_refresh_league(lg, games, entry, now, horizon_hours, ttl_min, near_ttl_min):
                 continue
             events, q_new, err = fetch_league_odds(SPORT_KEYS[lg], api_key, regions=regions)
             if err:
-                errors.append(f"{lg}: {err}")
+                errors.append(f"oddsapi:{lg}:{err}")
                 continue
-            cache.setdefault("leagues", {})[lg] = {
-                "fetched_at": now.isoformat(),
-                "events": events,
-            }
+            cache.setdefault("leagues", {})[lg] = {"fetched_at": now.isoformat(), "events": events}
             if q_new:
                 quota.update({k: v for k, v in q_new.items() if v is not None})
-            fetched_count += 1
+            fetched_api += 1
         cache["quota"] = quota
         cache["updated_at"] = now.isoformat()
         _save_json(cache_path, cache)
@@ -592,16 +964,39 @@ def enrich(snapshot: Dict[str, Any], root: Path = Path("monitor")) -> Dict[str, 
     sharp_matches = 0
     for g in games:
         lg = g.get("league")
-        lg_events = ((cache.get("leagues") or {}).get(lg) or {}).get("events") or []
-        ev = match_event_to_game(g, lg_events) if lg_events else None
-        raw_books = ev["books"] if ev else {}
-        summary = summarize_books(raw_books, dk_current=g.get("current"))
+        merged_books: Dict[str, Dict[str, Any]] = {}
+
+        # Merge free crawler sources per source type so every source gets matched independently
+        lg_free = free_by_league.get(lg) or []
+        by_src: Dict[str, List[Dict[str, Any]]] = {}
+        for ev in lg_free:
+            skey = next(iter(ev.get("books") or {}), "")
+            if skey:
+                by_src.setdefault(skey, []).append(ev)
+        for skey, ev_list in by_src.items():
+            hit = match_event_to_game(g, ev_list)
+            if hit:
+                merged_books.update(hit["books"])
+
+        # Merge Bet365 via direct ESPN game ID
+        b365 = bet365_map.get(g["id"])
+        if b365:
+            merged_books["bet365"] = {"title": "Bet365", "odds": b365}
+
+        # Merge optional The Odds API cached events
+        api_events = ((cache.get("leagues") or {}).get(lg) or {}).get("events") or []
+        if api_events:
+            hit_api = match_event_to_game(g, api_events)
+            if hit_api:
+                for k, v in hit_api["books"].items():
+                    merged_books.setdefault(k, v)
+
+        summary = summarize_books(merged_books, dk_current=g.get("current"))
         if not summary:
             continue
 
         gid = g["id"]
         prior_series = new_history.get(gid) or []
-        # Reset baseline if kickoff changed or we just upgraded from 1-book (DK only) to multi-book
         if prior_series:
             last_pt = prior_series[-1]
             if last_pt.get("kick") != g["kick"] or (last_pt.get("book_count", 1) == 1 and summary["book_count"] >= 2):
@@ -609,7 +1004,6 @@ def enrich(snapshot: Dict[str, Any], root: Path = Path("monitor")) -> Dict[str, 
 
         trend = compute_trend(prior_series, summary, now, dk_current=g.get("current"))
 
-        # Append point if first snapshot or >= 25 min since last recorded point
         should_append = True
         if prior_series:
             try:
@@ -631,7 +1025,7 @@ def enrich(snapshot: Dict[str, Any], root: Path = Path("monitor")) -> Dict[str, 
 
         public_summary = {k: v for k, v in summary.items() if not k.startswith("_")}
         public_summary["trend"] = trend
-        public_summary["fetched_at"] = ((cache.get("leagues") or {}).get(lg) or {}).get("fetched_at") if ev else None
+        public_summary["fetched_at"] = now.isoformat()
         g["multibook"] = public_summary
 
         if summary["book_count"] >= 2:
@@ -641,10 +1035,15 @@ def enrich(snapshot: Dict[str, Any], root: Path = Path("monitor")) -> Dict[str, 
 
     _save_json(hist_path, new_history)
 
+    active_sources = [BOOK_LABELS.get(k, k) for k, v in source_hits.items() if v > 0]
+    if any(g.get("current") for g in games):
+        active_sources.append("DraftKings")
     meta = {
-        "enabled": bool(api_key),
-        "regions": regions,
-        "fetched_leagues": fetched_count,
+        "enabled": True,
+        "mode": "free+oddsapi" if api_key else "free_crawler",
+        "sources": active_sources,
+        "source_hits": source_hits,
+        "fetched_api_leagues": fetched_api,
         "matched_multi": matched_multi,
         "sharp_matches": sharp_matches,
         "quota": quota,
@@ -652,8 +1051,8 @@ def enrich(snapshot: Dict[str, Any], root: Path = Path("monitor")) -> Dict[str, 
     }
     snapshot["multibook_meta"] = meta
     print(
-        f"Multibook enabled={meta['enabled']} fetched={fetched_count} "
-        f"matched={matched_multi} sharp={sharp_matches} remaining={quota.get('remaining')}",
+        f"Multibook mode={meta['mode']} sources={source_hits} "
+        f"matched={matched_multi} sharp={sharp_matches} errs={len(errors)}",
         flush=True,
     )
     return meta

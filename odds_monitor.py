@@ -236,24 +236,30 @@ def multibook_summary(s):
     games=[g for g in s['games'] if g.get('multibook')]
     if not games: return []
     out=['## 多家赔率对比与资金趋势','']
-    if meta.get('enabled'):
-        rem=meta.get('quota',{}).get('remaining')
-        q_str=f" · 剩余月额度 {rem}" if rem is not None else ''
-        out+=[f"已接入多庄家源（{meta.get('regions','eu')}）：{meta.get('matched_multi',0)} 场多机构对齐，{meta.get('sharp_matches',0)} 场含尖峰基准（Pinnacle/Betfair）{q_str}。[导出多庄表](multibook.csv)",'']
-    else:
-        out+=['当前未配置 `ODDS_API_KEY`，暂基于 DraftKings 单源序列追踪趋势；在 GitHub Secrets 添加 `ODDS_API_KEY` 后将自动启用 Pinnacle / Betfair 等多家实时对比。[导出多庄表](multibook.csv)','']
+    srcs=' / '.join(meta.get('sources') or ['DraftKings'])
+    rem=(meta.get('quota') or {}).get('remaining')
+    q_str=f" · OddsAPI 剩余 {rem}" if rem is not None else ''
+    out+=[f"已接入免费多源采集（**{srcs}**）：{meta.get('matched_multi',0)} 场多机构对齐，{meta.get('sharp_matches',0)} 场含尖峰/交易所基准（Pinnacle / Polymarket）{q_str}。[导出多庄表](multibook.csv)",'']
     active=[g for g in games if (g['multibook'].get('trend') or {}).get('tag') not in (None,'平稳','首次建档')]
     active.sort(key=lambda g:abs((g['multibook'].get('trend') or {}).get('lead_delta',0)),reverse=True)
     if active:
-        out+=['| 比赛 | 基准来源 | 机构数 | 趋势信号 | 方向变动 | 同向机构 | 市场分歧 |','|---|---|---:|---|---:|---:|---:|']
+        out+=['### 跨庄资金趋势信号','','| 比赛 | 基准来源 | 机构数 | 趋势信号 | 方向变动 | 同向机构 | 市场分歧 |','|---|---|---:|---|---:|---:|---:|']
         for g in active[:15]:
             mb=g['multibook'];tr=mb['trend'];ls=tr.get('lead_side')
             dir_txt=(OUT[ls]+f" {100*tr['lead_delta']:+.1f}pp") if ls is not None else '—'
             disp=max(mb.get('dispersion') or [0])*100
             out.append(f"| {html.escape(matchup(g))} | {html.escape(mb['sharp_source'])} | {mb['book_count']} | **{tr['tag']}** | {dir_txt} | {tr['breadth_agree']}/{tr['breadth_total']} | {disp:.1f}pp |")
         out+=['']
+    multi=[g for g in games if g['multibook'].get('book_count',0)>=2]
+    if multi:
+        out+=['### 多机构盘口速览（按开球时间）','','| 开球 | 比赛 | 基准 | 机构数 | 基准概率 (胜/平/负) | 最高赔率 (胜/平/负) | 分歧 | 趋势 |','|---|---|---|---:|---|---|---:|---|']
+        for g in multi[:20]:
+            mb=g['multibook'];tr=mb.get('trend') or {};sp=mb['sharp_probs'];bo=mb['best_odds']
+            disp=max(mb.get('dispersion') or [0])*100
+            out.append(f"| {stamp(g['kick'])} | {html.escape(matchup(g))} | {html.escape(mb['sharp_source'])} | {mb['book_count']} | {sp[0]:.1%} / {sp[1]:.1%} / {sp[2]:.1%} | {bo[0]:.2f} / {bo[1]:.2f} / {bo[2]:.2f} | {disp:.1f}pp | {tr.get('tag','—')} |")
+        out+=['']
     else:
-        out+=['本轮暂无显著跨庄单边趋势信号（等待多轮采集积累或盘口异动）。','']
+        out+=['本轮暂无多机构对齐场次（单机构时序记录中）。','']
     return out
 
 def multibook_detail(m):
