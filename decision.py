@@ -5,14 +5,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from functools import lru_cache
 
-sys.path.insert(0,str(Path('core').resolve()))
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'core'))
 from layer2_model.features_elo import EloFormEngine, compute_steam_move
 from layer2_model.quant_baseline import DixonColesModel, power_devig
 from layer2_model.ml_fusion import MultinomialMetaLearner, extract_feature_vector
 
 CODES=dict(zip('eng.1 eng.2 esp.1 ita.1 ger.1 fra.1 ned.1 por.1 bel.1'.split(),'E0 E1 SP1 I1 D1 F1 N1 P1 B1'.split()))
 OUT=['主胜','平局','客胜']
-V='1.0'
+V='1.1'
 MIN_EV=.05
 MAX_REVERSE=.02
 # Verified by fixture, league, home/away order and team names.
@@ -56,10 +57,10 @@ def assess(base,steam,odds,delta):
 class Engine:
     def __init__(self,completed):
         self.history=defaultdict(list); self.ids=defaultdict(set); self.alias=defaultdict(set)
-        self.params=json.loads(Path('core/model.json').read_text())
-        self.base=MultinomialMetaLearner.load('core/data/meta_model_base.json')
-        self.steam=MultinomialMetaLearner.load('core/data/meta_model_steam.json')
-        with gzip.open('foundation/matches.jsonl.gz','rt') as f:
+        self.params=json.loads((ROOT/'core/model.json').read_text())
+        self.base=MultinomialMetaLearner.load(str(ROOT/'core/data/meta_model_base.json'))
+        self.steam=MultinomialMetaLearner.load(str(ROOT/'core/data/meta_model_steam.json'))
+        with gzip.open(ROOT/'foundation/matches.jsonl.gz','rt') as f:
             for m in map(json.loads,f): self.history[m['league']].append(m)
         known={(m['league'],m['match_date'],m['home_team_id'],m['away_team_id']) for group in self.history.values() for m in group}
         for r in completed.values():
@@ -72,7 +73,7 @@ class Engine:
                 for side in ('home','away'):
                     n=norm(m.get(side+'_name'))
                     if n:self.alias[key,n].add(m[side+'_team_id'])
-        for path in sorted(Path('history').glob('*/*.json.gz')):
+        for path in sorted((ROOT/'history').glob('*/*.json.gz')):
             batch=json.loads(gzip.decompress(path.read_bytes()))
             for kind,_,_,_,_,body in batch['items']:
                 if kind not in ('alias','event'):continue
@@ -124,12 +125,14 @@ class Engine:
         pm=power_devig(*prices);p0=power_devig(*opening);s=compute_steam_move(opening,prices)
         shift=[s['delta_'+k] for k in 'hda']
         def vector(market,odds,steam):
-            totals=odds if odds.get('total')==2.5 else {}
-            return extract_feature_vector(p_mkt=market,p_dc=prob['1x2'],p_elo=elo.predict_probs(h,a,date),ah_line=odds.get('line'),
-                ou25_over=totals.get('over'),ou25_under=totals.get('under'),fallback_ou25_prob=prob['over_2_5'],
-                xg_net_diff=features['xg_net_diff'],rest_diff=features['rest_diff'],ppg_diff=features['ppg_diff'],
+            return extract_feature_vector(p_mkt=market,p_dc=prob['1x2'],p_elo=elo.predict_probs(h,a,date),
+                ah_line=odds.get('line'),ah_home=odds.get('sh'),ah_away=odds.get('sa'),
+                total_line=odds.get('total'),ou25_over=odds.get('over'),ou25_under=odds.get('under'),
+                fallback_ou25_prob=prob['over_2_5'],xg_net_diff=features['xg_net_diff'],
+                rest_diff=features['rest_diff'],ppg_diff=features['ppg_diff'],
                 steam_deltas=shift if steam else None,include_steam=steam)
-        pa=self.base.predict_probs(vector(pm,q,False));pb=self.steam.predict_probs(vector(p0,o,True))
+        pa=self.base.predict_probs(vector(pm,q,False))
+        pb=self.steam.predict_probs(vector(pm,q,True) if self.steam.market_offset else vector(p0,o,True))
         d=assess(pa,pb,prices,shift)
         d.update(market=pm,opening_market=p0,dc=prob['1x2'],elo=elo.predict_probs(h,a,date),through=through,
                  samples=[seen[h],seen[a]],form_diff=features['ppg_diff'],rest=features['rest_diff'],xg=features['xg_net_diff'])

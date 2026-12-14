@@ -164,14 +164,14 @@ def daily(s):
     try:
         with ThreadPoolExecutor(2) as pool:
             singles,offers=pool.map(lambda mode:cn_market(mode,day,when),['single','pass'])
-        offers={**offers,**{k:v for k,v in singles.items() if k not in offers}}
+        offers={**offers,**singles}
         alias={'曼彻斯特城':'曼城','曼彻斯特联':'曼联','诺丁汉':'诺丁汉森林','埃弗顿':'埃弗顿','纽卡斯尔联':'纽卡斯尔','纽卡':'纽卡斯尔','莱切城':'莱斯特城','狼队':'狼队','亚特兰':'亚特兰大','国米':'国际米兰','尤文':'尤文图斯','皇马':'皇家马德里','巴萨':'巴塞罗那','马竞':'马德里竞技','马德里竞技':'马德里竞技','拉科':'拉科鲁尼亚','莱比锡红牛':'莱比锡','拜仁慕尼黑':'拜仁','霍芬海姆':'霍芬海姆','葡国民':'马德拉国民','维拉':'阿斯顿维拉','瓦伦西亚':'巴伦西亚','布莱顿':'布赖顿','毕尔巴鄂竞技':'毕尔巴鄂','皇家贝蒂斯':'贝蒂斯','里斯本竞技':'葡萄牙体育','多特':'多特蒙德','门兴格拉德巴赫':'门兴','热刺':'托特纳姆热刺'}
         norm=lambda x:alias.get(name(x),name(x))
         info['listed']=len(offers)
         for num,o in offers.items():
             hits=[g for g in s['games'] if LG[g['league']]==o['league'] and parse(g['kick'])==parse(o['kick']) and all(norm(g[k])==norm(o[k]) for k in ('home','away'))]
             if len(hits)!=1:continue
-            g=hits[0];d=g['decision'];single=singles.get(num)==o
+            g=hits[0];d=g['decision'];single=num in singles
             info['matched']+=1;info['singles']+=int(single);info['scored']+=int('probs' in d)
             j=d.get('pick')
             item=dict(num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,valid=False)
@@ -276,7 +276,7 @@ def publish(s,state):
         if m['moves']: highlights.insert(0,dict(league=m['league'],time=asof,id=m['id'],game=matchup(m),change=changes(m['moves']),alert=m['alert']))
     highlights=highlights[:200];(ROOT/'changes.json').write_text(encode(highlights)+'\n')
     lines=['# 九联赛 · 赛前决策与盘口监控','',f"日本时间 **{stamp(asof)}** 采集 · **{stamp(expires)}** 之后如未更新请视为过期。",'',
-           f"[刷新记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/odds.yml) · [盘口表格](prices.csv) · [历史快照](history) · [最新数据](latest.json)",'']
+           f"[刷新记录](https://github.com/w9fhmh27/football-quant/actions/workflows/odds.yml) · [盘口表格](prices.csv) · [历史快照](history) · [最新数据](latest.json)",'']
     if s.get('squads_error'): lines+=['> 球员名单更新暂不可用。','']
     lines+=top_summary(s)
     export_decisions(s)
@@ -314,7 +314,7 @@ def publish(s,state):
     for m in fresh[:6]:print('QUOTE',matchup(m),trio(m['current']),line(m['current']),total(m['current']))
     if os.getenv('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-            print(f"[查看监控页](https://github.com/w9fhmh27/football-quant-data/blob/main/monitor/README.md) · 赛程 {len(rows)} · 报价 {len(fresh)} · 重点变化 {len(alerts)} · 请求失败 {len(err)}",file=f)
+            print(f"[查看监控页](https://github.com/w9fhmh27/football-quant/blob/main/monitor/README.md) · 赛程 {len(rows)} · 报价 {len(fresh)} · 重点变化 {len(alerts)} · 请求失败 {len(err)}",file=f)
 
 if __name__=='__main__':
     snapshot,state=observe()

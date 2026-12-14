@@ -78,21 +78,31 @@ class EloFormEngine:
         cur_dt = self._dt(match_date)
         h_elo = self.elo[home_id]
         a_elo = self.elo[away_id]
+        h_att, h_def = self.att_xg[home_id], self.def_xg[home_id]
+        a_att, a_def = self.att_xg[away_id], self.def_xg[away_id]
+        h_pts = self.recent_pts[home_id]
+        a_pts = self.recent_pts[away_id]
         if home_id in self.last_date and (cur_dt - self.last_date[home_id]).days > 45:
             h_elo = 0.75 * h_elo + 0.25 * self.base_elo
+            h_att = 0.70 * h_att + 0.30 * 1.30
+            h_def = 0.70 * h_def + 0.30 * 1.30
+            h_pts = []
         if away_id in self.last_date and (cur_dt - self.last_date[away_id]).days > 45:
             a_elo = 0.75 * a_elo + 0.25 * self.base_elo
+            a_att = 0.70 * a_att + 0.30 * 1.30
+            a_def = 0.70 * a_def + 0.30 * 1.30
+            a_pts = []
 
         h_rest = (cur_dt - self.last_date[home_id]).days if home_id in self.last_date else 7
         a_rest = (cur_dt - self.last_date[away_id]).days if away_id in self.last_date else 7
         h_rest = min(14, max(2, h_rest))
         a_rest = min(14, max(2, a_rest))
 
-        h_xg_net = self.att_xg[home_id] - self.def_xg[home_id]
-        a_xg_net = self.att_xg[away_id] - self.def_xg[away_id]
+        h_xg_net = h_att - h_def
+        a_xg_net = a_att - a_def
 
-        h_ppg = sum(self.recent_pts[home_id][-6:]) / len(self.recent_pts[home_id][-6:]) if self.recent_pts[home_id] else 1.35
-        a_ppg = sum(self.recent_pts[away_id][-6:]) / len(self.recent_pts[away_id][-6:]) if self.recent_pts[away_id] else 1.35
+        h_ppg = sum(h_pts[-6:]) / len(h_pts[-6:]) if h_pts else 1.35
+        a_ppg = sum(a_pts[-6:]) / len(a_pts[-6:]) if a_pts else 1.35
 
         return {
             "elo_diff": (h_elo - a_elo) + self.home_adv,

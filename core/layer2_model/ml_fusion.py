@@ -44,6 +44,68 @@ def implied_over25_prob(over_o: Optional[float], under_o: Optional[float]) -> fl
     return q_o / (q_o + q_u)
 
 
+def _poisson_cdf(k: int, lam: float) -> float:
+    p = math.exp(-lam)
+    s = p
+    for i in range(1, k + 1):
+        p *= lam / i
+        s += p
+    return s
+
+
+def implied_over25_from_total(
+    total_line: Optional[float],
+    over_o: Optional[float],
+    under_o: Optional[float],
+) -> Optional[float]:
+    """Converts any 2-way market total line (e.g. 1.5, 2.5, 3.0, 3.5, 4.5) to implied P(Over 2.5)."""
+    if total_line is None or not (over_o and under_o) or over_o <= 1.0 or under_o <= 1.0:
+        return None
+    q_o = 1.0 / over_o
+    q_u = 1.0 / under_o
+    p_over = q_o / (q_o + q_u)
+    if abs(total_line - 2.5) < 1e-6:
+        return p_over
+    if total_line <= 0.0 or total_line > 8.0 or not (0.01 < p_over < 0.99):
+        return None
+    is_int = abs(total_line - round(total_line)) < 1e-6
+    k = int(round(total_line)) if is_int else int(math.floor(total_line))
+
+    def prob_over(lam: float) -> float:
+        if is_int:
+            cdf_k = _poisson_cdf(k, lam)
+            cdf_km1 = _poisson_cdf(k - 1, lam) if k > 0 else 0.0
+            p_push = cdf_k - cdf_km1
+            return (1.0 - cdf_k) / max(1e-9, 1.0 - p_push)
+        return 1.0 - _poisson_cdf(k, lam)
+
+    lo, hi = 0.1, 12.0
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        if prob_over(mid) < p_over:
+            lo = mid
+        else:
+            hi = mid
+    lam = 0.5 * (lo + hi)
+    return max(0.01, min(0.99, 1.0 - _poisson_cdf(2, lam)))
+
+
+def effective_ah_line(
+    ah_line: Optional[float],
+    ah_home: Optional[float] = None,
+    ah_away: Optional[float] = None,
+) -> Optional[float]:
+    """Adjusts a discrete spread/handicap line using 2-way cover odds to an even-money AH line."""
+    if ah_line is None:
+        return None
+    if ah_home and ah_away and ah_home > 1.0 and ah_away > 1.0:
+        qh = 1.0 / ah_home
+        qa = 1.0 / ah_away
+        p_cover = qh / (qh + qa)
+        return float(ah_line) - 2.40 * (p_cover - 0.5)
+    return float(ah_line)
+
+
 def extract_feature_vector(
     p_mkt: Tuple[float, float, float],
     p_dc: Tuple[float, float, float],
@@ -57,11 +119,19 @@ def extract_feature_vector(
     ppg_diff: float = 0.0,
     steam_deltas: Optional[Tuple[float, float, float]] = None,
     include_steam: bool = False,
+    ah_home: Optional[float] = None,
+    ah_away: Optional[float] = None,
+    total_line: Optional[float] = None,
 ) -> List[float]:
     # When Asian Handicap line isn't explicitly supplied, impute from market 1X2 prob spread
-    eff_ah = float(ah_line) if ah_line is not None else round(-2.35 * (p_mkt[0] - p_mkt[2]), 3)
+    adj_ah = effective_ah_line(ah_line, ah_home, ah_away)
+    eff_ah = adj_ah if adj_ah is not None else round(-2.28 * (p_mkt[0] - p_mkt[2]), 3)
     if ou25_over and ou25_under and ou25_over > 1.0 and ou25_under > 1.0:
-        eff_ou25 = implied_over25_prob(ou25_over, ou25_under)
+        if total_line is not None:
+            conv = implied_over25_from_total(total_line, ou25_over, ou25_under)
+            eff_ou25 = conv if conv is not None else (float(fallback_ou25_prob) if fallback_ou25_prob is not None else 0.50)
+        else:
+            eff_ou25 = implied_over25_prob(ou25_over, ou25_under)
     elif fallback_ou25_prob is not None:
         eff_ou25 = float(fallback_ou25_prob)
     else:
@@ -86,19 +156,21 @@ def extract_feature_vector(
 
 
 class MultinomialMetaLearner:
-    """Pure-Python L2-regularized Multinomial Logistic Regression (Softmax Stacking)."""
+    """Pure-Python L2-regularized Multinomial Logistic Regression (Residual Softmax Stacking)."""
 
     def __init__(
         self,
         feature_names: Optional[List[str]] = None,
-        l2_lambda: float = 0.015,
-        lr: float = 0.08,
-        epochs: int = 180,
+        l2_lambda: float = 0.15,
+        lr: float = 0.05,
+        epochs: int = 120,
+        market_offset: bool = True,
     ):
         self.feature_names = feature_names or list(BASE_FEATURE_NAMES)
         self.l2_lambda = l2_lambda
         self.lr = lr
         self.epochs = epochs
+        self.market_offset = market_offset
         d = len(self.feature_names)
         self.means: List[float] = [0.0] * d
         self.stds: List[float] = [1.0] * d
@@ -138,6 +210,7 @@ class MultinomialMetaLearner:
         stds = [math.sqrt(v / n) if v > 1e-12 else 1.0 for v in stds]
 
         Xs = [[(row[j] - means[j]) / stds[j] for j in range(d)] for row in X]
+        offsets = [(row[0], row[1], row[2]) if self.market_offset else (0.0, 0.0, 0.0) for row in X]
 
         W = [[0.0] * d for _ in range(3)]
         b = [0.0, 0.0, 0.0]
@@ -159,9 +232,10 @@ class MultinomialMetaLearner:
 
             for i in range(n):
                 xi = Xs[i]
-                z0 = b0
-                z1 = b1
-                z2 = b2
+                o0, o1, o2 = offsets[i]
+                z0 = o0 + b0
+                z1 = o1 + b1
+                z2 = o2 + b2
                 for j in range(d):
                     v = xi[j]
                     z0 += w0[j] * v
@@ -185,8 +259,8 @@ class MultinomialMetaLearner:
             bc1 = 1.0 - (beta1 ** step)
             bc2 = 1.0 - (beta2 ** step)
             for c in range(3):
-                # Bias update (no L2 penalty on bias)
-                gc_b = gb[c] * inv_n
+                # Gentle bias regularization when anchored to market offset to avoid prior drift
+                gc_b = gb[c] * inv_n + (0.25 * lam * b[c] if self.market_offset else 0.0)
                 mb[c] = beta1 * mb[c] + (1.0 - beta1) * gc_b
                 vb[c] = beta2 * vb[c] + (1.0 - beta2) * (gc_b * gc_b)
                 b[c] -= lr * (mb[c] / bc1) / (math.sqrt(vb[c] / bc2) + eps)
@@ -213,9 +287,10 @@ class MultinomialMetaLearner:
             return 1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0
         d = len(self.means)
         xs = [(x[j] - self.means[j]) / self.stds[j] for j in range(d)]
-        z0 = self.b[0] + sum(self.W[0][j] * xs[j] for j in range(d))
-        z1 = self.b[1] + sum(self.W[1][j] * xs[j] for j in range(d))
-        z2 = self.b[2] + sum(self.W[2][j] * xs[j] for j in range(d))
+        o0, o1, o2 = (x[0], x[1], x[2]) if self.market_offset else (0.0, 0.0, 0.0)
+        z0 = o0 + self.b[0] + sum(self.W[0][j] * xs[j] for j in range(d))
+        z1 = o1 + self.b[1] + sum(self.W[1][j] * xs[j] for j in range(d))
+        z2 = o2 + self.b[2] + sum(self.W[2][j] * xs[j] for j in range(d))
         return self._softmax(z0, z1, z2)
 
     def feature_importance(self) -> List[Dict[str, Any]]:
@@ -238,6 +313,7 @@ class MultinomialMetaLearner:
         payload = {
             "feature_names": self.feature_names,
             "l2_lambda": self.l2_lambda,
+            "market_offset": self.market_offset,
             "means": self.means,
             "stds": self.stds,
             "W": self.W,
@@ -251,7 +327,11 @@ class MultinomialMetaLearner:
     def load(cls, path: str) -> "MultinomialMetaLearner":
         with open(path, "r", encoding="utf-8") as f:
             payload = json.load(f)
-        model = cls(feature_names=payload["feature_names"], l2_lambda=payload.get("l2_lambda", 0.015))
+        model = cls(
+            feature_names=payload["feature_names"],
+            l2_lambda=payload.get("l2_lambda", 0.015),
+            market_offset=bool(payload.get("market_offset", False)),
+        )
         model.means = payload["means"]
         model.stds = payload["stds"]
         model.W = payload["W"]

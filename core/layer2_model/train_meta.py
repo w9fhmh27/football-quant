@@ -23,6 +23,23 @@ from layer2_model.quant_baseline import DixonColesModel, power_devig
 from layer2_model.metrics import brier_score, log_loss
 
 
+def _valid_trio(odds: Optional[Tuple[Any, Any, Any]]) -> bool:
+    if not odds or len(odds) != 3:
+        return False
+    if not all(isinstance(x, (int, float)) and 1.01 < x < 100.0 for x in odds):
+        return False
+    overround = sum(1.0 / x for x in odds)
+    return 0.98 <= overround <= 1.25
+
+
+def _first_valid_trio(m: Dict[str, Any], prefixes: Tuple[str, ...]) -> Optional[Tuple[float, float, float]]:
+    for pref in prefixes:
+        t = (m.get(pref + "h"), m.get(pref + "d"), m.get(pref + "a"))
+        if _valid_trio(t):
+            return float(t[0]), float(t[1]), float(t[2])
+    return None
+
+
 def build_causal_dataset(
     matches_by_league: Dict[str, List[Dict[str, Any]]],
     leagues: Optional[List[str]] = None,
@@ -61,26 +78,23 @@ def build_causal_dataset(
                     ftr = m["ftr"]
                     if ftr not in ("H", "D", "A"):
                         continue
-                    oh = m.get("sharp_h") or m.get("pin_h") or m.get("avg_h")
-                    od = m.get("sharp_d") or m.get("pin_d") or m.get("avg_d")
-                    oa = m.get("sharp_a") or m.get("pin_a") or m.get("avg_a")
-                    if not (oh and od and oa):
+                    mkt_o = _first_valid_trio(m, ("sharp_", "bfe_close_", "pin_close_", "avg_close_", "pin_", "avg_"))
+                    if not mkt_o:
                         continue
 
-                    p_mkt = power_devig(oh, od, oa)
+                    p_mkt = power_devig(*mkt_o)
                     p_dc = dc.predict_probs(m["home_team_id"], m["away_team_id"])
                     p_elo = elo.predict_probs(m["home_team_id"], m["away_team_id"], d_str)
                     feats = elo.get_features(m["home_team_id"], m["away_team_id"], d_str)
 
-                    # Opening vs Closing sharp steam deltas
-                    if m.get("bfe_open_h") and m.get("bfe_close_h"):
-                        open_o = (m["bfe_open_h"], m["bfe_open_d"], m["bfe_open_a"])
-                        close_o = (m["bfe_close_h"], m["bfe_close_d"], m["bfe_close_a"])
-                    elif m.get("pin_open_h") and m.get("pin_close_h"):
-                        open_o = (m["pin_open_h"], m["pin_open_d"], m["pin_open_a"])
-                        close_o = (m["pin_close_h"], m["pin_close_d"], m["pin_close_a"])
-                    else:
-                        open_o, close_o = None, None
+                    # Opening vs Closing sharp steam deltas (filtered for valid overrounds to reject thin-market glitches)
+                    open_o = close_o = None
+                    for open_pref, close_pref in (("bfe_open_", "bfe_close_"), ("pin_open_", "pin_close_"), ("avg_open_", "avg_close_")):
+                        cand_o = _first_valid_trio(m, (open_pref,))
+                        cand_c = _first_valid_trio(m, (close_pref,))
+                        if cand_o and cand_c:
+                            open_o, close_o = cand_o, cand_c
+                            break
 
                     steam_obj = compute_steam_move(open_o, close_o)
                     steam_vec = (
@@ -94,6 +108,8 @@ def build_causal_dataset(
                         p_dc=p_dc,
                         p_elo=p_elo,
                         ah_line=m.get("ah_line"),
+                        ah_home=m.get("ah_home"),
+                        ah_away=m.get("ah_away"),
                         ou25_over=m.get("ou25_over"),
                         ou25_under=m.get("ou25_under"),
                         xg_net_diff=feats["xg_net_diff"],
@@ -102,10 +118,12 @@ def build_causal_dataset(
                         include_steam=False,
                     )
                     x_steam = extract_feature_vector(
-                        p_mkt=p_open,  # Opening market + steam delta -> tests true causal steam stacking
+                        p_mkt=p_mkt,  # Anchor on latest/closing market + steam deltas to avoid stale-open lag
                         p_dc=p_dc,
                         p_elo=p_elo,
                         ah_line=m.get("ah_line"),
+                        ah_home=m.get("ah_home"),
+                        ah_away=m.get("ah_away"),
                         ou25_over=m.get("ou25_over"),
                         ou25_under=m.get("ou25_under"),
                         xg_net_diff=feats["xg_net_diff"],
@@ -141,7 +159,7 @@ def evaluate_walkforward_meta(
     rows: List[Dict[str, Any]],
     warmup_count: int = 3000,
     refit_step: int = 600,
-    l2_lambda: float = 0.02,
+    l2_lambda: float = 0.30,
 ) -> Dict[str, Any]:
     """Expanding-window walk-forward out-of-sample evaluation for Meta-Learner vs baselines."""
     n = len(rows)
@@ -159,8 +177,8 @@ def evaluate_walkforward_meta(
             X_b = [rows[j]["x_base"] for j in range(i)]
             X_s = [rows[j]["x_steam"] for j in range(i)]
             y_tr = [rows[j]["y"] for j in range(i)]
-            meta_base = MultinomialMetaLearner(BASE_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.12, epochs=85).fit(X_b, y_tr)
-            meta_steam = MultinomialMetaLearner(STEAM_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.12, epochs=85).fit(X_s, y_tr)
+            meta_base = MultinomialMetaLearner(BASE_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.05, epochs=90, market_offset=True).fit(X_b, y_tr)
+            meta_steam = MultinomialMetaLearner(STEAM_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.05, epochs=90, market_offset=True).fit(X_s, y_tr)
             last_fit_idx = i
 
         r = rows[i]
@@ -202,13 +220,14 @@ def train_and_save_production_meta(
     """Runs full walk-forward validation + L2 grid check, then trains & saves production weights."""
     rows = build_causal_dataset(matches_by_league)
 
-    # Test L2 regularization strengths strictly out-of-sample (expanding 5-fold walk-forward CV)
+    # Test L2 regularization strengths strictly out-of-sample (expanding walk-forward CV)
     best_eval = None
-    for lam in (0.01, 0.03, 0.06):
-        ev = evaluate_walkforward_meta(rows, warmup_count=3000, refit_step=1500, l2_lambda=lam)
+    for lam in (0.10, 0.30, 0.60, 1.00):
+        ev = evaluate_walkforward_meta(rows, warmup_count=3000, refit_step=2000, l2_lambda=lam)
         print(
             f"[CV L2={lam:.3f}] ml_base LogLoss={ev['metrics']['ml_base']['log_loss']:.5f}, "
-            f"ml_steam LogLoss={ev['metrics']['ml_steam']['log_loss']:.5f}",
+            f"ml_steam LogLoss={ev['metrics']['ml_steam']['log_loss']:.5f}, "
+            f"mkt_close LogLoss={ev['metrics']['market_close']['log_loss']:.5f}",
             flush=True,
         )
         if best_eval is None or ev["metrics"]["ml_base"]["log_loss"] < best_eval["metrics"]["ml_base"]["log_loss"]:
@@ -216,13 +235,13 @@ def train_and_save_production_meta(
 
     best_lam = best_eval["l2_lambda"]
 
-    # Fit production models on ALL 10,609 causal rows
+    # Fit production residual stacking models on all causal rows
     X_all_base = [r["x_base"] for r in rows]
     X_all_steam = [r["x_steam"] for r in rows]
     y_all = [r["y"] for r in rows]
 
-    prod_base = MultinomialMetaLearner(BASE_FEATURE_NAMES, l2_lambda=best_lam, lr=0.10, epochs=120).fit(X_all_base, y_all)
-    prod_steam = MultinomialMetaLearner(STEAM_FEATURE_NAMES, l2_lambda=best_lam, lr=0.10, epochs=120).fit(X_all_steam, y_all)
+    prod_base = MultinomialMetaLearner(BASE_FEATURE_NAMES, l2_lambda=best_lam, lr=0.05, epochs=120, market_offset=True).fit(X_all_base, y_all)
+    prod_steam = MultinomialMetaLearner(STEAM_FEATURE_NAMES, l2_lambda=best_lam, lr=0.05, epochs=120, market_offset=True).fit(X_all_steam, y_all)
 
     base_path = os.path.join(out_dir, "meta_model_base.json")
     steam_path = os.path.join(out_dir, "meta_model_steam.json")

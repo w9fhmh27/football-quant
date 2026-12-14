@@ -11,13 +11,19 @@ from layer2_model.ensemble import blend_three_way
 from layer2_model.features_elo import EloFormEngine, compute_proxy_xg, compute_steam_move
 from layer2_model.fusion import fuse_probabilities
 from layer2_model.offline import _offline_rule_evaluate
-from layer2_model.train_meta import build_causal_dataset
+from layer2_model.train_meta import _valid_trio, build_causal_dataset
 from predict import predict
 
 def evaluate_match_intel(home, away, text, config):
     return _offline_rule_evaluate(text)
 
-from layer2_model.ml_fusion import BASE_FEATURE_NAMES, MultinomialMetaLearner, extract_feature_vector
+from layer2_model.ml_fusion import (
+    BASE_FEATURE_NAMES,
+    MultinomialMetaLearner,
+    effective_ah_line,
+    extract_feature_vector,
+    implied_over25_from_total,
+)
 from layer2_model.quant_baseline import DixonColesModel, power_devig, simulate_csl_odds
 
 class TestFootballQuantSystem(unittest.TestCase):
@@ -117,3 +123,58 @@ class TestFootballQuantSystem(unittest.TestCase):
         self.assertTrue(after['ml_used'])
         self.assertAlmostEqual(sum(after['final_probs']),1.,places=6)
         self.assertEqual(after,predict(history+[dict(history[0],match_date='2025-02-01')],'A','B','2025-02-01',odds))
+
+    def test_effective_ah_and_poisson_total_conversion(self):
+        self.assertAlmostEqual(effective_ah_line(-0.5, 1.91, 1.91), -0.5, places=3)
+        self.assertLess(effective_ah_line(-0.5, 1.45, 2.75), -0.80)
+        self.assertGreater(effective_ah_line(-0.5, 2.45, 1.55), -0.25)
+
+        p25 = implied_over25_from_total(2.5, 1.90, 1.90)
+        self.assertAlmostEqual(p25, 0.5, places=3)
+        p35 = implied_over25_from_total(3.5, 1.90, 1.90)
+        self.assertGreater(p35, 0.70)
+        p15 = implied_over25_from_total(1.5, 1.90, 1.90)
+        self.assertLess(p15, 0.30)
+        p30 = implied_over25_from_total(3.0, 1.90, 1.90)
+        self.assertGreater(p30, 0.55)
+        self.assertLess(p30, p35)
+
+    def test_elo_cross_season_get_features_regression(self):
+        eng = EloFormEngine()
+        eng.update({"match_date": "2026-05-10", "home_team_id": "A", "away_team_id": "B", "fthg": 4, "ftag": 0, "ftr": "H", "hs": 20, "as_": 3, "hst": 10, "ast": 1})
+        in_season = eng.get_features("A", "B", "2026-05-17")
+        next_season = eng.get_features("A", "B", "2026-08-15")
+        self.assertGreater(abs(in_season["ppg_diff"]), 0.0)
+        self.assertEqual(next_season["ppg_diff"], 0.0)
+        self.assertLess(abs(next_season["xg_net_diff"]), abs(in_season["xg_net_diff"]))
+
+    def test_residual_meta_offset_and_valid_trio(self):
+        ml = MultinomialMetaLearner(BASE_FEATURE_NAMES, market_offset=True)
+        ml.is_fitted = True
+        p_mkt = (0.62, 0.23, 0.15)
+        x = extract_feature_vector(p_mkt, (0.50, 0.25, 0.25), (0.50, 0.25, 0.25))
+        p_zero = ml.predict_probs(x)
+        for a, b in zip(p_zero, p_mkt):
+            self.assertAlmostEqual(a, b, places=6)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "m.json")
+            ml.save(path)
+            loaded = MultinomialMetaLearner.load(path)
+            self.assertTrue(loaded.market_offset)
+            for a, b in zip(loaded.predict_probs(x), p_mkt):
+                self.assertAlmostEqual(a, b, places=6)
+
+            # Legacy weights JSON without market_offset key must remain backward-compatible
+            import json
+            with open(path, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+            raw.pop("market_offset", None)
+            legacy_path = os.path.join(tmp, "legacy.json")
+            with open(legacy_path, "w", encoding="utf-8") as f:
+                json.dump(raw, f)
+            self.assertFalse(MultinomialMetaLearner.load(legacy_path).market_offset)
+
+        self.assertTrue(_valid_trio((2.10, 3.40, 3.50)))
+        self.assertFalse(_valid_trio((1.05, 1.01, 1.05)))
+        self.assertFalse(_valid_trio((1.0, 3.5, 4.0)))

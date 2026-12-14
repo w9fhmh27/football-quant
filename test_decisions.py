@@ -58,5 +58,14 @@ class Checks(unittest.TestCase):
         self.assertIsNone(e.resolve(self.g,'home'))
         for lg in e.history:
             self.assertTrue(len(e.history[lg])>240)
+    def test_live_spread_and_high_total_calibration(self):
+        e=Engine({})
+        m=dict(self.g,home_id='382',away_id='306',league='eng.1',
+               opening=dict(h=1.19,d=7.5,a=12.0,line=-1.5,sh=1.54,sa=2.25,total=3.5,over=2.0,under=1.8),
+               current=dict(h=1.19,d=7.5,a=12.0,line=-1.5,sh=1.54,sa=2.25,total=3.5,over=2.0,under=1.8))
+        d=e.evaluate(m,parse(self.t))
+        self.assertIn('probs',d)
+        self.assertLess(abs(d['probs'][1]-d['market'][1]),0.025)
+        self.assertIsNone(d['pick'])
 
 if __name__=='__main__':unittest.main(verbosity=2)
