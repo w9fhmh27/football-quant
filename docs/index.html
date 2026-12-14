@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>今日五大联赛 · 当日建议</title>
+<title>今日五大联赛</title>
 <style>
   :root {
     --bg: #0b111c;
@@ -26,64 +26,59 @@
     font-variant-numeric: tabular-nums;
     line-height: 1.5;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 56px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
   header {
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
     margin-bottom: 18px;
   }
-  h1 { margin: 0; font-size: 21px; font-weight: 700; }
+  h1 { margin: 0; font-size: 20px; font-weight: 700; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .refresh-btn {
+  .actions { display: flex; gap: 8px; align-items: center; }
+  .btn {
     background: var(--card2); color: var(--text); border: 1px solid var(--line);
-    padding: 7px 14px; border-radius: 10px; font-size: 13px; cursor: pointer;
+    padding: 6px 12px; border-radius: 9px; font-size: 13px; cursor: pointer;
+    text-decoration: none;
   }
-  .refresh-btn:hover { border-color: var(--blue); }
+  .btn:hover { border-color: var(--blue); }
 
   .sec-title {
-    font-size: 14px; font-weight: 700; color: var(--muted);
-    margin: 22px 0 10px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    margin: 20px 0 10px; display: flex; justify-content: space-between; align-items: center;
   }
 
-  /* 当日建议主卡片 */
   .pick-box {
     background: linear-gradient(135deg, #13283f 0%, #101d31 100%);
     border: 1px solid #28466b;
-    border-radius: 16px;
-    padding: 18px;
+    border-radius: 14px;
+    padding: 16px;
   }
-  .pick-empty {
-    color: var(--muted); font-size: 14px; line-height: 1.7;
-  }
-  .pick-empty b { color: var(--text); font-size: 16px; display: block; margin-bottom: 4px; }
+  .pick-empty { font-size: 15px; font-weight: 600; color: var(--text); }
+  .pick-empty span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
   .pick-item {
     background: rgba(52, 211, 153, .08);
     border: 1px solid rgba(52, 211, 153, .35);
-    border-radius: 12px;
-    padding: 14px 16px;
+    border-radius: 11px;
+    padding: 12px 14px;
     margin-bottom: 10px;
   }
   .pick-item:last-child { margin-bottom: 0; }
   .pick-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .pick-match { font-size: 16px; font-weight: 700; }
-  .pick-call { font-size: 16px; font-weight: 700; color: var(--green); }
-  .pick-sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .pick-match { font-size: 15px; font-weight: 700; }
+  .pick-call { font-size: 15px; font-weight: 700; color: var(--green); }
+  .pick-sub { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
 
   .watch-strip {
-    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line);
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
     font-size: 13px; color: var(--muted);
   }
-  .watch-row {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 5px 0;
-  }
+  .watch-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
   .watch-row b { color: var(--text); }
 
-  /* 当日比赛极简卡片 */
   .match-card {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 15px 16px;
+    padding: 14px 16px;
     margin-bottom: 12px;
   }
   .m-top {
@@ -92,23 +87,16 @@
   }
   .m-teams { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
   .m-teams span { color: var(--muted); font-weight: 400; margin: 0 6px; font-size: 14px; }
-  .probs {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
-  }
-  .p-cell {
-    background: var(--card2); border-radius: 10px; padding: 8px 10px; text-align: center;
-  }
+  .probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .p-cell { background: var(--card2); border-radius: 10px; padding: 9px 8px; text-align: center; }
   .p-cell.top { border: 1px solid rgba(52, 211, 153, .45); }
   .p-lbl { font-size: 11px; color: var(--muted); }
   .p-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
   .p-odd { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-  .m-foot {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-    font-size: 12px; color: var(--muted);
-  }
+  .m-cn { margin-top: 9px; font-size: 12px; color: var(--muted); }
   .tag {
-    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
     background: rgba(142, 163, 194, .12); color: var(--muted);
   }
   .tag.green { background: rgba(52, 211, 153, .14); color: var(--green); }
@@ -116,10 +104,8 @@
   .tag.rose { background: rgba(251, 113, 133, .14); color: var(--rose); }
   .tag.blue { background: rgba(96, 165, 250, .14); color: var(--blue); }
 
-  details { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
-  summary {
-    font-size: 12px; color: var(--blue); cursor: pointer; user-select: none; list-style: none;
-  }
+  details { margin-top: 9px; border-top: 1px dashed var(--line); padding-top: 7px; }
+  summary { font-size: 12px; color: var(--muted); cursor: pointer; user-select: none; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
   th, td { padding: 5px 4px; text-align: right; border-bottom: 1px solid rgba(34, 50, 77, .6); }
@@ -128,19 +114,12 @@
   tr:last-child td { border-bottom: none; }
   .best { color: var(--green); font-weight: 700; }
 
-  .day-switch {
-    display: flex; gap: 8px; align-items: center;
-  }
+  .day-switch { display: flex; gap: 6px; }
   .day-btn {
     background: transparent; color: var(--muted); border: 1px solid var(--line);
-    padding: 3px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    padding: 2px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
   }
   .day-btn.active { background: #19304d; color: var(--text); border-color: var(--blue); }
-
-  footer {
-    margin-top: 26px; text-align: center; font-size: 12px; color: var(--muted);
-  }
-  footer a { color: var(--blue); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -148,15 +127,15 @@
   <header>
     <div>
       <h1 id="page-title">今日五大联赛</h1>
-      <div class="meta" id="page-meta">正在加载最新数据...</div>
+      <div class="meta" id="page-meta">加载中...</div>
     </div>
-    <button class="refresh-btn" onclick="reloadData(true)">刷新</button>
+    <div class="actions">
+      <a class="btn" href="https://github.com/w9fhmh27/football-quant/blob/main/monitor/review.md" target="_blank">复盘</a>
+      <button class="btn refresh-btn" onclick="reloadData(true)">刷新</button>
+    </div>
   </header>
 
-  <div class="sec-title">
-    <span>当日建议</span>
-    <span id="pick-count"></span>
-  </div>
+  <div class="sec-title"><span>当日建议</span></div>
   <div class="pick-box" id="picks-area"></div>
 
   <div class="sec-title">
@@ -164,11 +143,6 @@
     <div class="day-switch" id="day-switch"></div>
   </div>
   <div id="matches-area"></div>
-
-  <footer>
-    每 10 分钟自动更新（Pinnacle / Polymarket / Unibet / Bet365 / DraftKings）· 仅供模拟参考 ·
-    <a href="https://github.com/w9fhmh27/football-quant/blob/main/monitor/review.md" target="_blank">复盘账本</a>
-  </footer>
 </div>
 
 <script src="data.js"></script>
@@ -181,7 +155,6 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-// 北京时间（UTC+8）足球比赛日：当天 08:00 至次日 08:00 算同一天（等价于 UTC 自然日）
 function matchDayCN(iso) {
   return new Date(iso).toISOString().slice(0, 10);
 }
@@ -194,6 +167,12 @@ function fmtCN(iso) {
   const hh = String(d.getUTCHours()).padStart(2, '0');
   const mi = String(d.getUTCMinutes()).padStart(2, '0');
   return `${mm}/${dd} ${hh}:${mi}`;
+}
+
+function fmtHM(iso) {
+  if (!iso) return '—';
+  const d = new Date(new Date(iso).getTime() + 8 * 3600 * 1000);
+  return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
 }
 
 function fmtDayLabel(dayStr) {
@@ -214,14 +193,11 @@ function render() {
   const asofDay = matchDayCN(DATA.asof);
   const games = (DATA.games || []).slice().sort((a, b) => String(a.kick).localeCompare(String(b.kick)));
 
-  // 竞彩对照索引（按主客队名或开球时间匹配）
   const cnMap = {};
   ((DATA.cn && DATA.cn.entries) || []).forEach(e => {
     cnMap[e.home + '|' + e.away] = e;
-    cnMap[e.kick] = cnMap[e.kick] || e;
   });
 
-  // 按比赛日分组
   const todayGames = games.filter(g => matchDayCN(g.kick) === asofDay);
   const futureDays = [...new Set(games.map(g => matchDayCN(g.kick)).filter(d => d > asofDay))].sort();
   const nextDay = futureDays[0] || null;
@@ -230,24 +206,13 @@ function render() {
   const activeDay = (!SHOW_NEXT && todayGames.length) ? asofDay : (nextDay || asofDay);
   const shownGames = (!SHOW_NEXT && todayGames.length) ? todayGames : (nextGames.length ? nextGames : todayGames);
 
-  document.getElementById('page-title').textContent = `${fmtDayLabel(asofDay)} · 五大联赛`;
   const nowCN = new Date(Date.now() + 8 * 3600 * 1000);
-  const dow = nowCN.getUTCDay(); // 0=Sun, 6=Sat
-  const isWeekend = (dow === 0 || dow === 6);
-  const cutH = isWeekend ? 22 : 21, cutM = 30;
-  const cutLabel = `${cutH}:${cutM}`;
-  const minsLeft = (cutH * 60 + cutM) - (nowCN.getUTCHours() * 60 + nowCN.getUTCMinutes());
-  let cutTxt = '';
-  if (minsLeft > 0) {
-    const h = Math.floor(minsLeft / 60), m = minsLeft % 60;
-    cutTxt = ` · 距今日 ${cutLabel} 投注窗口还有 ${h ? h + '小时' : ''}${m}分钟`;
-  } else {
-    cutTxt = ` · 已过今日 ${cutLabel} 投注窗口`;
-  }
-  const cutLock = DATA.cutoff_today ? `（已留存 ${fmtCN(DATA.cutoff_today.asof)} 截单定稿）` : '';
-  document.getElementById('page-meta').textContent = `更新时间 ${fmtCN(DATA.asof)}（北京时间）${cutTxt}${cutLock}`;
+  const isWeekend = (nowCN.getUTCDay() === 0 || nowCN.getUTCDay() === 6);
+  const cutLabel = isWeekend ? '22:30' : '21:30';
 
-  // 1. 当日建议（优先展示竞彩单关/正EV 2串1，其次外盘达标单，最后资金异动提示）
+  document.getElementById('page-title').textContent = `${fmtDayLabel(asofDay)} · 五大联赛`;
+  document.getElementById('page-meta').textContent = `${fmtHM(DATA.asof)} 更新 · ${cutLabel} 截单`;
+
   const cnPlan = (DATA.cn && DATA.cn.plan) || {};
   const cnSingles = cnPlan.singles || [];
   const cnParlays = cnPlan.parlays || [];
@@ -257,20 +222,15 @@ function render() {
     return t && t !== '平稳' && t !== '首次建档';
   });
 
-  const totalRecs = cnSingles.length + cnParlays.length + pickGames.length;
-  document.getElementById('pick-count').textContent = totalRecs ? `${totalRecs} 条建议` : '0 条达标';
-
   let pickHtml = '';
   if (cnSingles.length) {
     pickHtml += cnSingles.map(s => `
       <div class="pick-item">
         <div class="pick-head">
-          <div class="pick-match">竞彩单关 ${esc(s.num)} · ${esc(s.match)}</div>
+          <div class="pick-match">${esc(s.num)} · ${esc(s.match)}</div>
           <div class="pick-call">${esc(s.market)} ${esc(s.side)} @ ${Number(s.sp).toFixed(2)}</div>
         </div>
-        <div class="pick-sub">
-          模型概率 ${(s.prob*100).toFixed(1)}% · 真实 EV +${(s.ev*100).toFixed(1)}% · 建议模拟仓位 ${(s.stake*100).toFixed(1)}%
-        </div>
+        <div class="pick-sub">概率 ${(s.prob*100).toFixed(1)}% · EV +${(s.ev*100).toFixed(1)}%</div>
       </div>
     `).join('');
   }
@@ -280,13 +240,12 @@ function render() {
       return `
         <div class="pick-item">
           <div class="pick-head">
-            <div class="pick-match">竞彩 2 串 1 推荐</div>
-            <div class="pick-call">综合赔率 ${Number(p.odds).toFixed(2)} · EV +${(p.ev*100).toFixed(1)}%</div>
+            <div class="pick-match">2 串 1</div>
+            <div class="pick-call">@ ${Number(p.odds).toFixed(2)}</div>
           </div>
           <div class="pick-sub">
-            ① ${esc(a.num)} ${esc(a.match)}【${esc(a.market)}${esc(a.side)} @ ${a.sp.toFixed(2)}】<br/>
-            ② ${esc(b.num)} ${esc(b.match)}【${esc(b.market)}${esc(b.side)} @ ${b.sp.toFixed(2)}】<br/>
-            综合命中率 ${(p.prob*100).toFixed(1)}% · 建议模拟仓位 ${(p.stake*100).toFixed(1)}%
+            ${esc(a.match)} ${esc(a.market)}${esc(a.side)} (${a.sp.toFixed(2)})<br/>
+            ${esc(b.match)} ${esc(b.market)}${esc(b.side)} (${b.sp.toFixed(2)})
           </div>
         </div>
       `;
@@ -295,60 +254,44 @@ function render() {
   if (pickGames.length) {
     pickHtml += pickGames.map(g => {
       const d = g.decision, j = d.pick;
-      const cn = cnMap[g.home + '|' + g.away];
-      const cnTxt = cn ? ` · 竞彩 ${cn.num} SP ${Number(cn.cn_sp[j]).toFixed(2)}${cn.single ? '（单关）' : '（过关）'}` : '';
       return `
         <div class="pick-item">
           <div class="pick-head">
-            <div class="pick-match">${esc(g.league_name)} · ${esc(g.home)} vs ${esc(g.away)}</div>
-            <div class="pick-call">外盘参考：${OUT[j]} @ ${Number(d.odds[j]).toFixed(2)}</div>
+            <div class="pick-match">${esc(g.home)} vs ${esc(g.away)}</div>
+            <div class="pick-call">${OUT[j]} @ ${Number(d.odds[j]).toFixed(2)}</div>
           </div>
-          <div class="pick-sub">
-            开球 ${fmtCN(g.kick)} · 模型 ${(d.probs[j]*100).toFixed(1)}% · EV +${(d.ev[j]*100).toFixed(1)}%${d.stake ? ' · 模拟仓位 ' + (d.stake*100).toFixed(1) + '%' : ''}${esc(cnTxt)}
-          </div>
+          <div class="pick-sub">概率 ${(d.probs[j]*100).toFixed(1)}% · EV +${(d.ev[j]*100).toFixed(1)}%</div>
         </div>
       `;
     }).join('');
   }
   if (!pickHtml) {
-    const planNote = cnPlan.summary ? `<div style="margin-top:4px">${esc(cnPlan.summary)}</div>` : '';
-    pickHtml = `
-      <div class="pick-empty">
-        <b>今日暂无达标建议，建议观望</b>
-        ${todayGames.length
-          ? `今天共有 ${todayGames.length} 场五大联赛，经 5 家机构与竞彩全玩法核对，当前未出现足够安全边际的错价机会，不强行出手。`
-          : `今天没有五大联赛赛程，下方已为你切到下一个比赛日（${nextDay ? fmtDayLabel(nextDay) : '待定'}）。`}
-        ${planNote}
-      </div>
-    `;
+    pickHtml = `<div class="pick-empty">今日观望<span>${todayGames.length ? '暂无达标建议' : '今日无赛程'}</span></div>`;
   }
-
   if (trendGames.length) {
-    pickHtml += `<div class="watch-strip"><div style="margin-bottom:4px">今日资金趋势关注（仅供参考）：</div>` +
+    pickHtml += `<div class="watch-strip">` +
       trendGames.map(g => {
         const tr = g.multibook.trend;
-        const dir = tr.lead_side != null ? `${OUT[tr.lead_side]} +${(tr.lead_delta*100).toFixed(1)}pp` : '';
-        return `<div class="watch-row"><span><b>${esc(g.home)} vs ${esc(g.away)}</b> · ${esc(dir)}</span><span class="tag ${tagClass(tr.tag)}">${esc(tr.tag)}</span></div>`;
+        const dir = tr.lead_side != null ? `${OUT[tr.lead_side]} +${(tr.lead_delta*100).toFixed(1)}%` : '';
+        return `<div class="watch-row"><span><b>${esc(g.home)} vs ${esc(g.away)}</b> ${esc(dir)}</span><span class="tag ${tagClass(tr.tag)}">${esc(tr.tag)}</span></div>`;
       }).join('') + `</div>`;
   }
   document.getElementById('picks-area').innerHTML = pickHtml;
 
-  // 2. 日期切换（默认只看今天，若想顺便看下个比赛日可点一下）
   document.getElementById('list-title').textContent =
-    (activeDay === asofDay ? `今日比赛（${todayGames.length} 场）` : `下个比赛日 ${fmtDayLabel(activeDay)}（${shownGames.length} 场）`);
+    activeDay === asofDay ? `今日比赛（${todayGames.length}）` : `${fmtDayLabel(activeDay)}（${shownGames.length}）`;
 
   let sw = '';
   if (todayGames.length) {
-    sw += `<button class="day-btn ${!SHOW_NEXT ? 'active' : ''}" onclick="SHOW_NEXT=false;render()">今日 (${todayGames.length})</button>`;
+    sw += `<button class="day-btn ${!SHOW_NEXT ? 'active' : ''}" onclick="SHOW_NEXT=false;render()">今日</button>`;
   }
   if (nextDay) {
-    sw += `<button class="day-btn ${SHOW_NEXT || !todayGames.length ? 'active' : ''}" onclick="SHOW_NEXT=true;render()">${fmtDayLabel(nextDay)} (${nextGames.length})</button>`;
+    sw += `<button class="day-btn ${SHOW_NEXT || !todayGames.length ? 'active' : ''}" onclick="SHOW_NEXT=true;render()">${fmtDayLabel(nextDay)}</button>`;
   }
   document.getElementById('day-switch').innerHTML = sw;
 
-  // 3. 比赛列表
   if (!shownGames.length) {
-    document.getElementById('matches-area').innerHTML = '<div class="match-card" style="text-align:center;color:var(--muted)">暂无赛程</div>';
+    document.getElementById('matches-area').innerHTML = '<div class="match-card" style="text-align:center;color:var(--muted)">暂无比赛</div>';
     return;
   }
 
@@ -360,29 +303,29 @@ function render() {
     const bestIdx = probs.indexOf(Math.max(...probs));
     const bestOdds = mb.best_odds || d.odds || [];
     const cn = cnMap[g.home + '|' + g.away];
+    const pl = mb.lines || {};
+    const fm = d.full_markets || {};
+    const lu = g.lineup || null;
 
     const statusTag = (d.pick !== null && d.pick !== undefined)
       ? `<span class="tag green">建议 ${OUT[d.pick]}</span>`
       : (tr.tag && tr.tag !== '平稳' && tr.tag !== '首次建档')
         ? `<span class="tag ${tagClass(tr.tag)}">${esc(tr.tag)}</span>`
-        : `<span class="tag">${esc(d.status || '观望')}</span>`;
+        : '';
 
-    const trendTxt = (tr.lead_side != null)
-      ? `${OUT[tr.lead_side]}变动 ${(tr.lead_delta >= 0 ? '+' : '') + (tr.lead_delta*100).toFixed(1)}pp（${tr.breadth_agree}/${tr.breadth_total} 家同向）`
-      : `${mb.book_count || 1} 家机构对比 · 盘口${tr.tag || '平稳'}`;
+    const luAlerts = (lu && lu.alerts && lu.alerts.length)
+      ? `<div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap">${lu.alerts.map(a => `<span class="tag rose">${esc(a)}</span>`).join('')}</div>`
+      : '';
 
-    const cnLine = cn ? ` · 竞彩 ${cn.num}${cn.single ? '[单关]' : ''} ${cn.cn_sp.map(x => Number(x).toFixed(2)).join('/')}` : '';
-    const pl = mb.lines || {};
-    const fm = d.full_markets || {};
-    const lineSummary = (pl.ah_line != null && pl.total_line != null)
-      ? `Pinnacle 亚盘 ${pl.ah_line > 0 ? '+' : ''}${pl.ah_line}（${pl.ah_home}/${pl.ah_away}）· 大小球 ${pl.total_line}（${pl.over}/${pl.under}）${pl.ah_limit ? ' · 限额 $' + Math.round(pl.ah_limit) : ''}`
+    const cnBrief = cn
+      ? `<div class="m-cn">${esc(cn.num)}${cn.single ? ' 单关' : ''} · 胜平负 ${cn.cn_sp.map(x => Number(x).toFixed(2)).join(' / ')}${cn.rq_line != null && cn.rq_sp ? ` · 让(${cn.rq_line > 0 ? '+' : ''}${cn.rq_line}) ${cn.rq_sp.map(x => Number(x).toFixed(2)).join(' / ')}` : ''}</div>`
       : '';
-    const marketSummary = fm.lambda_home != null
-      ? `预期进球 ${fm.lambda_home} : ${fm.lambda_away} · 大2.5球 ${(fm.over_2_5*100).toFixed(0)}% · 双方进球 ${(fm.btts_yes*100).toFixed(0)}% · 热门比分 ${(fm.top_scores || []).map(x => x[0]).join(' / ')}`
-      : '';
-    const rqSummary = (cn && cn.rq_line != null && cn.rq_sp)
-      ? `竞彩让球(${cn.rq_line > 0 ? '+' : ''}${cn.rq_line}) SP ${cn.rq_sp.map(x => Number(x).toFixed(2)).join('/')}${cn.rq_probs ? ' · 模型 ' + cn.rq_probs.map(x => (x*100).toFixed(0) + '%').join('/') : ''}`
-      : '';
+
+    const extraLine = [
+      (pl.ah_line != null ? `亚盘 ${pl.ah_line > 0 ? '+' : ''}${pl.ah_line}` : ''),
+      (pl.total_line != null ? `大小 ${pl.total_line}` : ''),
+      (fm.top_scores && fm.top_scores.length ? `比分 ${fm.top_scores.map(x => x[0]).join(' / ')}` : ''),
+    ].filter(Boolean).join(' · ');
 
     const bookRows = (mb.books || []).map(b => `
       <tr>
@@ -395,18 +338,13 @@ function render() {
 
     const tickRows = (mb.series || []).slice(-6).map(pt => {
       const sp = pt.sp || [0,0,0];
-      return `<tr><td>${fmtCN(pt.t)}</td><td>${(sp[0]*100).toFixed(1)}%</td><td>${(sp[1]*100).toFixed(1)}%</td><td>${(sp[2]*100).toFixed(1)}%</td></tr>`;
+      return `<tr><td>${fmtHM(pt.t)}</td><td>${(sp[0]*100).toFixed(1)}%</td><td>${(sp[1]*100).toFixed(1)}%</td><td>${(sp[2]*100).toFixed(1)}%</td></tr>`;
     }).join('');
-
-    const lu = g.lineup || null;
-    const luAlerts = (lu && lu.alerts && lu.alerts.length)
-      ? `<div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap">${lu.alerts.map(a => `<span class="tag rose">⚠️ ${esc(a)}</span>`).join('')}${lu.confirmed ? '<span class="tag blue">官方首发已出</span>' : ''}</div>`
-      : (lu && lu.confirmed ? '<div style="margin-bottom:8px"><span class="tag blue">官方首发已确认</span></div>' : '');
 
     return `
       <div class="match-card">
         <div class="m-top">
-          <span><b style="color:var(--blue)">${esc(g.league_name)}</b> · ${fmtCN(g.kick)}${tr.liquidity_tier && tr.liquidity_tier !== '未知' ? ' · ' + esc(tr.liquidity_tier) : ''}</span>
+          <span><b style="color:var(--blue)">${esc(g.league_name)}</b> · ${fmtCN(g.kick)}</span>
           ${statusTag}
         </div>
         <div class="m-teams">${esc(g.home)}<span>vs</span>${esc(g.away)}</div>
@@ -416,21 +354,16 @@ function render() {
             <div class="p-cell ${i === bestIdx ? 'top' : ''}">
               <div class="p-lbl">${OUT[i]}</div>
               <div class="p-val">${(probs[i]*100).toFixed(1)}%</div>
-              <div class="p-odd">${bestOdds[i] ? '最高 ' + Number(bestOdds[i]).toFixed(2) : ''}</div>
+              <div class="p-odd">${bestOdds[i] ? Number(bestOdds[i]).toFixed(2) : ''}</div>
             </div>
           `).join('')}
         </div>
-        <div class="m-foot">
-          <span>${esc(trendTxt + cnLine)}</span>
-          <span>${esc(d.reason || '')}</span>
-        </div>
+        ${cnBrief}
         <details>
-          <summary>查看全玩法量化数据、${mb.book_count || 1} 家赔率与 10 分钟打点 ▾</summary>
-          ${lineSummary ? `<div style="font-size:12px;color:var(--muted);margin-top:6px">${esc(lineSummary)}</div>` : ''}
-          ${marketSummary ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(marketSummary)}</div>` : ''}
-          ${rqSummary ? `<div style="font-size:12px;color:var(--amber);margin-top:4px">${esc(rqSummary)}</div>` : ''}
+          <summary>详情 ▾</summary>
+          ${extraLine ? `<div style="font-size:12px;color:var(--muted);margin-top:6px">${esc(extraLine)}</div>` : ''}
           ${bookRows ? `<table><thead><tr><th>机构</th><th>主胜</th><th>平局</th><th>客胜</th></tr></thead><tbody>${bookRows}</tbody></table>` : ''}
-          ${(mb.series || []).length >= 2 ? `<table><thead><tr><th>打点时间</th><th>主胜</th><th>平局</th><th>客胜</th></tr></thead><tbody>${tickRows}</tbody></table>` : ''}
+          ${(mb.series || []).length >= 2 ? `<table><thead><tr><th>时间</th><th>主胜</th><th>平局</th><th>客胜</th></tr></thead><tbody>${tickRows}</tbody></table>` : ''}
         </details>
       </div>
     `;
@@ -439,7 +372,7 @@ function render() {
 
 async function reloadData(manual) {
   const btn = document.querySelector('.refresh-btn');
-  if (manual && btn) btn.textContent = '刷新中...';
+  if (manual && btn) btn.textContent = '刷新中';
   try {
     const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
     if (r.ok) {
