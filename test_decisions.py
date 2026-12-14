@@ -8,6 +8,8 @@ class Checks(unittest.TestCase):
     def setUp(self):
         self.t='2026-12-14T04:00:00+00:00'
         self.d=assess([.60,.22,.18],[.57,.23,.20],[2,3,4],[.01,0,-.01])
+        from layer2_model.quant_baseline import power_devig
+        self.d['market']=power_devig(*self.d['odds'])
         self.g=dict(id='101',home='Home',away='Away',home_id='A',away_id='B',league='eng.1',teams=['H','A'],
                     kick='2026-12-14T15:00:00Z',opening={},current={},book='test',decision=self.d)
         self.c=dict(date=self.g['kick'],status=dict(type=dict(completed=True,name='STATUS_FULL_TIME')),
@@ -27,6 +29,17 @@ class Checks(unittest.TestCase):
         s,_=totals(ledger,settled);self.assertEqual((s['settled'],s['profit'],s['hit']),(1,1.,1.))
         self.c['competitors'][0]['score']='0';settled['101']=final(ledger['101'],self.doc,self.now)
         self.assertEqual(totals(ledger,settled)[0]['profit'],-1)
+    def test_real_saved_probabilities(self):
+        # Score an isolated copy. Never modify a published forecast or actual result.
+        p=Path('monitor/forecasts.json')
+        if not p.exists():self.skipTest('No archived predictions yet')
+        available={k:m for k,m in json.loads(p.read_text()).items() if 'probs' in m['decision']}
+        if not available:self.skipTest('Nothing priced yet')
+        for outcome in range(3):
+            results={k:dict(outcome=outcome,score=[(1,0),(0,0),(0,1)][outcome]) for k in available}
+            s,_=totals(available,results)
+            self.assertEqual(s['scored'],len(available))
+            self.assertEqual(s['settled'],sum(m['decision']['pick'] is not None for m in available.values()))
     def test_invalid_results(self):
         m=dict(self.g,asof=self.t);self.c['status']['type']['completed']=False
         self.assertIsNone(final(m,self.doc,self.now));self.c['status']['type']['name']='STATUS_POSTPONED'
