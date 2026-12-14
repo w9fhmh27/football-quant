@@ -23,7 +23,8 @@ jobs:
               print('matches',url)
               for m in re.finditer(r'<tr\b[^>]*>.*?</tr>',a,flags=re.S):
                   row=m.group();z=' '.join(re.sub('<[^>]+>',' ',row).split())
-                  if re.search('周一0|亚特兰大|热刺|尤文|塞尔塔|本菲卡',z) and len(z)<450:
+                  if re.search('周一|周二|周日',z) and len(z)<450:
                       print(z[:210]);
-                      if '尤文' in z and 'SINGLE' in url:print(row[:2400])
+                      if '周一' in z and 'PASS' in url: print(row[:550]);
+                      if '热刺' in z: print(row[550:1670])
               print('times',re.findall(r'2026-12-1[45] [\d:]+',a)[:10],re.findall('charset=.{1,10}',a)[:1])
