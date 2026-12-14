@@ -1,0 +1,49 @@
+name: Refresh football foundation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['build_base.py', '.github/workflows/foundation.yml']
+permissions:
+  contents: write
+concurrency: football-foundation
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Validate sources and reconcile results
+        run: python -u build_base.py
+      - name: Check data against the prediction core
+        working-directory: core
+        run: |
+          python -B -m unittest discover -s tests -v
+          python -B - <<'PY'
+          import json, gzip, collections, math
+          from predict import predict
+          leagues=collections.defaultdict(list)
+          with gzip.open('../foundation/matches.jsonl.gz','rt') as f:
+              for m in map(json.loads,f): leagues[m['league']].append(m)
+          assert len(leagues)==9
+          for lg,rows in sorted(leagues.items()):
+              m=next(r for r in reversed(rows) if r.get('avg_h'))
+              p=predict(rows,m['home_team_id'],m['away_team_id'],m['match_date'],[m['avg_'+x] for x in 'hda'])
+              assert p['ml_used'] and abs(sum(p['final_probs'])-1)<1e-6 and all(0<=x<=1 for x in p['final_probs'])
+              print('PASS',lg,len(rows),rows[-1]['match_date'])
+          PY
+      - name: Save only validated data
+        run: |
+          cat foundation/README.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add foundation
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh validated league results and match statistics'
+            git push origin HEAD:main
+          fi
