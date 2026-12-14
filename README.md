@@ -1,8 +1,10 @@
 # 足球预测与研究
 
-## [查看赛前盘口监控](monitor/README.md)
+## [查看赛前决策与盘口监控](monitor/README.md)
 
-未来 72 小时的胜平负、让球和大小球，每 30 分钟计划更新。点开比赛可比较初盘、上次与本轮报价。时间为日本时间，超过页面标注的有效期请查看[采集记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/odds.yml)。
+覆盖未来 72 小时，每 30 分钟计划更新。点击比赛查看初盘、当前价格、胜平负概率、模型分歧和模拟选择的理由。时间为日本时间，超过页面标注的有效期请查看[采集记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/odds.yml)。
+
+[赛后复盘](monitor/review.md) · [算法与验证](MODEL.md) · [决策明细](monitor/decisions.csv)
 
 [全部报价](monitor/prices.csv) · [历史快照](monitor/history) · [变动记录](monitor/changes.json)
 
@@ -14,7 +16,7 @@
 
 - **训练和预测**　使用 foundation/matches.jsonl.gz 中的已完赛记录，按联赛和比赛日期筛选。赛后统计仅可用于之后的比赛。
 - **人工复盘**　近期赛果按日期倒序排列，球队统计列出胜平负、进失球及最近五场表现。未确认的比赛单独存放。
-- **维护**　[手动更新与运行记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/foundation.yml) · [数据来源与校验值](foundation/manifest.json) · [构建程序](build_base.py)。基础数据流程只补录数据，不发送通知，不自动发布预测。
+- **维护**　[手动更新与运行记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/foundation.yml) · [数据来源与校验值](foundation/manifest.json) · [构建程序](build_base.py)。每日日本时间 09:23 计划更新历史赛果。独立的半小时任务跟踪赛前变化、生成模拟建议、核对比分并更新复盘。所有结果保留在私有仓库内。
 
 ## 原始归档
 
