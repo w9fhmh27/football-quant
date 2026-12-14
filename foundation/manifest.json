@@ -1,0 +1,5583 @@
+{
+  "summary": {
+    "built_at": "2026-12-14T04:36:16.019940+00:00",
+    "archive": "29fc0281fbe2a5a29189e07d19256a8ba97fb7e190f5d9b7882860d7129e14eb",
+    "original": 14243,
+    "finished": 17401,
+    "new": 3158,
+    "earlier": 3098,
+    "recent": 60,
+    "teams": 246,
+    "pending": 26,
+    "details": 60,
+    "lineups": 120,
+    "both": 60,
+    "xg": 1264,
+    "shots": 17394,
+    "opening": 16502,
+    "closing": 16503,
+    "issues": 1036
+  },
+  "files": [
+    {
+      "league": "E0",
+      "season": "2122",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/E0.csv",
+      "sha256": "335afcbabeb2939fa10ab39ba3e8215072d0b577cb8d0705c1e44c56e934e703",
+      "matched": 272
+    },
+    {
+      "league": "E1",
+      "season": "2122",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/E1.csv",
+      "sha256": "a181451be4801b9f838daf5f6aaf21e9f09d36042be9e6c15388e71001e772ea",
+      "matched": 462
+    },
+    {
+      "league": "SP1",
+      "season": "2122",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/SP1.csv",
+      "sha256": "2d9e619700712823d15716c07715133f8c3b1a09046930dcfc785a38633dee2e",
+      "matched": 380
+    },
+    {
+      "league": "D1",
+      "season": "2122",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/D1.csv",
+      "sha256": "034d0e1296e944dddf25e3c91b85ef5bd1ad25661b89d73878f5c73bfea4b9fc",
+      "matched": 306
+    },
+    {
+      "league": "F1",
+      "season": "2122",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/F1.csv",
+      "sha256": "9e9eaefb8704264f8d55a718a119d940de4af7d7b4217ac4097b957406e16213",
+      "matched": 380
+    },
+    {
+      "league": "I1",
+      "season": "2122",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/I1.csv",
+      "sha256": "6a9555d5a90e652a883fd2862a52545c06e264016cd770347c067a6d7c993170",
+      "matched": 380
+    },
+    {
+      "league": "N1",
+      "season": "2122",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/N1.csv",
+      "sha256": "1798f02c9e2d55d399503bce4adf82d9cb31969caab01de8a4ac0632947b692a",
+      "matched": 306
+    },
+    {
+      "league": "P1",
+      "season": "2122",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/P1.csv",
+      "sha256": "c4477c4f40da93fbba978fa52b76dc962df3a998a464f9c5ae5462d1b36e3a63",
+      "matched": 306
+    },
+    {
+      "league": "B1",
+      "season": "2122",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/B1.csv",
+      "sha256": "1fbc0221c0c017c34ff480268b153959576b0c707dffbeaf3141819a7d8d4363",
+      "matched": 306
+    },
+    {
+      "league": "E0",
+      "season": "2223",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/E0.csv",
+      "sha256": "8442792d3b614c94ea3cf381bd2736805889cc1713169035368fff19c3d02380",
+      "matched": 306
+    },
+    {
+      "league": "E1",
+      "season": "2223",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/E1.csv",
+      "sha256": "cd38ab0586ea8cb4d573c363ff70749117f116da5b2741e5b0ea37da05860b1b",
+      "matched": 420
+    },
+    {
+      "league": "SP1",
+      "season": "2223",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/SP1.csv",
+      "sha256": "53348112526b5165539df240be350083989bb258f30c0ff7cacbc0165ca7e4b3",
+      "matched": 380
+    },
+    {
+      "league": "D1",
+      "season": "2223",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/D1.csv",
+      "sha256": "b716517b25033ce8e0243e967aa961876425a4c41e97c8aa8fa59f2aca061341",
+      "matched": 306
+    },
+    {
+      "league": "F1",
+      "season": "2223",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/F1.csv",
+      "sha256": "18ea07d922e8b6360b81189637efd5aaf44779765db856bff208d5b1acf69b2f",
+      "matched": 380
+    },
+    {
+      "league": "I1",
+      "season": "2223",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/I1.csv",
+      "sha256": "9960837f37a97ae700f876c87b85a8b7a2f5a5d05a53077830c21b9db8880c45",
+      "matched": 380
+    },
+    {
+      "league": "N1",
+      "season": "2223",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/N1.csv",
+      "sha256": "a52a916c302ab414705fdcbba2077c301f9f0baefd3d519ea5434a2a5f5c4e8f",
+      "matched": 306
+    },
+    {
+      "league": "P1",
+      "season": "2223",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/P1.csv",
+      "sha256": "acb35c152f1198de9d02cdea622bc815e1438bae00d1822e0fe48a787405a84a",
+      "matched": 306
+    },
+    {
+      "league": "B1",
+      "season": "2223",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/B1.csv",
+      "sha256": "46737ea78b45a1fa6827b733a884c78f2610f37961781336ea7aa6dbfd64dcb4",
+      "matched": 306
+    },
+    {
+      "league": "E0",
+      "season": "2324",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/E0.csv",
+      "sha256": "b2e057b0ed959f198b0f63d2391c01239f3608e6de5db68edab3f88e04d07ff3",
+      "matched": 272
+    },
+    {
+      "league": "E1",
+      "season": "2324",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/E1.csv",
+      "sha256": "5737f6cc95c95092b28317f41d3123e2fb09345434efc1c84bbdf15830849ab3",
+      "matched": 462
+    },
+    {
+      "league": "SP1",
+      "season": "2324",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/SP1.csv",
+      "sha256": "5323f596c7ed318e4bce95557a369d809d98501fa499ea5f41350cd45cf3c7d9",
+      "matched": 380
+    },
+    {
+      "league": "D1",
+      "season": "2324",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/D1.csv",
+      "sha256": "1de8bc12a133dbbf71bc6ffda62082642f087f61b1b7c15ae9f2d320876fb07e",
+      "matched": 306
+    },
+    {
+      "league": "F1",
+      "season": "2324",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/F1.csv",
+      "sha256": "ca0a4bf51d5b1ccfd0e1558ea41de6bb829df6c96c759888a87248d296d5adb7",
+      "matched": 306
+    },
+    {
+      "league": "I1",
+      "season": "2324",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/I1.csv",
+      "sha256": "343a89db026fe4204ebeabd663cdfee8d02a45457828fc1cb63fa630ca170723",
+      "matched": 380
+    },
+    {
+      "league": "N1",
+      "season": "2324",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/N1.csv",
+      "sha256": "bbef260d01917668069697c60e5179571600ddca6f3cc353b81d46143697dad4",
+      "matched": 306
+    },
+    {
+      "league": "P1",
+      "season": "2324",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/P1.csv",
+      "sha256": "681e132bee3948b432436e907a935ea8fc4a8ccace86dad67d61be0159035758",
+      "matched": 306
+    },
+    {
+      "league": "B1",
+      "season": "2324",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/B1.csv",
+      "sha256": "379d10bd92cecba6349f043f0661e3548e16d8053b234a7cace7493acfb72144",
+      "matched": 312
+    },
+    {
+      "league": "E0",
+      "season": "2425",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/E0.csv",
+      "sha256": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4",
+      "matched": 306
+    },
+    {
+      "league": "E1",
+      "season": "2425",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/E1.csv",
+      "sha256": "f34c340446c916374be66bdc2fb25b87ee7f2662712ca009653d03ac705535f9",
+      "matched": 420
+    },
+    {
+      "league": "SP1",
+      "season": "2425",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/SP1.csv",
+      "sha256": "c086e96d6a53f6e6c0fce4e35db0d1728c773b4362323da0161a34769e315a36",
+      "matched": 380
+    },
+    {
+      "league": "D1",
+      "season": "2425",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/D1.csv",
+      "sha256": "a295c58033cfe6393cbbc28f7db85671839b960c5f1153fd3678e20ad2adb92e",
+      "matched": 306
+    },
+    {
+      "league": "F1",
+      "season": "2425",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/F1.csv",
+      "sha256": "fe6ae6a0c30d05f0ac88e0fc4a31452c7203e2b444703dfa941e22f38f20ab63",
+      "matched": 306
+    },
+    {
+      "league": "I1",
+      "season": "2425",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/I1.csv",
+      "sha256": "79d87a5b18771e066ac7419b7876bfd9771a68ca117a9712375d6bc9685abee3",
+      "matched": 380
+    },
+    {
+      "league": "N1",
+      "season": "2425",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/N1.csv",
+      "sha256": "7f97f0a7fd1f9b2cff6ac09588cdc14fd07f19950cb75e821fa58ab41e541d0a",
+      "matched": 306
+    },
+    {
+      "league": "P1",
+      "season": "2425",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/P1.csv",
+      "sha256": "e3cceff81e471c59e72c1f60f81b2e62df21d1a58af167062d4915484da00255",
+      "matched": 306
+    },
+    {
+      "league": "B1",
+      "season": "2425",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/B1.csv",
+      "sha256": "fcc3ec3a7bdd57ec42df76bb03aa1858ee18be88886a379f42b4c7b2e7f5d0eb",
+      "matched": 312
+    },
+    {
+      "league": "E0",
+      "season": "2526",
+      "url": "https://www.football-data.co.uk/mmz4281/2526/E0.csv",
+      "sha256": "3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62",
+      "matched": 342
+    },
+    {
+      "league": "E1",
+      "season": "2526",
+      "url": "https://www.football-data.co.uk/mmz4281/2526/E1.csv",
+      "sha256": "98954c319950f19158624b17a154ef1c56eb7b8d169ef317f28f06d11d0b9a74",
+      "matched": 420
+    },
+    {
+      "league": "SP1",
+      "season": "2526",
+      "url": "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
+      "sha256": "4ca2e285f3ee0702f6bc55fcaa4f5a15cb3aef6220735a1d15398131e21d63f5",
+      "matched": 380
+    },
+    {
+      "league": "D1",
+      "season": "2526",
+      "url": "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
+      "sha256": "618301a4b39918225a8ccc57f0f839d675e1abd92fa3a3ccd9a67acd7c79dd7f",
+      "matched": 306
+    },
+    {
+      "league": "F1",
+      "season": "2526",
+      "url": "https://www.football-data.co.uk/mmz4281/2526/F1.csv",
+      "sha256": "898b7ddcd373cfe955ae353b1a98cf7f1c8757ca10b69d53039f4e098e88f192",
+      "matched": 306
+    },
+    {
+      "league": "I1",
+      "season": "2526",
+      "url": "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
+      "sha256": "709ae279617d16af226312bcceac941e71241745ddaf950bdac2b83afad4fcbb",
+      "matched": 380
+    },
+    {
+      "league": "N1",
+      "season": "2526",
+      "url": "https://www.football-data.co.uk/mmz4281/2526/N1.csv",
+      "sha256": "dfb092a866e0df4b4c8fde7778d47f41a4307f5c5ac5a6f55d2276e45c80e604",
+      "matched": 306
+    },
+    {
+      "league": "P1",
+      "season": "2526",
+      "url": "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
+      "sha256": "f1353dc7404bfa0d27daa3ca6c164bb450ec20558ee02fffb7160fae182213dc",
+      "matched": 306
+    },
+    {
+      "league": "B1",
+      "season": "2526",
+      "url": "https://www.football-data.co.uk/mmz4281/2526/B1.csv",
+      "sha256": "7ba1d75b2f23ab6bf36952fa61b62e80905e2d38fa059ad389106772aebaf481",
+      "matched": 311
+    },
+    {
+      "league": "E0",
+      "season": "2627",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+      "sha256": "2e2fc17ac4a0772c7b62f97cf5713cb636c442b70a7bf6de029c9d9fb7ad2aab",
+      "matched": 140
+    },
+    {
+      "league": "E1",
+      "season": "2627",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/E1.csv",
+      "sha256": "bfec0cdfcc53a7242c28dd1f58b18acde2799262c2688834b500da78ae3eb1db",
+      "matched": 182
+    },
+    {
+      "league": "SP1",
+      "season": "2627",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+      "sha256": "5304485eda4d8051b2f776e63ad59b7f70fabc22aa7fdc181fcf0d4ecc30d6d0",
+      "matched": 152
+    },
+    {
+      "league": "D1",
+      "season": "2627",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+      "sha256": "35add8e782fc8a571e8b56c1afb6cba5690701856a08db83db2b70799947f285",
+      "matched": 108
+    },
+    {
+      "league": "F1",
+      "season": "2627",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+      "sha256": "da11c055cac2b784df137045523336c880b8cbf6eb58c757f927e30debfc0a2a",
+      "matched": 117
+    },
+    {
+      "league": "I1",
+      "season": "2627",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+      "sha256": "5b6b35cdbb1b376daa0f4937222c48970c05adf14637349553e0142db1f67d6e",
+      "matched": 140
+    },
+    {
+      "league": "N1",
+      "season": "2627",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/N1.csv",
+      "sha256": "8fb5ff2645e9a172772d54873fffedf2c2bb10666a92dad661dab1b3ebdaca6b",
+      "matched": 134
+    },
+    {
+      "league": "P1",
+      "season": "2627",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+      "sha256": "1d64b1877ff3d3101f70e12036fb61291d6bab60bec13856e7e3a6b80097db3c",
+      "matched": 116
+    },
+    {
+      "league": "B1",
+      "season": "2627",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
+      "sha256": "9c3e3f6c639f9827e530534e06f7df9e555936636d42f475daf1fc7c2bd6cbea",
+      "matched": 117
+    }
+  ],
+  "issues": [
+    [
+      "E0",
+      "2021-08-14",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-08-14",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-08-14",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-08-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-08-22",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-08-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-08-28",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-08-28",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-08-29",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-09-11",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-09-11",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-09-13",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-09-18",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-09-18",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-09-19",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-09-25",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-09-26",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-10-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-10-02",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-10-03",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-10-16",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-10-16",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-10-16",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-10-23",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-10-24",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-10-30",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-10-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-10-30",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-11-05",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-11-06",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-11-07",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-11-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-11-20",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-11-20",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-11-27",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-11-28",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-12-01",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-12-01",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-12-04",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-12-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-12-05",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-12-11",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-12-12",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2021-12-12",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-12-15",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-12-26",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-12-26",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-12-28",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2021-12-28",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2021-12-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-01-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-01-11",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-01-15",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-01-19",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-01-22",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-01-23",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-01-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-02-05",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-02-08",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-02-09",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-02-10",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-02-12",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-02-13",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-02-13",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-02-19",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-02-19",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-02-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-02-23",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-02-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-02-26",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-03-01",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-03-05",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-03-05",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-03-05",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-03-10",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-03-12",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-03-13",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-03-13",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-03-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-04-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-04-02",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-04-02",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-04-06",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-04-09",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-04-10",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-04-10",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-04-16",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-04-17",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-04-17",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-04-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-04-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-04-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-04-24",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-04-24",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-04-30",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-04-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-05-01",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-05-07",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-05-07",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-05-08",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-05-11",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-05-15",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-05-15",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-05-17",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-05-19",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-05-19",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-05-22",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2022-05-22",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2021-08-07",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-08-07",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-08-14",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-08-14",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-08-17",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-08-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-08-21",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-08-21",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-08-28",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-09-11",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-09-11",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-09-14",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-09-15",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-09-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-09-18",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-09-25",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-09-25",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-09-28",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-09-29",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-10-02",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-10-02",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-10-16",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-10-16",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-10-19",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-10-19",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-10-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-10-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-10-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-10-30",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-11-02",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-11-02",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-11-06",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-11-06",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-11-19",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-11-20",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-11-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-11-23",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-11-27",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-11-28",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-12-04",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-12-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2021-12-11",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2021-12-20",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-01-15",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-01-15",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-01-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-01-19",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-01-22",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-01-25",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-01-29",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-01-29",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-02-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-02-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-02-08",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-02-09",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-02-12",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-02-12",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-02-15",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-02-19",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-02-19",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-02-23",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-02-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-02-26",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-02-26",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-03-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-03-05",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-03-08",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-03-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-03-12",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-03-13",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-03-16",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-03-16",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-03-19",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-03-19",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-04-02",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-04-02",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-04-05",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-04-05",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-04-09",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-04-11",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-04-15",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-04-15",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-04-18",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-04-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-04-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-04-23",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-04-29",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-05-02",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-05-07",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-05-07",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2022-08-06",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-08-07",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-08-13",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-08-13",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-08-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-08-27",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-08-27",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-08-30",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-09-01",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-09-03",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-09-04",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-09-16",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-09-17",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-10-01",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-10-03",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-10-08",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-10-08",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-10-15",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-10-16",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-10-19",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-10-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-10-23",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-10-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-10-29",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-10-29",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-11-05",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-11-06",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-11-12",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-11-12",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-12-26",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-12-26",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2022-12-30",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2022-12-31",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-01-03",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-01-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-01-14",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-01-14",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-01-21",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-01-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-02-04",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-02-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-02-11",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-02-11",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-02-18",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-02-19",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-02-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-02-25",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-03-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-03-11",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-03-12",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-03-15",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-03-18",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-03-18",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-04-01",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-04-02",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-04-04",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-04-08",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-04-08",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-04-15",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-04-15",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-04-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-04-22",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-04-25",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-04-27",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-04-30",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-05-01",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-05-08",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-05-08",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-05-13",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-05-15",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-05-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2023-05-22",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-05-28",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2023-05-28",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2022-07-29",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-07-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-08-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-08-06",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-08-06",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-08-12",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-08-13",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-08-14",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-08-16",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-08-16",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-08-17",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-08-20",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-08-20",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-08-20",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-08-26",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-08-27",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-08-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-08-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-08-30",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-09-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-09-03",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-09-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-09-13",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-09-13",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-09-14",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-09-17",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-09-17",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-09-17",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-09-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-10-01",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-10-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-10-04",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-10-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-10-05",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-10-08",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-10-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-10-08",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-10-15",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-10-15",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-10-15",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-10-18",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-10-19",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-10-19",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-10-22",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-10-22",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-10-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-10-25",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-10-29",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-10-29",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-10-29",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-11-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-11-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-11-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-11-05",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-11-05",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-11-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-11-08",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-11-12",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-11-12",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-11-13",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-12-10",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-12-10",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-12-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-12-17",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-12-19",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-12-26",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-12-26",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-12-27",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2022-12-29",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2022-12-29",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2022-12-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-01-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-01-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-01-02",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-01-14",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-01-14",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-01-14",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-01-20",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-01-20",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-01-21",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-01-31",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-02-04",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-02-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-02-04",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-02-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-02-11",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-02-11",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-02-14",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-02-15",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-02-15",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-02-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-02-18",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-02-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-02-25",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-02-25",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-02-25",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-02-28",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-03-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-03-04",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-03-04",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-03-07",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-03-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-03-11",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-03-15",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-03-15",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-03-15",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-03-18",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-03-31",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-04-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-04-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-04-07",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-04-07",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-04-07",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-04-10",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-04-10",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-04-15",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-04-15",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-04-15",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-04-18",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-04-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-04-19",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-04-22",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-04-24",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-04-25",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-04-26",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-04-29",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-04-29",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-05-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2023-05-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-05-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-05-08",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2023-05-08",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-08-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-08-12",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-08-12",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-08-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-08-25",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-08-27",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-08-27",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-09-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-09-02",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-09-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-09-16",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-09-16",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-09-18",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-09-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-09-23",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-09-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-09-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-09-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-09-30",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-10-03",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-10-07",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-10-07",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-10-07",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-10-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-10-21",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-10-21",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-10-28",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-10-28",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-10-29",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-11-04",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-11-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-11-05",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-11-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-11-11",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-11-12",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-11-25",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-11-25",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-11-25",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-12-02",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-12-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-12-05",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-12-05",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-12-06",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-12-09",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-12-09",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-12-10",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-12-16",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-12-16",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-12-22",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-12-23",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-12-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-12-26",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2023-12-26",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-12-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2023-12-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2023-12-30",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-01-12",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-01-21",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-01-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-01-30",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-01-31",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-02-03",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-02-03",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-02-03",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-02-10",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-02-10",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-02-17",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-02-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-02-18",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-02-21",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-02-24",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-02-25",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-03-02",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-03-03",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-03-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-03-09",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-03-09",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-03-10",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-03-13",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-03-16",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-03-16",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-03-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-03-30",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-03-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-04-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-04-03",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-04-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-04-06",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-04-06",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-04-07",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-04-13",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-04-13",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-04-13",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-04-20",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-04-20",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-04-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-04-27",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-04-27",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-04-27",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-05-03",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-05-04",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-05-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-05-11",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E0",
+      "2024-05-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-05-11",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-05-19",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2024-05-19",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2024-05-19",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2023-08-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-08-06",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-08-12",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-08-12",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-08-19",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-08-19",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-08-26",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-08-26",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-09-02",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-09-02",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-09-15",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-09-19",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-09-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-09-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-09-23",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-09-30",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-10-01",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-10-03",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-10-04",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-10-07",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-10-07",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-10-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-10-21",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-10-24",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-10-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-10-28",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-10-28",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-11-03",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-11-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-11-11",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-11-11",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-11-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-11-25",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-11-29",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-11-29",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-12-02",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-12-02",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-12-09",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-12-09",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-12-13",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-12-13",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-12-16",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-12-18",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-12-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-12-23",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-12-26",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-12-26",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2023-12-29",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2023-12-29",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-01-01",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-01-01",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-01-13",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-01-13",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-01-20",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-01-22",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-01-30",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-02-03",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-02-03",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-02-10",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-02-10",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-02-13",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-02-13",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-02-16",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-02-17",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-02-20",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-02-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-02-24",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-03-02",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-03-02",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-03-05",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-03-09",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-03-09",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-03-29",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-03-29",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-04-01",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-04-01",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-04-06",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-04-06",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-04-09",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-04-09",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-04-12",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-04-13",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-04-16",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-04-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-04-20",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-04-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-04-27",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-04-29",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2024-05-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-05-04",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-08-17",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-08-19",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-08-24",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-08-24",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-08-31",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-08-31",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-09-14",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-09-14",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-09-21",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-09-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-09-28",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-09-30",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-10-05",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-10-05",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-10-19",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-10-25",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-10-26",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-11-02",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-11-02",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-11-09",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-11-10",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-11-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-11-24",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-11-29",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-11-30",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-12-03",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-12-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-12-07",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-12-08",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-12-14",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-12-15",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-12-22",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-12-22",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-12-26",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2024-12-26",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-12-29",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2024-12-29",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-01-04",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-01-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-01-15",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-01-16",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-01-18",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-01-19",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-01-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-01-26",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-02-01",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-02-01",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-02-15",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-02-15",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-02-21",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-02-22",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-02-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-02-27",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-03-08",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-03-09",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-03-15",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-03-16",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-04-02",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-04-02",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-04-06",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-04-07",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-04-12",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-04-12",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-04-19",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-04-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-04-26",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-04-26",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-05-03",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-05-10",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-05-11",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-05-18",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E0",
+      "2025-05-18",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-05-25",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E0",
+      "2025-05-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2024-08-09",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-08-12",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-08-17",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-08-17",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-08-17",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-08-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-08-24",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-08-24",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-08-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-08-31",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-09-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-09-13",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-09-14",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-09-14",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-09-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-09-21",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-09-21",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-09-27",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-09-28",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-09-28",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-10-01",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-10-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-10-02",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-10-05",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-10-05",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-10-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-10-19",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-10-19",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-10-23",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-10-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-10-23",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-10-26",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-10-26",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-10-26",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-11-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-11-02",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-11-03",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-11-05",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-11-06",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-11-07",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-11-09",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-11-10",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-11-10",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-11-23",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-11-23",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-11-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-11-26",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-11-26",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-11-27",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-11-29",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-11-30",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-11-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-12-06",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-12-07",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-12-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-12-10",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-12-10",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-12-11",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-12-14",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-12-14",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-12-15",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-12-20",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-12-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2024-12-21",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-12-26",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-12-26",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-12-29",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2024-12-29",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2024-12-29",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-01-01",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-01-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-01-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-01-04",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-01-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-01-06",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-01-17",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-01-18",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-01-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-01-21",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-01-21",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-01-22",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-01-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-01-25",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-01-27",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-02-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-02-01",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-02-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-02-04",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-02-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-02-12",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-02-12",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-02-12",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-02-15",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-02-15",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-02-19",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-02-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-02-23",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-02-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-03-01",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-03-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-03-04",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-03-08",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-03-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-03-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-03-11",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-03-11",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-03-15",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-03-15",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-03-16",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-03-28",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-03-29",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-03-29",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-04-05",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-04-05",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-04-05",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-04-08",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-04-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-04-08",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-04-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-04-12",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-04-12",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-04-18",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-04-18",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-04-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-04-21",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-04-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-04-25",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-04-26",
+      "ambiguous team Luton"
+    ],
+    [
+      "E1",
+      "2025-04-26",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-05-03",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-05-03",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-05-03",
+      "ambiguous team Luton"
+    ],
+    [
+      "E0",
+      "2025-08-16",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-08-23",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-08-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-09-14",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-09-20",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-09-27",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-10-05",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-10-18",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-10-26",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-11-01",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-11-08",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-11-22",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-11-29",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-12-03",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-12-06",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-12-13",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-12-20",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-12-27",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2025-12-30",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-01-03",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-01-07",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-01-17",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-01-24",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-02-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-02-07",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-02-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-02-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-02-28",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-03-03",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-03-14",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-03-21",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-04-11",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-04-19",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-04-22",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-05-01",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-05-10",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-05-18",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E0",
+      "2026-05-24",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2025-08-09",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-08-09",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-08-10",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-08-16",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-08-16",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-08-17",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-08-23",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-08-23",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-08-23",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-08-29",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-08-30",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-08-30",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-09-12",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-09-13",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-09-14",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-09-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-09-20",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-09-20",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-09-26",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-09-27",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-09-27",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-09-30",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-09-30",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-10-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-10-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-10-04",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-10-18",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-10-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-10-18",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-10-21",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-10-21",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-10-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-10-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-10-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-10-25",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-11-01",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-11-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-11-01",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-11-04",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-11-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-11-05",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-11-08",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-11-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-11-08",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-11-22",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-11-22",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-11-23",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-11-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-11-26",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-11-29",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-11-29",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-12-06",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-12-06",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-12-06",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-12-09",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-12-09",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-12-10",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-12-12",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-12-13",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-12-13",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-12-20",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-12-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-12-20",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-12-26",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-12-26",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2025-12-26",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-12-29",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2025-12-29",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2025-12-29",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-01-01",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-01-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-01-04",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-01-05",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-01-17",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-01-17",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-01-17",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-01-20",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-01-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-01-24",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-01-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-01-25",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-01-31",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-01-31",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-01-31",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-02-03",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-02-07",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-02-07",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-02-09",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-02-10",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-02-14",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-02-21",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-02-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-02-22",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-02-24",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-02-24",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-02-25",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-02-28",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-02-28",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-02-28",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-03-07",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-03-07",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-03-10",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-03-11",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-03-11",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-03-14",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-03-14",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-03-14",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-03-18",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-03-21",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-03-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-03-21",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-04-03",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-04-03",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-04-06",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-04-06",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-04-07",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-04-11",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-04-11",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-04-11",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-04-14",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-04-18",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-04-18",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-04-18",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-04-21",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-04-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-04-22",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-04-24",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-04-25",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-04-28",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-05-02",
+      "ambiguous team Leicester"
+    ],
+    [
+      "E1",
+      "2026-05-02",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-05-02",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-08-15",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-08-16",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-08-16",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-08-22",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-08-22",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-08-23",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-08-29",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-08-29",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-08-29",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-09-01",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-09-01",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-09-02",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-09-05",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-09-05",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-09-05",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-09-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-09-08",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-09-08",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-09-12",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-09-12",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-09-13",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-09-19",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-09-19",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-09-19",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-10-10",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-10-10",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-10-11",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-10-13",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-10-14",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-10-14",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-10-16",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-10-17",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-10-17",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-10-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-10-24",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-10-24",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-10-30",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-10-31",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-10-31",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-11-03",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-11-03",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-11-03",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-11-07",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-11-07",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-11-07",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-11-21",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-11-21",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-11-22",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-11-24",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-11-25",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-11-27",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-11-28",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-11-28",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-12-04",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-12-05",
+      "ambiguous team Southampton"
+    ],
+    [
+      "E1",
+      "2026-12-06",
+      "ambiguous team Burnley"
+    ],
+    [
+      "E1",
+      "2026-12-08",
+      "ambiguous team Sheffield United"
+    ],
+    [
+      "E1",
+      "2026-12-09",
+      "ambiguous team Southampton"
+    ]
+  ]
+}
