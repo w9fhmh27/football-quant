@@ -34,6 +34,8 @@ jobs:
                       print('FIELD',kind,e,mid,list(m.keys())[:28] if isinstance(m,dict) else type(m).__name__,str(m)[:180]);samples.add(kind)
                   reg[kind][e]=m
                   if kind=='quote' and mid:book[mid,provider].add(m.get('snapshot_type') if isinstance(m,dict) else stamp)
+          import sys
+          sys.path.insert(0,str(root.resolve()))
           from decision import Engine,CODES
           from odds_monitor import NAMES
           engine=Engine({});tags=defaultdict(set);snap=defaultdict(set);prices=defaultdict(set)
