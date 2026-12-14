@@ -178,3 +178,22 @@ class TestFootballQuantSystem(unittest.TestCase):
         self.assertTrue(_valid_trio((2.10, 3.40, 3.50)))
         self.assertFalse(_valid_trio((1.05, 1.01, 1.05)))
         self.assertFalse(_valid_trio((1.0, 3.5, 4.0)))
+
+    def test_unified_market_pricing_and_kelly(self):
+        from layer2_model.market_pricing import kelly_stake, price_all_markets
+        # Strong home favorite + high total
+        res = price_all_markets((0.72, 0.16, 0.12), ou25_prob=0.68, ah_eff=-1.45)
+        self.assertGreater(res["lambda_home"], res["lambda_away"])
+        self.assertAlmostEqual(sum(res["implied_1x2"]), 1.0, places=4)
+        self.assertLess(abs(res["implied_1x2"][0] - 0.72), 0.03)
+        self.assertLess(abs(res["over_2_5"] - 0.68), 0.04)
+        for k in ("-2", "-1", "+1", "+2"):
+            self.assertAlmostEqual(sum(res["hhad"][k]), 1.0, places=4)
+        # Home -1 win prob must be strictly less than Home 1X2 win prob
+        self.assertLess(res["hhad"]["-1"][0], res["implied_1x2"][0])
+        self.assertAlmostEqual(res["btts_yes"] + res["btts_no"], 1.0, places=4)
+        self.assertEqual(len(res["top_scores"]), 3)
+        # Quarter-Kelly stake invariants
+        self.assertEqual(kelly_stake(0.45, 2.00), 0.0)
+        self.assertGreater(kelly_stake(0.55, 2.00), 0.0)
+        self.assertLessEqual(kelly_stake(0.90, 5.00), 0.03)

@@ -32,6 +32,7 @@ CORE_DIR = ROOT_DIR / "core"
 if str(CORE_DIR) not in sys.path:
     sys.path.insert(0, str(CORE_DIR))
 
+from layer2_model.ml_fusion import effective_ah_line, implied_over25_from_total
 from layer2_model.quant_baseline import power_devig
 
 UTC = timezone.utc
@@ -287,16 +288,29 @@ def parse_pinnacle_league(
     matchups: List[Dict[str, Any]],
     markets: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    """Joins Pinnacle matchups + straight moneyline (period=0) markets into normalized events."""
+    """Joins Pinnacle matchups + straight moneyline/spread/total (period=0) markets into normalized events."""
     ml_by_mid: Dict[int, Dict[str, Any]] = {}
+    sp_by_mid: Dict[int, Dict[str, Any]] = {}
+    tot_by_mid: Dict[int, Dict[str, Any]] = {}
     for mk in markets or []:
-        if mk.get("period") != 0 or mk.get("type") != "moneyline":
-            continue
-        if mk.get("isAlternate") or mk.get("status") not in ("open", None):
+        if mk.get("period") != 0 or mk.get("isAlternate") or mk.get("status") not in ("open", None):
             continue
         mid = mk.get("matchupId")
-        if mid is not None and mid not in ml_by_mid:
+        if mid is None:
+            continue
+        mtype = mk.get("type")
+        if mtype == "moneyline" and mid not in ml_by_mid:
             ml_by_mid[mid] = mk
+        elif mtype == "spread" and mid not in sp_by_mid:
+            sp_by_mid[mid] = mk
+        elif mtype == "total" and mid not in tot_by_mid:
+            tot_by_mid[mid] = mk
+
+    def _limit(mk: Optional[Dict[str, Any]]) -> Optional[float]:
+        if not mk:
+            return None
+        val = next((x.get("amount") for x in mk.get("limits") or [] if x.get("type") == "maxRiskStake"), None)
+        return float(val) if isinstance(val, (int, float)) and math.isfinite(val) else None
 
     events: List[Dict[str, Any]] = []
     for m in matchups or []:
@@ -316,7 +330,51 @@ def parse_pinnacle_league(
         trio = [pmap.get("home"), pmap.get("draw"), pmap.get("away")]
         if not _valid_trio(trio):
             continue
-        lim = next((x.get("amount") for x in mk.get("limits") or [] if x.get("type") == "maxRiskStake"), None)
+
+        lines: Dict[str, Any] = {}
+        ml_lim = _limit(mk)
+        if ml_lim is not None:
+            lines["ml_limit"] = ml_lim
+
+        sp = sp_by_mid.get(mid)
+        if sp:
+            sp_h = next((p for p in sp.get("prices") or [] if p.get("designation") == "home"), None)
+            sp_a = next((p for p in sp.get("prices") or [] if p.get("designation") == "away"), None)
+            if sp_h and sp_a and isinstance(sp_h.get("points"), (int, float)):
+                ah_h = _american_to_decimal(sp_h.get("price"))
+                ah_a = _american_to_decimal(sp_a.get("price"))
+                if ah_h and ah_a:
+                    ah_l = float(sp_h["points"])
+                    lines.update(
+                        ah_line=ah_l,
+                        ah_home=ah_h,
+                        ah_away=ah_a,
+                        ah_eff=round(effective_ah_line(ah_l, ah_h, ah_a), 4),
+                    )
+                    ah_lim = _limit(sp)
+                    if ah_lim is not None:
+                        lines["ah_limit"] = ah_lim
+
+        tot = tot_by_mid.get(mid)
+        if tot:
+            t_o = next((p for p in tot.get("prices") or [] if p.get("designation") == "over"), None)
+            t_u = next((p for p in tot.get("prices") or [] if p.get("designation") == "under"), None)
+            if t_o and t_u and isinstance(t_o.get("points"), (int, float)):
+                ov = _american_to_decimal(t_o.get("price"))
+                un = _american_to_decimal(t_u.get("price"))
+                if ov and un:
+                    tl = float(t_o["points"])
+                    ou25 = implied_over25_from_total(tl, ov, un)
+                    lines.update(
+                        total_line=tl,
+                        over=ov,
+                        under=un,
+                        ou25_prob=round(ou25, 5) if ou25 is not None else None,
+                    )
+                    tot_lim = _limit(tot)
+                    if tot_lim is not None:
+                        lines["total_limit"] = tot_lim
+
         events.append({
             "home": home,
             "away": away,
@@ -325,9 +383,10 @@ def parse_pinnacle_league(
                 "pinnacle": {
                     "title": "Pinnacle",
                     "odds": trio,
-                    "limit": lim,
+                    "limit": ml_lim,
                 }
             },
+            "pinnacle_lines": lines,
         })
     return events
 
@@ -724,11 +783,14 @@ def compute_trend(
     current_summary: Dict[str, Any],
     now: datetime,
     dk_current: Optional[Dict[str, Any]] = None,
+    lines: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Computes multi-book momentum, cross-book breadth, steam regime, and lead-lag vs DK."""
+    """Computes multi-book momentum, cross-book breadth, AH/Total shifts, and steam regime."""
     cur_p = current_summary["sharp_probs"]
     cur_map = current_summary.get("_probs_map") or {}
     n_books = current_summary["book_count"]
+    cur_ah = (lines or {}).get("ah_eff")
+    cur_ou25 = (lines or {}).get("ou25_prob")
 
     if not series:
         return {
@@ -737,6 +799,8 @@ def compute_trend(
             "recent_10m": [0.0, 0.0, 0.0],
             "recent_30m": [0.0, 0.0, 0.0],
             "recent_3h": [0.0, 0.0, 0.0],
+            "ah_shift": 0.0,
+            "ou25_shift": 0.0,
             "lead_side": None,
             "lead_delta": 0.0,
             "breadth_agree": 0,
@@ -779,6 +843,15 @@ def compute_trend(
     j = max(range(3), key=lambda i: since_first[i])
     delta_j = since_first[j]
 
+    # Asian Handicap & Total shifts since earliest point that recorded Pinnacle lines
+    first_ah = next(((pt.get("lines") or {}).get("ah_eff") for pt in series if (pt.get("lines") or {}).get("ah_eff") is not None), None)
+    first_ou = next(((pt.get("lines") or {}).get("ou25_prob") for pt in series if (pt.get("lines") or {}).get("ou25_prob") is not None), None)
+    ah_shift = round(cur_ah - first_ah, 4) if (cur_ah is not None and first_ah is not None) else 0.0
+    ou25_shift = round(cur_ou25 - first_ou, 5) if (cur_ou25 is not None and first_ou is not None) else 0.0
+
+    # Check if Pinnacle AH shift confirms the 1X2 lead direction (ah_shift < 0 favors home, > 0 favors away)
+    ah_confirms = (j == 0 and ah_shift <= -0.08) or (j == 2 and ah_shift >= 0.08)
+
     first_map = first.get("probs_map") or {}
     common_keys = [k for k in cur_map if k in first_map]
     agree = sum(1 for k in common_keys if (cur_map[k][j] - first_map[k][j]) >= 0.003)
@@ -793,8 +866,12 @@ def compute_trend(
 
     if delta_j >= 0.08:
         tag = "过热警示"
+    elif delta_j >= 0.025 and ah_confirms and (n_books == 1 or breadth_ratio >= 0.60):
+        tag = "亚欧共振拉升"
     elif delta_j >= 0.03 and (n_books == 1 or breadth_ratio >= 0.60):
         tag = "尖峰联动拉升" if current_summary.get("has_sharp") else "多庄联动拉升"
+    elif abs(ah_shift) >= 0.15:
+        tag = "亚盘先行异动"
     elif delta_j >= 0.02 and (n_books == 1 or breadth_ratio >= 0.50):
         tag = "温和走强"
     elif dk_only_jump:
@@ -809,7 +886,9 @@ def compute_trend(
         "recent_10m": recent_10m,
         "recent_30m": recent_30m,
         "recent_3h": recent_3h,
-        "lead_side": j if delta_j >= 0.01 else None,
+        "ah_shift": ah_shift,
+        "ou25_shift": ou25_shift,
+        "lead_side": j if delta_j >= 0.01 else (0 if ah_shift <= -0.15 else (2 if ah_shift >= 0.15 else None)),
         "lead_delta": round(delta_j, 5),
         "breadth_agree": agree,
         "breadth_total": breadth_total,
@@ -992,10 +1071,13 @@ def enrich(
             skey = next(iter(ev.get("books") or {}), "")
             if skey:
                 by_src.setdefault(skey, []).append(ev)
+        pin_lines: Dict[str, Any] = {}
         for skey, ev_list in by_src.items():
             hit = match_event_to_game(g, ev_list)
             if hit:
                 merged_books.update(hit["books"])
+                if hit.get("pinnacle_lines"):
+                    pin_lines.update(hit["pinnacle_lines"])
 
         # Merge Bet365 via direct ESPN game ID
         b365 = bet365_map.get(g["id"])
@@ -1021,7 +1103,7 @@ def enrich(
             if last_pt.get("kick") != g["kick"] or (last_pt.get("book_count", 1) == 1 and summary["book_count"] >= 2):
                 prior_series = []
 
-        trend = compute_trend(prior_series, summary, now, dk_current=g.get("current"))
+        trend = compute_trend(prior_series, summary, now, dk_current=g.get("current"), lines=pin_lines)
 
         should_append = True
         if prior_series:
@@ -1032,7 +1114,7 @@ def enrich(
             except Exception:
                 pass
         if should_append:
-            prior_series = prior_series + [{
+            pt_obj: Dict[str, Any] = {
                 "t": now.isoformat(),
                 "kick": g["kick"],
                 "book_count": summary["book_count"],
@@ -1041,10 +1123,13 @@ def enrich(
                 "consensus": summary["consensus"],
                 "probs_map": summary["_probs_map"],
                 "odds_map": summary["_odds_map"],
-            }]
+            }
+            if pin_lines:
+                pt_obj["lines"] = {k: pin_lines[k] for k in ("ah_line", "ah_eff", "total_line", "ou25_prob", "ah_limit") if k in pin_lines}
+            prior_series = prior_series + [pt_obj]
         new_history[gid] = prior_series[-1080:]
 
-        tick_batch.append({
+        tick_item: Dict[str, Any] = {
             "id": gid,
             "league": lg,
             "kick": g["kick"],
@@ -1055,9 +1140,14 @@ def enrich(
             "sharp_probs": summary["sharp_probs"],
             "consensus": summary["consensus"],
             "odds_map": summary["_odds_map"],
-        })
+        }
+        if pin_lines:
+            tick_item["lines"] = pin_lines
+        tick_batch.append(tick_item)
 
         public_summary = {k: v for k, v in summary.items() if not k.startswith("_")}
+        if pin_lines:
+            public_summary["lines"] = pin_lines
         public_summary["trend"] = trend
         public_summary["recent_ticks"] = [
             {

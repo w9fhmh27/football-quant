@@ -202,8 +202,8 @@ function fmtDayLabel(dayStr) {
 }
 
 function tagClass(t) {
-  if (t === '尖峰联动拉升' || t === '多庄联动拉升') return 'green';
-  if (t === '温和走强') return 'blue';
+  if (t === '亚欧共振拉升' || t === '尖峰联动拉升' || t === '多庄联动拉升') return 'green';
+  if (t === '温和走强' || t === '亚盘先行异动') return 'blue';
   if (t === '过热警示') return 'rose';
   if (t === '单家异动') return 'amber';
   return '';
@@ -334,6 +334,17 @@ function render() {
       : `${mb.book_count || 1} 家机构对比 · 盘口${tr.tag || '平稳'}`;
 
     const cnLine = cn ? ` · 竞彩 ${cn.num}${cn.single ? '[单关]' : ''} ${cn.cn_sp.map(x => Number(x).toFixed(2)).join('/')}` : '';
+    const pl = mb.lines || {};
+    const fm = d.full_markets || {};
+    const lineSummary = (pl.ah_line != null && pl.total_line != null)
+      ? `Pinnacle 亚盘 ${pl.ah_line > 0 ? '+' : ''}${pl.ah_line}（${pl.ah_home}/${pl.ah_away}）· 大小球 ${pl.total_line}（${pl.over}/${pl.under}）${pl.ah_limit ? ' · 限额 $' + Math.round(pl.ah_limit) : ''}`
+      : '';
+    const marketSummary = fm.lambda_home != null
+      ? `预期进球 ${fm.lambda_home} : ${fm.lambda_away} · 大2.5球 ${(fm.over_2_5*100).toFixed(0)}% · 双方进球 ${(fm.btts_yes*100).toFixed(0)}% · 热门比分 ${(fm.top_scores || []).map(x => x[0]).join(' / ')}`
+      : '';
+    const rqSummary = (cn && cn.rq_line != null && cn.rq_sp)
+      ? `竞彩让球(${cn.rq_line > 0 ? '+' : ''}${cn.rq_line}) SP ${cn.rq_sp.map(x => Number(x).toFixed(2)).join('/')}${cn.rq_probs ? ' · 模型 ' + cn.rq_probs.map(x => (x*100).toFixed(0) + '%').join('/') : ''}`
+      : '';
 
     const bookRows = (mb.books || []).map(b => `
       <tr>
@@ -370,7 +381,10 @@ function render() {
           <span>${esc(d.reason || '')}</span>
         </div>
         <details>
-          <summary>查看 ${mb.book_count || 1} 家机构赔率与 10 分钟打点 ▾</summary>
+          <summary>查看全玩法量化数据、${mb.book_count || 1} 家赔率与 10 分钟打点 ▾</summary>
+          ${lineSummary ? `<div style="font-size:12px;color:var(--muted);margin-top:6px">${esc(lineSummary)}</div>` : ''}
+          ${marketSummary ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(marketSummary)}</div>` : ''}
+          ${rqSummary ? `<div style="font-size:12px;color:var(--amber);margin-top:4px">${esc(rqSummary)}</div>` : ''}
           ${bookRows ? `<table><thead><tr><th>机构</th><th>主胜</th><th>平局</th><th>客胜</th></tr></thead><tbody>${bookRows}</tbody></table>` : ''}
           ${(mb.series || []).length >= 2 ? `<table><thead><tr><th>打点时间</th><th>主胜</th><th>平局</th><th>客胜</th></tr></thead><tbody>${tickRows}</tbody></table>` : ''}
         </details>

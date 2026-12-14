@@ -147,13 +147,18 @@ def cn_market(mode,day,when):
         nm=re.match(r'(周[一二三四五六日天])\s*(\d{3})\s+(\S+)',row)
         kt=re.search(r'比赛开始时间[：:](\d{4}-\d\d-\d\d \d\d:\d\d)',tr)
         et=re.search(r'endtime="(\d{4}-\d\d-\d\d \d\d:\d\d)"',tr)
-        pair=re.search(r'\d\d:\d\d\s+(?:\[[^\]]*\]\s*)?(\S+)\s+vs\s+(\S+?)\s*(?:\[[^\]]*\]\s*)?0\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)',row,re.I)
+        pair=re.search(r'\d\d:\d\d\s+(?:\[[^\]]*\]\s*)?(\S+)\s+vs\s+(\S+?)\s*(?:\[[^\]]*\]\s*)?0\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)(?:\s+([+-]\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+))?',row,re.I)
         if not(nm and kt and et and pair and mk[2]==nm[2]):continue
         kick=parse(kt[1]+'+08:00');endtime=parse(et[1]+'+08:00')
         if endtime.date()!=day or not when<endtime<=kick:continue
-        prices=[float(x) for x in pair.groups()[2:]]
+        prices=[float(x) for x in pair.groups()[2:5]]
         if not all(1<x<100 for x in prices):continue
-        data[nm[1]+nm[2]]=dict(league=nm[3],home=pair[1],away=pair[2],kick=kick.isoformat(),until=endtime.isoformat(),sp=prices)
+        rec=dict(league=nm[3],home=pair[1],away=pair[2],kick=kick.isoformat(),until=endtime.isoformat(),sp=prices)
+        if pair[6] and pair[7] and pair[8] and pair[9]:
+            rq_prices=[float(pair[7]),float(pair[8]),float(pair[9])]
+            if all(1<x<100 for x in rq_prices):
+                rec.update(rq_line=int(pair[6]),rq_sp=rq_prices)
+        data[nm[1]+nm[2]]=rec
     return data
 
 def daily(s):
@@ -185,10 +190,20 @@ def daily(s):
                 cn_evs=[round(ref_p[i]*o['sp'][i]-1,5) for i in range(3)]
                 bj=max(range(3),key=cn_evs.__getitem__)
                 tr=mb.get('trend') or {}
-                cn_multi.append(dict(num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,
-                                     cn_sp=o['sp'],sharp_source=mb.get('sharp_source',g.get('book')),book_count=mb.get('book_count',1),
-                                     sharp_probs=list(ref_p),cn_ev=cn_evs,best_side=OUT[bj],best_ev=cn_evs[bj],
-                                     trend_tag=tr.get('tag','—'),lead_delta=tr.get('lead_delta',0.0)))
+                cn_entry=dict(num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,
+                              cn_sp=o['sp'],sharp_source=mb.get('sharp_source',g.get('book')),book_count=mb.get('book_count',1),
+                              sharp_probs=list(ref_p),cn_ev=cn_evs,best_side=OUT[bj],best_ev=cn_evs[bj],
+                              trend_tag=tr.get('tag','—'),lead_delta=tr.get('lead_delta',0.0))
+                if 'rq_line' in o and 'rq_sp' in o:
+                    fm=d.get('full_markets') or {}
+                    rq_key=f"{o['rq_line']:+d}"
+                    rq_p=(fm.get('hhad') or {}).get(rq_key)
+                    cn_entry.update(rq_line=o['rq_line'],rq_sp=o['rq_sp'])
+                    if rq_p:
+                        rq_evs=[round(rq_p[i]*o['rq_sp'][i]-1,5) for i in range(3)]
+                        rj=max(range(3),key=rq_evs.__getitem__)
+                        cn_entry.update(rq_probs=rq_p,rq_ev=rq_evs,rq_best_side=OUT[rj],rq_best_ev=rq_evs[rj])
+                cn_multi.append(cn_entry)
         info['ok']=True
         (ROOT/'cn_multibook.json').write_text(encode(dict(day=day.isoformat(),asof=s['asof'],entries=cn_multi))+'\n')
         print('CN inputs',len(offers),'matched',info['matched'],'single',info['singles'],'pass',sum(m['valid'] for m in info['entries']))
@@ -423,12 +438,14 @@ def export_web(s):
                           probs=d.get('probs'),market=d.get('market'),market_source=d.get('market_source'),
                           ev=d.get('ev'),odds=d.get('odds'),threshold=d.get('threshold'),
                           likely=d.get('likely'),best=d.get('best'),shift=d.get('shift'),
+                          stake=d.get('stake',0.0),full_markets=d.get('full_markets'),
                           form_diff=d.get('form_diff'),rest=d.get('rest'),samples=d.get('samples')),
             multibook=dict(book_count=mb.get('book_count',0),has_sharp=bool(mb.get('has_sharp')),
                            sharp_source=mb.get('sharp_source'),sharp_probs=mb.get('sharp_probs'),
                            consensus=mb.get('consensus'),dispersion=mb.get('dispersion'),
                            best_odds=mb.get('best_odds'),best_books=mb.get('best_books'),
-                           books=mb.get('books') or [],trend=mb.get('trend') or {},series=series) if mb else None,
+                           lines=mb.get('lines') or {},books=mb.get('books') or [],
+                           trend=mb.get('trend') or {},series=series) if mb else None,
         ))
     # Freeze daily pre-cutoff snapshot: Mon-Fri 21:30 BJT (freeze 21:10-21:35), Sat-Sun 22:30 BJT (freeze 22:10-22:35)
     cn_now=parse(s['asof']).astimezone(timezone(timedelta(hours=8)))

@@ -133,19 +133,30 @@ class Checks(unittest.TestCase):
         self.assertEqual(ledger['101']['closing_probs'],[0.55,0.25,0.20])
         s,_=totals(ledger,{})
         self.assertAlmostEqual(s['clv'],2.0*0.55-1.0,places=5)
-        self.assertIn('1.2',s['by_version'])
+        self.assertIn('2.0',s['by_version'])
+        self.assertIn('full_markets',d)
+        self.assertIn('-1',d['full_markets']['hhad'])
     def test_free_crawler_parsers(self):
         import multibook as mb
-        # 1. Pinnacle parser
+        # 1. Pinnacle parser (1X2 + AH + Total + limits)
         pin_evs=mb.parse_pinnacle_league(
             [{'id':1,'type':'matchup','isLive':False,'parentId':None,'startTime':'2026-12-19T17:30:00Z',
               'participants':[{'alignment':'home','name':'Liverpool'},{'alignment':'away','name':'Tottenham Hotspur'}]}],
             [{'matchupId':1,'period':0,'type':'moneyline','isAlternate':False,'status':'open',
               'prices':[{'designation':'home','price':-103},{'designation':'draw','price':290},{'designation':'away','price':273}],
-              'limits':[{'amount':3000,'type':'maxRiskStake'}]}],
+              'limits':[{'amount':3000,'type':'maxRiskStake'}]},
+             {'matchupId':1,'period':0,'type':'spread','isAlternate':False,'status':'open',
+              'prices':[{'designation':'home','points':-0.5,'price':-103},{'designation':'away','points':0.5,'price':-112}],
+              'limits':[{'amount':10000,'type':'maxRiskStake'}]},
+             {'matchupId':1,'period':0,'type':'total','isAlternate':False,'status':'open',
+              'prices':[{'designation':'over','points':2.75,'price':-110},{'designation':'under','points':2.75,'price':-105}],
+              'limits':[{'amount':5000,'type':'maxRiskStake'}]}],
         )
         self.assertEqual(len(pin_evs),1)
         self.assertAlmostEqual(pin_evs[0]['books']['pinnacle']['odds'][0],1.971,places=2)
+        self.assertEqual(pin_evs[0]['pinnacle_lines']['ah_line'],-0.5)
+        self.assertEqual(pin_evs[0]['pinnacle_lines']['total_line'],2.75)
+        self.assertEqual(pin_evs[0]['pinnacle_lines']['ah_limit'],10000.0)
         # 2. Kambi/Unibet parser
         kb_evs=mb.parse_kambi_league({'events':[{'event':{'state':'NOT_STARTED','homeName':'Hull City','awayName':'Tottenham','start':'2026-12-14T20:00:00Z'},
             'betOffers':[{'outcomes':[{'type':'OT_ONE','odds':4500},{'type':'OT_CROSS','odds':3700},{'type':'OT_TWO','odds':1790}]}]}]})

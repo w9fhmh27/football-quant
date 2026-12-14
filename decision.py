@@ -8,12 +8,13 @@ from functools import lru_cache
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'core'))
 from layer2_model.features_elo import EloFormEngine, compute_steam_move
+from layer2_model.market_pricing import kelly_stake, price_all_markets
 from layer2_model.quant_baseline import DixonColesModel, power_devig
 from layer2_model.ml_fusion import MultinomialMetaLearner, extract_feature_vector
 
 CODES=dict(zip('eng.1 esp.1 ita.1 ger.1 fra.1'.split(),'E0 SP1 I1 D1 F1'.split()))
 OUT=['主胜','平局','客胜']
-V='1.2'
+V='2.0'
 MIN_EV=.05
 MAX_REVERSE=.02
 # Verified by fixture, league, home/away order and team names.
@@ -121,6 +122,7 @@ class Engine:
         pm=power_devig(*prices);p0=power_devig(*opening);s=compute_steam_move(opening,prices)
         shift=[s['delta_'+k] for k in 'hda']
         mb=g.get('multibook') or {}
+        pin_lines=mb.get('lines') or {}
         if mb.get('sharp_probs') and (mb.get('has_sharp') or mb.get('book_count',0)>=2):
             pm_ref=tuple(mb['sharp_probs'])
             mkt_source=mb.get('sharp_source','多庄共识')
@@ -128,9 +130,17 @@ class Engine:
             pm_ref=pm
             mkt_source=g.get('book','DraftKings')
         def vector(market,odds,steam):
+            # Prefer Pinnacle sharp quarter-goal AH & Total when available over coarse DraftKings half-goal lines
+            use_pin=(odds is q and bool(pin_lines))
+            ah_l=pin_lines.get('ah_line') if use_pin and pin_lines.get('ah_line') is not None else odds.get('line')
+            ah_h=pin_lines.get('ah_home') if use_pin and pin_lines.get('ah_home') is not None else odds.get('sh')
+            ah_a=pin_lines.get('ah_away') if use_pin and pin_lines.get('ah_away') is not None else odds.get('sa')
+            tot_l=pin_lines.get('total_line') if use_pin and pin_lines.get('total_line') is not None else odds.get('total')
+            ov_o=pin_lines.get('over') if use_pin and pin_lines.get('over') is not None else odds.get('over')
+            un_o=pin_lines.get('under') if use_pin and pin_lines.get('under') is not None else odds.get('under')
             return extract_feature_vector(p_mkt=market,p_dc=prob['1x2'],p_elo=elo.predict_probs(h,a,date),
-                ah_line=odds.get('line'),ah_home=odds.get('sh'),ah_away=odds.get('sa'),
-                total_line=odds.get('total'),ou25_over=odds.get('over'),ou25_under=odds.get('under'),
+                ah_line=ah_l,ah_home=ah_h,ah_away=ah_a,
+                total_line=tot_l,ou25_over=ov_o,ou25_under=un_o,
                 fallback_ou25_prob=prob['over_2_5'],xg_net_diff=features['xg_net_diff'],
                 rest_diff=features['rest_diff'],ppg_diff=features['ppg_diff'],
                 steam_deltas=shift if steam else None,include_steam=steam)
@@ -140,9 +150,12 @@ class Engine:
         trend=mb.get('trend') or {}
         if d['pick'] is not None and trend.get('tag')=='过热警示' and trend.get('lead_side')==d['pick']:
             d.update(status='观望',pick=None,reason='尖峰资金单边拉升超 8 个百分点，防过热追涨')
+        full_mkts=price_all_markets(tuple(d['probs']),ou25_prob=pin_lines.get('ou25_prob') or prob['over_2_5'],ah_eff=pin_lines.get('ah_eff'))
+        stake=kelly_stake(d['probs'][d['pick']],prices[d['pick']]) if d['pick'] is not None else 0.0
         d.update(market=pm_ref,dk_market=pm,market_source=mkt_source,opening_market=p0,dc=prob['1x2'],
                  elo=elo.predict_probs(h,a,date),through=through,samples=[seen[h],seen[a]],
-                 form_diff=features['ppg_diff'],rest=features['rest_diff'],xg=features['xg_net_diff'])
+                 form_diff=features['ppg_diff'],rest=features['rest_diff'],xg=features['xg_net_diff'],
+                 full_markets=full_mkts,stake=stake)
         if not g.get('last') or (now-parse(g['last'])).total_seconds()>5400:
-            d.update(status='观望',pick=None,reason='等待连续两次有效采集')
+            d.update(status='观望',pick=None,stake=0.0,reason='等待连续两次有效采集')
         return d

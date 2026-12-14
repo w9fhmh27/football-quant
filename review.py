@@ -75,7 +75,7 @@ def record(ledger,m,asof):
     ledger[key]=item
 
 def totals(ledger,res):
-    sample=[]; picks=[]; clvs=[]; summaries=[]; by_ver={}
+    sample=[]; picks=[]; clvs=[]; ou_sample=[]; summaries=[]; by_ver={}
     for key,r in sorted(ledger.items(),key=lambda p:p[1]['kick'],reverse=True):
         if r.get('league') not in CODES: continue
         d=r['decision'];z=res.get(key,{});j=d['pick'];bet=j is not None
@@ -94,6 +94,10 @@ def totals(ledger,res):
                 def brier(q):return sum((x-int(k==i))**2 for k,x in enumerate(q))
                 hit=int(d['likely']==i);t_row=(hit,brier(d['probs']),brier(d['market']))
                 sample.append(t_row); vb['sample'].append(t_row)
+            fm=d.get('full_markets') or {}
+            if fm.get('over_2_5') is not None and len(z.get('score') or [])==2:
+                y_ov=int(sum(z['score'])>=3); po=float(fm['over_2_5'])
+                ou_sample.append((int((po>=0.5)==bool(y_ov)),(po-y_ov)**2))
             if bet:
                 ret=d['odds'][j]*(i==j)-1;picks.append(ret); vb['picks'].append(ret)
         summaries.append([key,fmt(r['kick']),NAMES.get(r['home'],r['home'])+' vs '+NAMES.get(r['away'],r['away']),fmt(r['asof']),OUT[d['likely']] if 'likely' in d else '—',
@@ -105,6 +109,10 @@ def totals(ledger,res):
                     roi=sum(p_list)/p if p else None,clv=round(sum(c_list)/len(c_list),5) if c_list else None,
                     clv_n=len(c_list),tracked=tracked,locked=locked)
     out=pack(sample,picks,clvs,sum(r.get('league') in CODES for r in ledger.values()),sum(r.get('league') in CODES and r['decision']['pick'] is not None and k not in res for k,r in ledger.items()))
+    if ou_sample:
+        out['ou25_scored']=len(ou_sample)
+        out['ou25_hit']=round(sum(x[0] for x in ou_sample)/len(ou_sample),4)
+        out['ou25_brier']=round(sum(x[1] for x in ou_sample)/len(ou_sample),5)
     out['by_version']={v:pack(b['sample'],b['picks'],b['clvs'],b['tracked'],b['locked']) for v,b in sorted(by_ver.items())}
     return out,summaries
 
