@@ -1,5 +1,5 @@
 """Read-only pre-match observations. Times in stored data are UTC."""
-import json, re, gzip, time, math, urllib.request, os, csv, html, sys
+import json, re, gzip, time, math, urllib.request, urllib.parse, os, csv, html, sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -129,7 +129,9 @@ def observe():
 
 
 NAMES.update({"Frosinone":"弗罗西诺内","Lazio":"拉齐奥","Bayern Munich":"拜仁","Werder Bremen":"不来梅","Lecce":"莱切","Internazionale":"国际米兰","Brentford":"布伦特福德","Newcastle United":"纽卡斯尔","Sevilla":"塞维利亚","Racing Santander":"桑坦德","Sassuolo":"萨索洛","Parma":"帕尔马","SV Elversberg":"埃弗斯堡","Hamburg SV":"汉堡","Mainz":"美因茨","FC Cologne":"科隆","FC Augsburg":"奥格斯堡","SC Paderborn 07":"帕德博恩","Bayer Leverkusen":"勒沃库森","Eintracht Frankfurt":"法兰克福","AFC Bournemouth":"伯恩茅斯","Coventry City":"考文垂","Manchester City":"曼城","Leeds United":"利兹联","Fulham":"富勒姆","Valencia":"巴伦西亚","AC Milan":"AC米兰","Como":"科莫","Liverpool":"利物浦","Osasuna":"奥萨苏纳","Villarreal":"比利亚雷亚尔","RB Leipzig":"莱比锡","Borussia Dortmund":"多特蒙德","AS Roma":"罗马","Barcelona":"巴萨","Real Sociedad":"皇家社会","Fiorentina":"佛罗伦萨","Bologna":"博洛尼亚","Rayo Vallecano":"巴列卡诺","Málaga":"马拉加","Torino":"都灵","Cagliari":"卡利亚里","Venezia":"威尼斯","Sunderland":"桑德兰","Crystal Palace":"水晶宫","Brighton & Hove Albion":"布赖顿","Ipswich Town":"伊普斯","Nottingham Forest":"诺丁汉森林","Everton":"埃弗顿","SC Freiburg":"弗赖堡","VfB Stuttgart":"斯图加特","Atlético Madrid":"马竞","Arsenal":"阿森纳","Manchester United":"曼联","1. FC Union Berlin":"柏林联合","TSG Hoffenheim":"霍芬海姆","Udinese":"乌迪内斯","Getafe":"赫塔费","Levante":"莱万特","Alavés":"阿拉维斯","Elche":"埃尔切","Schalke 04":"沙尔克04","Borussia Mönchengladbach":"门兴","Napoli":"那不勒斯","Deportivo":"拉科鲁尼亚","Real Madrid":"皇马","Burnley":"伯恩利","Southampton":"南安普顿"})
+from cn_strategy import evaluate_cn_board
 from decision import OUT
+from lineups import archive_old_logs, enrich_pre_kickoff_lineups
 from multibook import enrich as enrich_multibook
 from review import run as make_decisions
 
@@ -193,6 +195,7 @@ def daily(s):
                 cn_entry=dict(num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,
                               cn_sp=o['sp'],sharp_source=mb.get('sharp_source',g.get('book')),book_count=mb.get('book_count',1),
                               sharp_probs=list(ref_p),cn_ev=cn_evs,best_side=OUT[bj],best_ev=cn_evs[bj],
+                              shift=d.get('shift') or [0,0,0],lead_side=tr.get('lead_side'),
                               trend_tag=tr.get('tag','—'),lead_delta=tr.get('lead_delta',0.0))
                 if 'rq_line' in o and 'rq_sp' in o:
                     fm=d.get('full_markets') or {}
@@ -205,8 +208,9 @@ def daily(s):
                         cn_entry.update(rq_probs=rq_p,rq_ev=rq_evs,rq_best_side=OUT[rj],rq_best_ev=rq_evs[rj])
                 cn_multi.append(cn_entry)
         info['ok']=True
-        (ROOT/'cn_multibook.json').write_text(encode(dict(day=day.isoformat(),asof=s['asof'],entries=cn_multi))+'\n')
-        print('CN inputs',len(offers),'matched',info['matched'],'single',info['singles'],'pass',sum(m['valid'] for m in info['entries']))
+        cn_plan=evaluate_cn_board(cn_multi)
+        (ROOT/'cn_multibook.json').write_text(encode(dict(day=day.isoformat(),asof=s['asof'],entries=cn_multi,plan=cn_plan))+'\n')
+        print('CN inputs',len(offers),'matched',info['matched'],'single',info['singles'],'pass',sum(m['valid'] for m in info['entries']),'plan_s',len(cn_plan['singles']),'plan_p',len(cn_plan['parlays']))
     except Exception as exc:
         print('CN unavailable',type(exc).__name__);info['entries']=[]
     (ROOT/'daily.json').write_text(encode(info)+'\n')
@@ -440,6 +444,7 @@ def export_web(s):
                           likely=d.get('likely'),best=d.get('best'),shift=d.get('shift'),
                           stake=d.get('stake',0.0),full_markets=d.get('full_markets'),
                           form_diff=d.get('form_diff'),rest=d.get('rest'),samples=d.get('samples')),
+            lineup=m.get('lineup'),
             multibook=dict(book_count=mb.get('book_count',0),has_sharp=bool(mb.get('has_sharp')),
                            sharp_source=mb.get('sharp_source'),sharp_probs=mb.get('sharp_probs'),
                            consensus=mb.get('consensus'),dispersion=mb.get('dispersion'),
@@ -470,6 +475,42 @@ def export_web(s):
     raw=encode(payload)
     (docs/'data.json').write_text(raw+'\n',encoding='utf-8')
     (docs/'data.js').write_text('window.__FQ_DATA__='+raw+';\n',encoding='utf-8')
+    notify_alerts(payload,cn_day,cut_label,cut_mins-15<=now_mins<=cut_mins+5)
+
+def notify_alerts(payload,cn_day,cut_label,in_cutoff_window):
+    bark=(os.getenv('BARK_URL') or '').strip().rstrip('/')
+    hook=(os.getenv('WEBHOOK_URL') or '').strip()
+    if not bark and not hook: return
+    sent=load(ROOT/'notified.json',{})
+    msgs=[]
+    plan=(payload.get('cn') or {}).get('plan') or {}
+    if in_cutoff_window and sent.get('cutoff')!=cn_day:
+        sent['cutoff']=cn_day
+        n_s,n_p=len(plan.get('singles') or []),len(plan.get('parlays') or [])
+        msgs.append((f'五大联赛 {cut_label} 截单定稿',f"{plan.get('summary','今日已定稿')}（单关{n_s}/2串1 {n_p}）"))
+    for g in payload.get('games') or []:
+        tr=((g.get('multibook') or {}).get('trend') or {})
+        tag=tr.get('tag')
+        key=f"sig:{g['id']}:{tag}"
+        if tag in ('亚欧共振拉升','尖峰联动拉升') and not sent.get(key):
+            sent[key]=payload['asof']
+            ls=tr.get('lead_side')
+            side=OUT[ls] if ls is not None else ''
+            msgs.append((f"{tag} · {g['home']} vs {g['away']}",f"{side} +{100*tr.get('lead_delta',0):.1f}pp ({tr.get('liquidity_tier','')})"))
+    if not msgs: return
+    for old_k in list(sent):
+        if old_k!='cutoff' and len(sent)>200: del sent[old_k]
+    (ROOT/'notified.json').write_text(encode(sent)+'\n',encoding='utf-8')
+    for title,body in msgs[:3]:
+        try:
+            if bark:
+                u=f"{bark}/{urllib.parse.quote(title)}/{urllib.parse.quote(body)}?url=https://w9fhmh27.github.io/football-quant/"
+                urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=8).read()
+            if hook:
+                data=json.dumps({'msg_type':'text','content':{'text':f'{title}\n{body}'},'text':f'{title}\n{body}'}).encode()
+                urllib.request.urlopen(urllib.request.Request(hook,data=data,headers={'Content-Type':'application/json'}),timeout=8).read()
+        except Exception as exc:
+            print('Notify skipped:',type(exc).__name__)
 
 if __name__=='__main__':
     snapshot,state=observe()
@@ -477,6 +518,9 @@ if __name__=='__main__':
     assert all(g['league'] in LG for g in snapshot['games'])
     enrich_multibook(snapshot,ROOT)
     make_decisions(snapshot)
+    enrich_pre_kickoff_lineups(snapshot)
     publish(snapshot,state)
     daily(snapshot)
     export_web(snapshot)
+    archived=archive_old_logs(ROOT)
+    if archived: print('Archived old logs:',archived)

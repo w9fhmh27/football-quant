@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['multibook.py','odds_monitor.py','decision.py','review.py','test_decisions.py','core/**','.github/workflows/odds.yml']
+    paths: ['cn_strategy.py','lineups.py','multibook.py','odds_monitor.py','decision.py','review.py','test_decisions.py','core/**','.github/workflows/odds.yml']
 permissions:
   contents: write
 concurrency:
@@ -41,6 +41,8 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           ODDS_API_TTL_MIN: ${{ vars.ODDS_API_TTL_MIN }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: python3 -B odds_monitor.py
       - name: Validate and save the snapshot
         run: |

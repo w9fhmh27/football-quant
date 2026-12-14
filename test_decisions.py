@@ -133,7 +133,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(ledger['101']['closing_probs'],[0.55,0.25,0.20])
         s,_=totals(ledger,{})
         self.assertAlmostEqual(s['clv'],2.0*0.55-1.0,places=5)
-        self.assertIn('2.0',s['by_version'])
+        self.assertIn('2.1',s['by_version'])
         self.assertIn('full_markets',d)
         self.assertIn('-1',d['full_markets']['hhad'])
     def test_free_crawler_parsers(self):
@@ -176,5 +176,63 @@ class Checks(unittest.TestCase):
             {'provider':{'id':'2000'},'homeTeamOdds':{'odds':{'value':4.1}},'drawOdds':{'value':3.6},'awayTeamOdds':{'odds':{'value':1.9}}}
         ]})
         self.assertEqual(b365,[4.1,3.6,1.9])
+    def test_cn_strategy_liquidity_lineups_and_archival(self):
+        from cn_strategy import evaluate_cn_board
+        from lineups import archive_old_logs, parse_summary_lineup
+        import multibook as mb
+
+        # 1. CN single + 2-leg parlay evaluator
+        entries=[
+            dict(num='周一001',league='意甲',home='尤文',away='蒙扎',kick='2026-12-15T03:45:00+08:00',until='2026-12-14T21:50:00+08:00',
+                 single=True,cn_sp=[1.21,5.15,8.40],sharp_probs=[0.71,0.18,0.11],
+                 rq_line=-1,rq_sp=[2.25,3.50,3.20],rq_probs=[0.48,0.24,0.28],
+                 shift=[0.02,-0.01,-0.01],lead_side=0,trend_tag='亚欧共振拉升'),
+            dict(num='周一002',league='西甲',home='西班牙人',away='塞尔塔',kick='2026-12-15T04:00:00+08:00',until='2026-12-14T21:50:00+08:00',
+                 single=False,cn_sp=[2.30,3.20,3.00],sharp_probs=[0.46,0.28,0.26],
+                 shift=[0.01,0.0,-0.01],lead_side=0,trend_tag='温和走强'),
+        ]
+        plan=evaluate_cn_board(entries)
+        self.assertEqual(len(plan['singles']),1)
+        self.assertEqual(plan['singles'][0]['market'],'让球(-1)')
+        self.assertGreater(plan['singles'][0]['ev'],0.05)
+        self.assertEqual(len(plan['parlays']),1)
+        self.assertTrue(plan['parlays'][0]['qualified'])
+
+        # 2. Liquidity-weighted trend: thin $500 vs deep $15,000 + AH resonance
+        cur=mb.summarize_books({'pinnacle':{'title':'Pinnacle','odds':[1.90,3.60,4.20]},
+                                'unibet':{'title':'Unibet','odds':[1.88,3.60,4.20]},
+                                'bet365':{'title':'Bet365','odds':[1.88,3.60,4.20]}})
+        prior=[{'t':'2026-12-19T12:00:00+00:00','kick':'2026-12-19T19:30:00Z','book_count':3,
+                'sharp_probs':[cur['sharp_probs'][0]-0.032,cur['sharp_probs'][1]+0.016,cur['sharp_probs'][2]+0.016],
+                'probs_map':{k:[v[0]-0.032,v[1]+0.016,v[2]+0.016] for k,v in cur['_probs_map'].items()},
+                'lines':{'ah_eff':-0.50}}]
+        tr_thin=mb.compute_trend(prior,cur,parse('2026-12-19T16:00:00Z'),lines={'ah_limit':500.0,'ah_eff':-0.62})
+        tr_deep=mb.compute_trend(prior,cur,parse('2026-12-19T16:00:00Z'),lines={'ah_limit':15000.0,'ah_eff':-0.62})
+        self.assertEqual(tr_thin['liquidity_tier'],'薄盘')
+        self.assertNotEqual(tr_thin['tag'],'亚欧共振拉升')
+        self.assertEqual(tr_deep['liquidity_tier'],'深盘')
+        self.assertEqual(tr_deep['tag'],'亚欧共振拉升')
+
+        # 3. Lineup rotation + injury detection & old log archival
+        doc={'rosters':[
+                {'homeAway':'home','team':{'id':'H1'},'formation':'4-3-3',
+                 'roster':[{'starter':True,'athlete':{'id':str(i),'shortName':f'P{i}'}} for i in range(1,12)]},
+                {'homeAway':'away','team':{'id':'A1'},'formation':'4-4-2',
+                 'roster':[{'starter':True,'athlete':{'id':str(100+i),'shortName':f'Q{i}'}} for i in range(1,12)]},
+            ],
+            'injuries':[{'team':{'id':'H1'},'injuries':[{'status':'Out','athlete':{'shortName':f'Inj{i}'}} for i in range(3)]}]}
+        lu=parse_summary_lineup(doc,'H1','A1',recent_home_xi={str(i) for i in range(6,17)})
+        self.assertTrue(lu['confirmed'])
+        self.assertEqual(lu['home']['rotation_changes'],5)
+        self.assertTrue(any('轮换' in a for a in lu['alerts']))
+        self.assertTrue(any('伤停' in a for a in lu['alerts']))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tp=Path(tmp); (tp/'multibook_series').mkdir()
+            old_f=tp/'multibook_series'/'2020-01-01.jsonl'
+            old_f.write_text('{"t":"2020-01-01"}\n')
+            self.assertEqual(archive_old_logs(tp,keep_plain_days=7),1)
+            self.assertFalse(old_f.exists())
+            self.assertTrue((tp/'multibook_series'/'2020-01-01.jsonl.gz').exists())
 
 if __name__=='__main__':unittest.main(verbosity=2)

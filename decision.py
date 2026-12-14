@@ -14,7 +14,7 @@ from layer2_model.ml_fusion import MultinomialMetaLearner, extract_feature_vecto
 
 CODES=dict(zip('eng.1 esp.1 ita.1 ger.1 fra.1'.split(),'E0 SP1 I1 D1 F1'.split()))
 OUT=['主胜','平局','客胜']
-V='2.0'
+V='2.1'
 MIN_EV=.05
 MAX_REVERSE=.02
 # Verified by fixture, league, home/away order and team names.
@@ -150,6 +150,8 @@ class Engine:
         trend=mb.get('trend') or {}
         if d['pick'] is not None and trend.get('tag')=='过热警示' and trend.get('lead_side')==d['pick']:
             d.update(status='观望',pick=None,reason='尖峰资金单边拉升超 8 个百分点，防过热追涨')
+        if d['pick'] is not None and prices[d['pick']]>4.50 and (d['ev'][d['pick']]<0.08 or shift[d['pick']]<0.01):
+            d.update(status='观望',pick=None,reason='高赔冷门(>4.50)且缺乏正向尖峰资金确认，规避长尾误差')
         full_mkts=price_all_markets(tuple(d['probs']),ou25_prob=pin_lines.get('ou25_prob') or prob['over_2_5'],ah_eff=pin_lines.get('ah_eff'))
         stake=kelly_stake(d['probs'][d['pick']],prices[d['pick']]) if d['pick'] is not None else 0.0
         d.update(market=pm_ref,dk_market=pm,market_source=mkt_source,opening_market=p0,dc=prob['1x2'],

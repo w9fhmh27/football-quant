@@ -247,18 +247,53 @@ function render() {
   const cutLock = DATA.cutoff_today ? `（已留存 ${fmtCN(DATA.cutoff_today.asof)} 截单定稿）` : '';
   document.getElementById('page-meta').textContent = `更新时间 ${fmtCN(DATA.asof)}（北京时间）${cutTxt}${cutLock}`;
 
-  // 1. 当日建议（以今日比赛为主，如果今日有达标单直接展示；否则展示今日资金异动提示）
+  // 1. 当日建议（优先展示竞彩单关/正EV 2串1，其次外盘达标单，最后资金异动提示）
+  const cnPlan = (DATA.cn && DATA.cn.plan) || {};
+  const cnSingles = cnPlan.singles || [];
+  const cnParlays = cnPlan.parlays || [];
   const pickGames = todayGames.filter(g => g.decision && g.decision.pick !== null && g.decision.pick !== undefined);
   const trendGames = todayGames.filter(g => {
     const t = g.multibook && g.multibook.trend && g.multibook.trend.tag;
     return t && t !== '平稳' && t !== '首次建档';
   });
 
-  document.getElementById('pick-count').textContent = pickGames.length ? `${pickGames.length} 场达标` : '0 场达标';
+  const totalRecs = cnSingles.length + cnParlays.length + pickGames.length;
+  document.getElementById('pick-count').textContent = totalRecs ? `${totalRecs} 条建议` : '0 条达标';
 
   let pickHtml = '';
+  if (cnSingles.length) {
+    pickHtml += cnSingles.map(s => `
+      <div class="pick-item">
+        <div class="pick-head">
+          <div class="pick-match">竞彩单关 ${esc(s.num)} · ${esc(s.match)}</div>
+          <div class="pick-call">${esc(s.market)} ${esc(s.side)} @ ${Number(s.sp).toFixed(2)}</div>
+        </div>
+        <div class="pick-sub">
+          模型概率 ${(s.prob*100).toFixed(1)}% · 真实 EV +${(s.ev*100).toFixed(1)}% · 建议模拟仓位 ${(s.stake*100).toFixed(1)}%
+        </div>
+      </div>
+    `).join('');
+  }
+  if (cnParlays.length) {
+    pickHtml += cnParlays.map(p => {
+      const a = p.legs[0], b = p.legs[1];
+      return `
+        <div class="pick-item">
+          <div class="pick-head">
+            <div class="pick-match">竞彩 2 串 1 推荐</div>
+            <div class="pick-call">综合赔率 ${Number(p.odds).toFixed(2)} · EV +${(p.ev*100).toFixed(1)}%</div>
+          </div>
+          <div class="pick-sub">
+            ① ${esc(a.num)} ${esc(a.match)}【${esc(a.market)}${esc(a.side)} @ ${a.sp.toFixed(2)}】<br/>
+            ② ${esc(b.num)} ${esc(b.match)}【${esc(b.market)}${esc(b.side)} @ ${b.sp.toFixed(2)}】<br/>
+            综合命中率 ${(p.prob*100).toFixed(1)}% · 建议模拟仓位 ${(p.stake*100).toFixed(1)}%
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
   if (pickGames.length) {
-    pickHtml = pickGames.map(g => {
+    pickHtml += pickGames.map(g => {
       const d = g.decision, j = d.pick;
       const cn = cnMap[g.home + '|' + g.away];
       const cnTxt = cn ? ` · 竞彩 ${cn.num} SP ${Number(cn.cn_sp[j]).toFixed(2)}${cn.single ? '（单关）' : '（过关）'}` : '';
@@ -266,21 +301,24 @@ function render() {
         <div class="pick-item">
           <div class="pick-head">
             <div class="pick-match">${esc(g.league_name)} · ${esc(g.home)} vs ${esc(g.away)}</div>
-            <div class="pick-call">建议：${OUT[j]} @ ${Number(d.odds[j]).toFixed(2)}</div>
+            <div class="pick-call">外盘参考：${OUT[j]} @ ${Number(d.odds[j]).toFixed(2)}</div>
           </div>
           <div class="pick-sub">
-            开球 ${fmtCN(g.kick)} · 模型概率 ${(d.probs[j]*100).toFixed(1)}% · 预期优势 +${(d.ev[j]*100).toFixed(1)}%${esc(cnTxt)}
+            开球 ${fmtCN(g.kick)} · 模型 ${(d.probs[j]*100).toFixed(1)}% · EV +${(d.ev[j]*100).toFixed(1)}%${d.stake ? ' · 模拟仓位 ' + (d.stake*100).toFixed(1) + '%' : ''}${esc(cnTxt)}
           </div>
         </div>
       `;
     }).join('');
-  } else {
+  }
+  if (!pickHtml) {
+    const planNote = cnPlan.summary ? `<div style="margin-top:4px">${esc(cnPlan.summary)}</div>` : '';
     pickHtml = `
       <div class="pick-empty">
         <b>今日暂无达标建议，建议观望</b>
         ${todayGames.length
-          ? `今天共有 ${todayGames.length} 场五大联赛，经 5 家机构盘口与模型核对，目前没有出现足够安全边际（EV ≥ +5%）的错价机会，不强行出手。`
+          ? `今天共有 ${todayGames.length} 场五大联赛，经 5 家机构与竞彩全玩法核对，当前未出现足够安全边际的错价机会，不强行出手。`
           : `今天没有五大联赛赛程，下方已为你切到下一个比赛日（${nextDay ? fmtDayLabel(nextDay) : '待定'}）。`}
+        ${planNote}
       </div>
     `;
   }
@@ -360,13 +398,19 @@ function render() {
       return `<tr><td>${fmtCN(pt.t)}</td><td>${(sp[0]*100).toFixed(1)}%</td><td>${(sp[1]*100).toFixed(1)}%</td><td>${(sp[2]*100).toFixed(1)}%</td></tr>`;
     }).join('');
 
+    const lu = g.lineup || null;
+    const luAlerts = (lu && lu.alerts && lu.alerts.length)
+      ? `<div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap">${lu.alerts.map(a => `<span class="tag rose">⚠️ ${esc(a)}</span>`).join('')}${lu.confirmed ? '<span class="tag blue">官方首发已出</span>' : ''}</div>`
+      : (lu && lu.confirmed ? '<div style="margin-bottom:8px"><span class="tag blue">官方首发已确认</span></div>' : '');
+
     return `
       <div class="match-card">
         <div class="m-top">
-          <span><b style="color:var(--blue)">${esc(g.league_name)}</b> · ${fmtCN(g.kick)}</span>
+          <span><b style="color:var(--blue)">${esc(g.league_name)}</b> · ${fmtCN(g.kick)}${tr.liquidity_tier && tr.liquidity_tier !== '未知' ? ' · ' + esc(tr.liquidity_tier) : ''}</span>
           ${statusTag}
         </div>
         <div class="m-teams">${esc(g.home)}<span>vs</span>${esc(g.away)}</div>
+        ${luAlerts}
         <div class="probs">
           ${[0, 1, 2].map(i => `
             <div class="p-cell ${i === bestIdx ? 'top' : ''}">

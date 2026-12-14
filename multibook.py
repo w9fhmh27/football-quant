@@ -792,6 +792,17 @@ def compute_trend(
     cur_ah = (lines or {}).get("ah_eff")
     cur_ou25 = (lines or {}).get("ou25_prob")
 
+    # Liquidity weighting from Pinnacle maxRiskStake: filter early $500 thin-market noise
+    max_lim = max((lines or {}).get("ah_limit") or 0.0, (lines or {}).get("ml_limit") or 0.0)
+    if max_lim >= 8000:
+        liq_tier, liq_w = "深盘", 1.0
+    elif max_lim >= 2000:
+        liq_tier, liq_w = "中盘", 0.8
+    elif max_lim > 0:
+        liq_tier, liq_w = "薄盘", 0.5
+    else:
+        liq_tier, liq_w = "未知", 0.85
+
     if not series:
         return {
             "samples": 1,
@@ -803,6 +814,9 @@ def compute_trend(
             "ou25_shift": 0.0,
             "lead_side": None,
             "lead_delta": 0.0,
+            "effective_delta": 0.0,
+            "liquidity_tier": liq_tier,
+            "limit_usd": max_lim or None,
             "breadth_agree": 0,
             "breadth_total": n_books,
             "tag": "首次建档",
@@ -864,15 +878,16 @@ def compute_trend(
         if dk_max_move >= 0.03 and delta_j < 0.015:
             dk_only_jump = True
 
+    eff_delta = round(delta_j * liq_w, 5)
     if delta_j >= 0.08:
         tag = "过热警示"
-    elif delta_j >= 0.025 and ah_confirms and (n_books == 1 or breadth_ratio >= 0.60):
+    elif eff_delta >= 0.024 and ah_confirms and (n_books == 1 or breadth_ratio >= 0.60):
         tag = "亚欧共振拉升"
-    elif delta_j >= 0.03 and (n_books == 1 or breadth_ratio >= 0.60):
+    elif eff_delta >= 0.025 and (n_books == 1 or breadth_ratio >= 0.60):
         tag = "尖峰联动拉升" if current_summary.get("has_sharp") else "多庄联动拉升"
-    elif abs(ah_shift) >= 0.15:
+    elif abs(ah_shift) >= 0.15 and liq_w >= 0.8:
         tag = "亚盘先行异动"
-    elif delta_j >= 0.02 and (n_books == 1 or breadth_ratio >= 0.50):
+    elif eff_delta >= 0.016 and (n_books == 1 or breadth_ratio >= 0.50):
         tag = "温和走强"
     elif dk_only_jump:
         tag = "单家异动"
@@ -890,6 +905,9 @@ def compute_trend(
         "ou25_shift": ou25_shift,
         "lead_side": j if delta_j >= 0.01 else (0 if ah_shift <= -0.15 else (2 if ah_shift >= 0.15 else None)),
         "lead_delta": round(delta_j, 5),
+        "effective_delta": eff_delta,
+        "liquidity_tier": liq_tier,
+        "limit_usd": max_lim or None,
         "breadth_agree": agree,
         "breadth_total": breadth_total,
         "tag": tag,
