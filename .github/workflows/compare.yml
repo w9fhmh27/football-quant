@@ -16,12 +16,14 @@ jobs:
         run: |
           import re,urllib.request as u,concurrent.futures as cf
           urls=['https://zx.500star.com/jczq/jjzs.php?play=2','https://www.cpbao.com/jczq/scheme%21editNew.action?passMode=SINGLE&playType=SPF','https://cpbao.com/jczq/scheme%21editNew.action?passMode=PASS&playType=SPF','https://open.500.com/iframe/kaijiang/jczq.php','https://www.csh.space/sporttery/']
-          def check(url):
-              try:
-                  with u.urlopen(u.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=12) as f:
-                      b=f.read();a=b.decode('gb18030' if b'gb' in b[:1000].lower() else 'utf-8','replace')
-                  text=' '.join(re.sub('<[^>]+>',' ',re.sub(r'<(script|style).*?</\1>','',a,flags=re.S|re.I)).split())
-                  ix=re.search('周[一二三四五六日]0|热刺|赫尔城|亚特兰|12-14|12月14',text)
-                  return (url,len(b),text[max(0,ix.start()-40):ix.start()+370] if ix else text[:120],re.findall('href="([^" ]*jczq[^" ]*)"',a)[:4])
-              except Exception as e:return url,str(e)[:95]
-          for row in cf.ThreadPoolExecutor(5).map(check,urls):print(*row)
+          for url in urls[1:3]:
+              with u.urlopen(u.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=12) as f:
+                  a=f.read().decode('utf-8','replace')
+              a=' '.join(a.split())
+              print('matches',url)
+              for m in re.finditer(r'<tr\b[^>]*>.*?</tr>',a,flags=re.S):
+                  row=m.group();z=' '.join(re.sub('<[^>]+>',' ',row).split())
+                  if re.search('周一0|亚特兰大|热刺|尤文|塞尔塔|本菲卡',z) and len(z)<450:
+                      print(z[:210]);
+                      if '尤文' in z and 'SINGLE' in url:print(row[:2400])
+              print('times',re.findall(r'2026-12-1[45] [\d:]+',a)[:10],re.findall('charset=.{1,10}',a)[:1])
