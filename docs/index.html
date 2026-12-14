@@ -231,7 +231,17 @@ function render() {
   const shownGames = (!SHOW_NEXT && todayGames.length) ? todayGames : (nextGames.length ? nextGames : todayGames);
 
   document.getElementById('page-title').textContent = `${fmtDayLabel(asofDay)} · 五大联赛`;
-  document.getElementById('page-meta').textContent = `更新时间 ${fmtCN(DATA.asof)}（北京时间）· 每 30 分钟自动刷新`;
+  const nowCN = new Date(Date.now() + 8 * 3600 * 1000);
+  const minsLeft = 19 * 60 - (nowCN.getUTCHours() * 60 + nowCN.getUTCMinutes());
+  let cutTxt = '';
+  if (minsLeft > 0) {
+    const h = Math.floor(minsLeft / 60), m = minsLeft % 60;
+    cutTxt = ` · 距今日 19:00 截单还有 ${h ? h + '小时' : ''}${m}分钟`;
+  } else {
+    cutTxt = ' · 今日 19:00 买入已截止';
+  }
+  const cutLock = DATA.cutoff_today ? `（已留存 ${fmtCN(DATA.cutoff_today.asof)} 截单前定稿）` : '';
+  document.getElementById('page-meta').textContent = `更新时间 ${fmtCN(DATA.asof)}（北京时间）${cutTxt}${cutLock}`;
 
   // 1. 当日建议（以今日比赛为主，如果今日有达标单直接展示；否则展示今日资金异动提示）
   const pickGames = todayGames.filter(g => g.decision && g.decision.pick !== null && g.decision.pick !== undefined);

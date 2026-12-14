@@ -430,8 +430,20 @@ def export_web(s):
                            books=mb.get('books') or [],trend=mb.get('trend') or {},series=series) if mb else None,
         ))
     payload=dict(asof=s['asof'],expires=s['expires'],version=s.get('decision_version'),
-                 multibook_meta=s.get('multibook_meta') or {},performance=perf,
+                 cutoff_hour_cn=19,multibook_meta=s.get('multibook_meta') or {},performance=perf,
                  cn=cn,games=games)
+    # Freeze daily pre-cutoff snapshot around 18:30-19:00 Beijing Time (UTC+8) for honest post-match review
+    cn_now=parse(s['asof']).astimezone(timezone(timedelta(hours=8)))
+    cutoffs=load(ROOT/'cutoff_1900.json',{})
+    cn_day=cn_now.date().isoformat()
+    if (cn_now.hour==18 and cn_now.minute>=30) or (cn_now.hour==19 and cn_now.minute<=5):
+        day_utc=parse(s['asof']).date().isoformat()
+        today_games=[g for g in games if g['kick'][:10]==day_utc]
+        cutoffs[cn_day]=dict(asof=s['asof'],games=today_games)
+        for old_k in sorted(cutoffs)[:-30]: del cutoffs[old_k]
+        (ROOT/'cutoff_1900.json').write_text(encode(cutoffs)+'\n',encoding='utf-8')
+    if cn_day in cutoffs:
+        payload['cutoff_today']=dict(day=cn_day,asof=cutoffs[cn_day]['asof'],count=len(cutoffs[cn_day]['games']))
     raw=encode(payload)
     (docs/'data.json').write_text(raw+'\n',encoding='utf-8')
     (docs/'data.js').write_text('window.__FQ_DATA__='+raw+';\n',encoding='utf-8')
