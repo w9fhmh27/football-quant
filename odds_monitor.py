@@ -66,7 +66,7 @@ def fetch(key):
                 if any(x in c['status']['type']['name'] for x in ('CANCEL','POSTPON','SUSPEND')): continue
                 t={v['homeAway']:v['team'] for v in c['competitors']}
                 m=dict(id=str(e['id']),league=league,kick=c['date'],home=t['home']['displayName'],away=t['away']['displayName'],
-                       home_id=str(t['home']['id']),away_id=str(t['away']['id']),source=url)
+                       home_id=str(t['home']['id']),away_id=str(t['away']['id']),source=url,home_color=t['home'].get('color'),away_color=t['away'].get('color'),home_abbr=t['home'].get('abbreviation'),away_abbr=t['away'].get('abbreviation'))
                 book=next((o for o in c.get('odds') or [] if isinstance(o,dict) and str((o.get('provider') or {}).get('id'))=='100'),None)
                 try:
                     opening=prices(book,'open') if book else {}
@@ -108,7 +108,7 @@ def matchup(m): return name(m['home'])+' vs '+name(m['away'])
 def observe():
     prev=load(ROOT/'state.json',{})
     index={};errors=[]
-    jobs=[(lg,(now.date()+timedelta(days=i)).strftime('%Y%m%d')) for i in range(8) for lg in ('eng.2',)]
+    jobs=[(lg,(now.date()+timedelta(days=i)).strftime('%Y%m%d')) for i in range(8) for lg in LG]
     with ThreadPoolExecutor(4) as pool:
         for group,err in pool.map(fetch,jobs):
             if err: errors.append(err)
@@ -141,13 +141,13 @@ def action(m):
 def top_summary(s):
     games=s['games']; picks=[g for g in games if g['decision']['pick'] is not None];n=sum('probs' in m['decision'] for m in games)
     p=s['performance'];due=p['locked']
-    out=['## 英冠本轮建议','',f"**{len(games)} 场赛程 · {n} 场可评估 · {len(picks)} 场达标**",'']
+    out=['## 九联赛本轮建议','',f"**{len(games)} 场赛程 · {n} 场可评估 · {len(picks)} 场达标**",'']
     if not picks:out+=['**暂不选择。** '+('当前没有比赛同时满足筛选条件。' if n else '等待完整赛程与报价。'),'']
     else:
         for m in picks:
             d=m['decision'];j=d['pick'];out+=['**'+matchup(m)+'　'+action(m)+'**','',f"模型 {d['probs'][j]:.1%} · 模拟 EV {d['ev'][j]:+.1%} · 赔率低于 {d['threshold']:.2f} 需重新评估。",'']
-    out+=['> 仅供模拟复盘。九联赛历史检验中模型未超过市场基准，英冠单独表现见算法页。所有选择只对应本页所列报价，变盘或开赛后失效。','',
-          '[球队与球员](squads.md) · [赛后复盘](review.md) · [算法与验证](../MODEL.md) · [决策明细](decisions.csv)','',
+    out+=['> 仅供模拟复盘。九联赛历史检验中模型未超过市场基准。所有选择只对应本页所列报价，变盘或开赛后失效。','',
+          '[英冠球员档案](squads.md) · [赛后复盘](review.md) · [算法与验证](../MODEL.md) · [决策明细](decisions.csv)','',
           '| 比赛 · 主队在前 | 概率最高 | 当前判断 |','|---|---|---|']
     for m in games:
         d=m['decision'];j=d.get('likely'); likely='—' if j is None else OUT[j]+' '+format(d['probs'][j],'.1%')
@@ -185,7 +185,7 @@ def artwork(rows,asof,expires,errors):
     def text(x,y,s,size=21,color=ink,weight=500,anchor='start'):
         a.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(s))}</text>')
     rect(0,0,700,height,'#0a1826',22);rect(26,30,7,31,green,3)
-    text(46,57,'英冠 · 赛前决策',30,ink,700);text(675,54,'JST   '+stamp(asof),23,green,'600','end')
+    text(46,57,'九联赛 · 赛前决策',30,ink,700);text(675,54,'JST   '+stamp(asof),23,green,'600','end')
     for i,(val,label) in enumerate([(len(priced),'有报价'),(sum(bool(m['moves']) for m in priced),'发生变化'),(sum(m['alert'] for m in priced),'重点变动')]):
         x=28+i*226;text(x,113,val,35,gold if i==2 else ink,700);text(x+61,111,label,21,muted)
     text(28,154,'部分请求失败' if errors else '未来 7 天',20,gold if errors else muted)
@@ -223,7 +223,7 @@ def publish(s,state):
     for m in rows:
         if m['moves']: highlights.insert(0,dict(league=m['league'],time=asof,id=m['id'],game=matchup(m),change=changes(m['moves']),alert=m['alert']))
     highlights=highlights[:200];(ROOT/'changes.json').write_text(encode(highlights)+'\n')
-    lines=['# 英冠 · 赛前决策与盘口监控','',f"日本时间 **{stamp(asof)}** 采集 · **{stamp(expires)}** 之后如未更新请视为过期。",'',
+    lines=['# 九联赛 · 赛前决策与盘口监控','',f"日本时间 **{stamp(asof)}** 采集 · **{stamp(expires)}** 之后如未更新请视为过期。",'',
            f"[刷新记录](https://github.com/w9fhmh27/football-quant-data/actions/workflows/odds.yml) · [盘口表格](prices.csv) · [历史快照](history) · [最新数据](latest.json)",'']
     if s.get('squads_error'): lines+=['> 球员名单更新暂不可用。','']
     lines+=top_summary(s)
@@ -249,11 +249,11 @@ def publish(s,state):
                     '**比上次**　'+((stamp(m['last'])+'　'+(changes(m['moves']) or '可比项无变化')) if m['last'] else '首次采集，尚无对照')]
         lines+=['',f"[ESPN 赛事](https://www.espn.com/soccer/match/_/gameId/{m['id']}) · {m['id']}",'','</details>','']
     lines+=['## 最近变化','']
-    if not any(r.get('league')=='eng.2' for r in highlights): lines+=['自记录开始，尚无需要列出的价格变化。','']
-    for h in [r for r in highlights if r.get('league')=='eng.2'][:12]: lines.append('- '+stamp(h['time'])+'　'+('🟠 ' if h['alert'] else '')+h['game']+'　'+h['change'])
+    if not highlights: lines+=['自记录开始，尚无需要列出的价格变化。','']
+    for h in highlights[:12]: lines.append('- '+stamp(h['time'])+'　'+('🟠 ' if h['alert'] else '')+h['game']+'　'+h['change'])
     lines+=['','[最近 200 条变化](changes.json)','', '## 采集说明','',
             '- 数据来自 ESPN 展示的 DraftKings 赛前报价。仅代表这一家，时间为抓取时间，来源可能延迟。初盘取来源提供的 open，当前为赛前最新可见报价。',
-            '- 监控未来 7 天内英格兰冠军联赛。每小时第 9 和 39 分计划运行，GitHub 可能延迟，需要刷新页面查看最新结果。',
+            '- 监控未来 7 天内的英超、英冠、西甲、意甲、德甲、法甲、荷甲、葡超、比甲。每小时第 9 和 39 分计划运行，GitHub 可能延迟，需要刷新页面查看最新结果。',
             '- 同一场让球或总进球线改变，或同盘口十进制赔率较上次变化至少 0.10，标记为重点。缺失用横线表示，不补造。首次、改期或变更球队时重新建立基线。',
             '- 仅在本页显示提示。未连接交易或外部推送。']
     if err:lines+=['','### 本次未返回的请求','']+['- '+html.escape(e) for e in err]
@@ -266,7 +266,8 @@ def publish(s,state):
 
 if __name__=='__main__':
     snapshot,state=observe()
-    assert all(g['league']=='eng.2' for g in snapshot['games'])
+    assert snapshot['requests']==8*len(LG)==72
+    assert all(g['league'] in LG for g in snapshot['games'])
     make_decisions(snapshot)
     try:refresh(now)
     except Exception as e:
