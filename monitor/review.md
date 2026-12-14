@@ -1,10 +1,10 @@
-# 英冠赛后复盘
+# 九联赛赛后复盘
 
 [返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)
 
-更新于 12/14 14:17 日本时间。仅统计英冠。切换前其他联赛的记录单独保留，不计入这里。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
+更新于 12/14 14:48 日本时间。统计全部九个联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
 
-已跟踪 12 场，已锁定待结算 0 场。
+已跟踪 77 场，已锁定待结算 1 场。
 
 暂无符合条件的已结算预测，暂不计算命中率。
 
@@ -14,15 +14,80 @@
 
 | 开球 | 比赛 | 模拟选择 | 比分 | 净额 |
 |---|---|---|---|---:|
+| 12/21 05:30 | Santa Clara vs Vitória de Guimaraes | 观望  | 待赛果 |  |
+| 12/21 05:00 | Deportivo vs Real Madrid | 观望  | 待赛果 |  |
+| 12/21 04:45 | Atalanta vs Napoli | 观望  | 待赛果 |  |
+| 12/21 04:00 | PSV Eindhoven vs PEC Zwolle | 观望  | 待赛果 |  |
+| 12/21 03:30 | Schalke 04 vs Borussia Mönchengladbach | 观望  | 待赛果 |  |
+| 12/21 03:15 | KVC Westerlo vs KAA Gent | 观望  | 待赛果 |  |
+| 12/21 03:00 | Estrela vs Maritimo | 观望  | 待赛果 |  |
+| 12/21 02:30 | Union St.-Gilloise vs Club Brugge | 观望  | 待赛果 |  |
+| 12/21 02:30 | Getafe vs Levante | 观望  | 待赛果 |  |
+| 12/21 02:30 | Alavés vs Elche | 观望  | 待赛果 |  |
+| 12/21 02:00 | Genoa vs Udinese | 观望  | 待赛果 |  |
+| 12/21 01:30 | Arsenal vs Manchester United | 观望  | 待赛果 |  |
+| 12/21 01:30 | 1. FC Union Berlin vs TSG Hoffenheim | 观望  | 待赛果 |  |
+| 12/21 00:45 | Go Ahead Eagles vs Ajax Amsterdam | 观望  | 待赛果 |  |
+| 12/21 00:30 | C.D. Nacional vs Moreirense | 观望  | 待赛果 |  |
+| 12/21 00:15 | Celta Vigo vs Atlético Madrid | 观望  | 待赛果 |  |
+| 12/21 00:00 | Sint-Truidense vs KV Kortrijk | 观望  | 待赛果 |  |
+| 12/20 23:30 | SC Freiburg vs VfB Stuttgart | 观望  | 待赛果 |  |
+| 12/20 23:00 | Torino vs Cagliari | 观望  | 待赛果 |  |
+| 12/20 23:00 | Venezia vs Monza | 观望  | 待赛果 |  |
+| 12/20 23:00 | Sunderland vs Crystal Palace | 观望  | 待赛果 |  |
+| 12/20 23:00 | Brighton & Hove Albion vs Ipswich Town | 观望  | 待赛果 |  |
+| 12/20 23:00 | Nottingham Forest vs Everton | 观望  | 待赛果 |  |
+| 12/20 22:30 | SC Cambuur vs FC Groningen | 观望  | 待赛果 |  |
+| 12/20 22:30 | Feyenoord Rotterdam vs FC Twente | 观望  | 待赛果 |  |
+| 12/20 22:00 | Rayo Vallecano vs Málaga | 观望  | 待赛果 |  |
+| 12/20 21:30 | Standard Liege vs Anderlecht | 观望  | 待赛果 |  |
+| 12/20 20:30 | Fiorentina vs Bologna | 观望  | 待赛果 |  |
+| 12/20 20:15 | NEC Nijmegen vs ADO Den Haag | 观望  | 待赛果 |  |
+| 12/20 05:30 | Arouca vs Casa Pia | 观望  | 待赛果 |  |
+| 12/20 05:00 | FC Utrecht vs Heerenveen | 观望  | 待赛果 |  |
+| 12/20 05:00 | Barcelona vs Real Sociedad | 观望  | 待赛果 |  |
+| 12/20 04:45 | AS Roma vs Juventus | 观望  | 待赛果 |  |
+| 12/20 04:45 | Lommel SK vs RAAL La Louvière | 观望  | 待赛果 |  |
+| 12/20 04:45 | Royal Charleroi SC vs Racing Genk | 观望  | 待赛果 |  |
+| 12/20 03:00 | Alverca vs Gil Vicente | 观望  | 待赛果 |  |
+| 12/20 02:45 | Fortuna Sittard vs Sparta Rotterdam | 观望  | 待赛果 |  |
+| 12/20 02:30 | Liverpool vs Tottenham Hotspur | 观望  | 待赛果 |  |
+| 12/20 02:30 | Osasuna vs Villarreal | 观望  | 待赛果 |  |
+| 12/20 02:30 | RB Leipzig vs Borussia Dortmund | 观望  | 待赛果 |  |
+| 12/20 02:15 | Cercle Brugge KSV vs Zulte-Waregem | 观望  | 待赛果 |  |
+| 12/20 02:00 | AC Milan vs Como | 观望  | 待赛果 |  |
+| 12/20 00:30 | Excelsior vs AZ Alkmaar | 观望  | 待赛果 |  |
+| 12/20 00:15 | Valencia vs Espanyol | 观望  | 待赛果 |  |
 | 12/20 00:00 | 雷克瑟姆 vs 女王公园巡游者 | 观望  | 待赛果 |  |
 | 12/20 00:00 | 南安普顿 vs 布莱克本 | 放弃  | 待赛果 |  |
 | 12/20 00:00 | 诺维奇 vs 狼队 | 放弃  | 待赛果 |  |
 | 12/20 00:00 | 米德尔斯堡 vs 朴茨茅斯 | 放弃  | 待赛果 |  |
 | 12/20 00:00 | 德比郡 vs 林肯城 | 放弃  | 待赛果 |  |
 | 12/20 00:00 | 伯恩利 vs 斯托克城 | 观望  | 待赛果 |  |
+| 12/20 00:00 | AFC Bournemouth vs Coventry City | 观望  | 待赛果 |  |
+| 12/20 00:00 | Waasland-Beveren vs KV Mechelen | 观望  | 待赛果 |  |
+| 12/20 00:00 | Manchester City vs Hull City | 观望  | 待赛果 |  |
+| 12/20 00:00 | Leeds United vs Fulham | 观望  | 待赛果 |  |
+| 12/19 23:30 | SV Elversberg vs Hamburg SV | 观望  | 待赛果 |  |
+| 12/19 23:30 | Mainz vs FC Cologne | 观望  | 待赛果 |  |
+| 12/19 23:30 | FC Augsburg vs SC Paderborn 07 | 观望  | 待赛果 |  |
+| 12/19 23:30 | Bayer Leverkusen vs Eintracht Frankfurt | 观望  | 待赛果 |  |
+| 12/19 23:00 | Sassuolo vs Parma | 观望  | 待赛果 |  |
+| 12/19 22:00 | Sevilla vs Racing Santander | 观望  | 待赛果 |  |
 | 12/19 21:30 | 沃特福德 vs 博尔顿 | 放弃  | 待赛果 |  |
 | 12/19 21:30 | 斯旺西 vs 普雷斯顿 | 放弃  | 待赛果 |  |
 | 12/19 21:30 | 米尔沃尔 vs 查尔顿 | 放弃  | 待赛果 |  |
 | 12/19 21:30 | 布里斯托尔城 vs 卡迪夫城 | 放弃  | 待赛果 |  |
 | 12/19 21:30 | 伯明翰 vs 西汉姆联 | 放弃  | 待赛果 |  |
+| 12/19 21:30 | Brentford vs Newcastle United | 观望  | 待赛果 |  |
 | 12/19 05:00 | 西布朗 vs 谢菲尔德联 | 观望  | 待赛果 |  |
+| 12/19 04:45 | Lecce vs Internazionale | 观望  | 待赛果 |  |
+| 12/19 04:45 | Antwerp vs OH Leuven | 观望  | 待赛果 |  |
+| 12/19 04:30 | Bayern Munich vs Werder Bremen | 观望  | 待赛果 |  |
+| 12/19 04:00 | Telstar vs Willem II | 观望  | 待赛果 |  |
+| 12/19 02:30 | Frosinone vs Lazio | 观望  | 待赛果 |  |
+| 12/15 05:15 | Benfica vs Braga | 观望  | 待赛果 |  |
+| 12/15 05:00 | Hull City vs Tottenham Hotspur | 主胜 4.3 | 待赛果 |  |
+| 12/15 05:00 | Espanyol vs Celta Vigo | 观望  | 待赛果 |  |
+| 12/15 04:45 | Juventus vs Monza | 放弃  | 待赛果 |  |
+| 12/15 02:30 | Atalanta vs Genoa | 放弃  | 待赛果 |  |
