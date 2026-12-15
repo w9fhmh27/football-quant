@@ -1,7 +1,7 @@
 """China Sports Lottery (竞彩足球) SPF + RQSPF single & 2-leg parlay evaluator.
 
 Evaluates all 6 domestic legs per matched Top-5 match (3 non-handicap SPF + 3 handicap RQSPF)
-against v2.0 sharp-anchored full-market probabilities, enforcing sweet-spot odds bounds,
+against the same fused full-market probabilities, enforcing sweet-spot odds bounds,
 sharp-money alignment, overheated steam protection, and honest parlay vig accounting.
 """
 from __future__ import annotations
@@ -50,6 +50,8 @@ def evaluate_cn_board(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
     candidate_legs: List[Dict[str, Any]] = []
 
     for e in entries or []:
+        if not e.get("model_probs") or not e.get("ready"):
+            continue
         num = e.get("num")
         match_label = f"{e.get('home')} vs {e.get('away')}"
         is_single = bool(e.get("single"))
@@ -59,7 +61,7 @@ def evaluate_cn_board(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
         is_hot_steam = tag in ("亚欧共振拉升", "尖峰联动拉升", "多庄联动拉升")
 
         # 1. Evaluate 3 non-handicap SPF legs
-        spf_p = e.get("sharp_probs") or []
+        spf_p = e.get("model_probs") or []
         spf_sp = e.get("cn_sp") or []
         best_match_leg: Optional[Dict[str, Any]] = None
 
@@ -70,12 +72,15 @@ def evaluate_cn_board(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
                 ev = round(p * sp - 1.0, 5)
                 block = _leg_allowed(sp, p, float(shift_vec[i]), tag, lead_side == i)
                 leg = {
+                    "id": e["id"],
+                    "index": i,
                     "num": num,
                     "league": e.get("league"),
                     "match": match_label,
                     "kick": e.get("kick"),
                     "until": e.get("until"),
                     "single": is_single,
+                    "handicap": 0,
                     "market": "胜平负",
                     "side": OUT[i],
                     "sp": round(sp, 2),
@@ -106,12 +111,15 @@ def evaluate_cn_board(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
                 sh_i = float(shift_vec[0]) if i == 0 else (float(shift_vec[2]) if i == 2 else 0.0)
                 block = _leg_allowed(sp, p, sh_i, tag, (i == 0 and lead_side == 0) or (i == 2 and lead_side == 2))
                 leg = {
+                    "id": e["id"],
+                    "index": i,
                     "num": num,
                     "league": e.get("league"),
                     "match": match_label,
                     "kick": e.get("kick"),
                     "until": e.get("until"),
                     "single": is_single,
+                    "handicap": rq_line,
                     "market": rq_lbl,
                     "side": RQ_OUT[i],
                     "sp": round(sp, 2),
@@ -135,7 +143,7 @@ def evaluate_cn_board(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
     # 3. Evaluate all valid 2-leg parlays across distinct matches
     parlays: List[Dict[str, Any]] = []
     for a, b in itertools.combinations(candidate_legs, 2):
-        if a["num"] == b["num"]:
+        if a["id"] == b["id"] or a["num"] == b["num"]:
             continue
         p_combo = round(a["prob"] * b["prob"], 5)
         sp_combo = round(a["sp"] * b["sp"], 3)
@@ -158,7 +166,7 @@ def evaluate_cn_board(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
         summary_note = f"无单关机会，发现 {len(qualified_parlays)} 组正期望 2 串 1 组合"
     elif parlays:
         top = parlays[0]
-        summary_note = f"今日竞彩无正 EV 组合（最高 2 串 1 综合 EV 为 {top['ev']*100:+.1f}%，抽水过高建议观望）"
+        summary_note = f"今日竞彩无达标组合（最高 2 串 1 综合 EV 为 {top['ev']*100:+.1f}%）"
     else:
         summary_note = "今日暂无符合赔率甜区与风控门槛的竞彩场次"
 

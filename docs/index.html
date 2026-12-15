@@ -188,11 +188,13 @@ function tagClass(t) {
 function render() {
   if (!DATA) return;
   const asofDay = matchDayCN(DATA.asof);
+  const fresh = Date.parse(DATA.expires) > Date.now();
+  const cnReady = fresh && DATA.cn && DATA.cn.ok && DATA.cn.asof === DATA.asof;
   const games = (DATA.games || []).slice().sort((a, b) => String(a.kick).localeCompare(String(b.kick)));
 
   const cnMap = {};
-  ((DATA.cn && DATA.cn.entries) || []).forEach(e => {
-    cnMap[e.home + '|' + e.away] = e;
+  ((cnReady && DATA.cn.entries) || []).forEach(e => {
+    if (Date.parse(e.until) > Date.now()) cnMap[e.id] = e;
   });
 
   const todayGames = games.filter(g => matchDayCN(g.kick) === asofDay);
@@ -209,10 +211,11 @@ function render() {
 
   document.getElementById('page-meta').textContent = `${fmtDayLabel(asofDay)} · ${fmtHM(DATA.asof)} · ${cutLabel} 截单`;
 
-  const cnPlan = (DATA.cn && DATA.cn.plan) || {};
-  const cnSingles = cnPlan.singles || [];
-  const cnParlays = cnPlan.parlays || [];
-  const pickGames = todayGames.filter(g => g.decision && g.decision.pick !== null && g.decision.pick !== undefined);
+  const cnPlan = (cnReady && DATA.cn.plan) || {};
+  const valid = leg => Date.parse(leg.until) > Date.now() && Date.parse(leg.kick) > Date.now();
+  const cnSingles = (cnPlan.singles || []).filter(valid);
+  const cnParlays = (cnPlan.parlays || []).filter(p => p.legs.every(valid));
+  const pickGames = todayGames.filter(g => fresh && Date.parse(g.kick) > Date.now() && g.decision && g.decision.pick !== null && g.decision.pick !== undefined);
   const trendGames = todayGames.filter(g => {
     const t = g.multibook && g.multibook.trend && g.multibook.trend.tag;
     return t && t !== '平稳' && t !== '首次建档';
@@ -253,7 +256,7 @@ function render() {
       return `
         <div class="pick-item">
           <div class="pick-head">
-            <div class="pick-match">${esc(g.home)} vs ${esc(g.away)}</div>
+            <div class="pick-match">海外模拟 · ${esc(g.home)} vs ${esc(g.away)}</div>
             <div class="pick-call">${OUT[j]} @ ${Number(d.odds[j]).toFixed(2)}</div>
           </div>
           <div class="pick-sub">概率 ${(d.probs[j]*100).toFixed(1)}% · EV +${(d.ev[j]*100).toFixed(1)}%</div>
@@ -264,7 +267,12 @@ function render() {
   if (!pickHtml) {
     pickHtml = `<div class="pick-empty">今日观望<span>${todayGames.length ? '暂无达标建议' : '今日无赛程'}</span></div>`;
   }
-  if (trendGames.length) {
+  if (!fresh) {
+    pickHtml = '<div class="pick-empty">数据已过期<span>等待下一次有效采集</span></div>';
+  } else if (!cnReady) {
+    pickHtml += '<div class="pick-sub">竞彩报价暂不可用，已隐藏旧方案</div>';
+  }
+  if (fresh && trendGames.length) {
     pickHtml += `<div class="watch-strip">` +
       trendGames.map(g => {
         const tr = g.multibook.trend;
@@ -295,16 +303,17 @@ function render() {
     const mb = g.multibook || {};
     const d = g.decision || {};
     const tr = mb.trend || {};
-    const probs = d.probs || mb.sharp_probs || [0.333, 0.333, 0.333];
-    const bestIdx = probs.indexOf(Math.max(...probs));
-    const bestOdds = mb.best_odds || d.odds || [];
-    const cn = cnMap[g.home + '|' + g.away];
+    const probs = d.probs || mb.sharp_probs || [null, null, null];
+    const bestIdx = probs[0] == null ? -1 : probs.indexOf(Math.max(...probs));
+    const bestOdds = mb.best_odds || [];
+    const quoted = d.odds || [];
+    const cn = cnMap[g.id];
     const pl = mb.lines || {};
     const fm = d.full_markets || {};
     const lu = g.lineup || null;
 
-    const statusTag = (d.pick !== null && d.pick !== undefined)
-      ? `<span class="tag green">建议 ${OUT[d.pick]}</span>`
+    const statusTag = (fresh && Date.parse(g.kick) > Date.now() && d.pick !== null && d.pick !== undefined)
+      ? `<span class="tag green">海外模拟 ${OUT[d.pick]}</span>`
       : (tr.tag && tr.tag !== '平稳' && tr.tag !== '首次建档')
         ? `<span class="tag ${tagClass(tr.tag)}">${esc(tr.tag)}</span>`
         : '';
@@ -327,7 +336,7 @@ function render() {
     const intelLine = [
       (mb.book_count ? `${mb.book_count}家` : ''),
       (mb.market_verdict || ''),
-      (tp.sharp && tp.retail ? `尖峰 ${(tp.sharp[bestIdx]*100).toFixed(1)}% vs 软庄 ${(tp.retail[bestIdx]*100).toFixed(1)}%` : ''),
+      (bestIdx >= 0 && tp.sharp && tp.retail ? `尖峰 ${(tp.sharp[bestIdx]*100).toFixed(1)}% vs 软庄 ${(tp.retail[bestIdx]*100).toFixed(1)}%` : ''),
       (mb.std ? `分歧 ${(Math.max(...mb.std)*100).toFixed(1)}pp` : ''),
     ].filter(Boolean).join(' · ');
 
@@ -357,11 +366,12 @@ function render() {
           ${[0, 1, 2].map(i => `
             <div class="p-cell ${i === bestIdx ? 'top' : ''}">
               <div class="p-lbl">${OUT[i]}</div>
-              <div class="p-val">${(probs[i]*100).toFixed(1)}%</div>
-              <div class="p-odd">${bestOdds[i] ? Number(bestOdds[i]).toFixed(2) : ''}</div>
+              <div class="p-val">${probs[i] == null ? '—' : (probs[i]*100).toFixed(1)+'%'}</div>
+              <div class="p-odd">${quoted[i] ? Number(quoted[i]).toFixed(2) : ''}</div>
             </div>
           `).join('')}
         </div>
+        <div class="pick-sub">${d.probs ? '融合概率' : mb.sharp_probs ? '市场参考' : '暂无概率'} · ${esc(g.book || '海外')} 报价</div>
         ${cnBrief}
         <details>
           <summary>详情${mb.book_count ? ` · ${mb.book_count}家` : ''} ▾</summary>
@@ -380,8 +390,8 @@ async function reloadData() {
     const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
     if (r.ok) {
       DATA = await r.json();
-      render();
     }
+    if (DATA) render();
   } catch (e) {
     if (DATA) render();
   }
@@ -390,6 +400,10 @@ async function reloadData() {
 if (DATA) render();
 reloadData();
 setInterval(reloadData, 120000);
+setInterval(() => {
+  if (DATA && (!document.hidden) && (Date.now() >= Date.parse(DATA.expires) ||
+      (DATA.cn?.entries || []).some(e => Date.parse(e.until) <= Date.now()))) render();
+}, 15000);
 </script>
 </body>
 </html>

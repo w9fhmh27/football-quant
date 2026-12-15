@@ -132,7 +132,18 @@ class Checks(unittest.TestCase):
         self.assertEqual(ledger['101']['asof'],self.t)
         self.assertEqual(ledger['101']['closing_probs'],[0.55,0.25,0.20])
         s,_=totals(ledger,{})
-        self.assertAlmostEqual(s['clv'],2.0*0.55-1.0,places=5)
+        self.assertIsNone(s['clv'])
+        result={'101':final(ledger['101'],self.doc,self.now)}
+        self.assertIsNone(totals(ledger,result)[0]['clv'])  # stale
+        record(ledger,later,'2026-12-14T14:52:00Z')
+        later['multibook']['sharp_probs']=[.42,.32,.26]
+        record(ledger,later,'2026-12-14T14:40:00Z')  # older
+        record(ledger,later,'2026-12-14T15:00:00Z')  # kickoff
+        self.assertIsNone(totals(ledger,{})[0]['clv'])
+        self.assertIsNone(totals(ledger,{'101':{'void':'cancelled'}})[0]['clv'])
+        self.assertAlmostEqual(totals(ledger,result)[0]['clv'],.1,places=5)
+        del ledger['101']['closing_asof']
+        self.assertIsNone(totals(ledger,result)[0]['clv'])
         self.assertIn(V,s['by_version'])
         self.assertIn('full_markets',d)
         self.assertIn('-1',d['full_markets']['hhad'])
@@ -184,11 +195,11 @@ class Checks(unittest.TestCase):
         # 1. CN single + 2-leg parlay evaluator
         entries=[
             dict(num='周一001',league='意甲',home='尤文',away='蒙扎',kick='2026-12-15T03:45:00+08:00',until='2026-12-14T21:50:00+08:00',
-                 single=True,cn_sp=[1.21,5.15,8.40],sharp_probs=[0.71,0.18,0.11],
+                 id='1',ready=True,single=True,cn_sp=[1.21,5.15,8.40],model_probs=[0.71,0.18,0.11],
                  rq_line=-1,rq_sp=[2.25,3.50,3.20],rq_probs=[0.48,0.24,0.28],
                  shift=[0.02,-0.01,-0.01],lead_side=0,trend_tag='亚欧共振拉升'),
             dict(num='周一002',league='西甲',home='西班牙人',away='塞尔塔',kick='2026-12-15T04:00:00+08:00',until='2026-12-14T21:50:00+08:00',
-                 single=False,cn_sp=[2.30,3.20,3.00],sharp_probs=[0.46,0.28,0.26],
+                 id='2',ready=True,single=False,cn_sp=[2.30,3.20,3.00],model_probs=[0.46,0.28,0.26],
                  shift=[0.01,0.0,-0.01],lead_side=0,trend_tag='温和走强'),
         ]
         plan=evaluate_cn_board(entries)
@@ -304,5 +315,87 @@ class Checks(unittest.TestCase):
         self.assertEqual(s['market_verdict'],'尖峰领涨·软庄滞后')
         self.assertIsNotNone(s['tier_probs']['asian'])
         self.assertGreater(s['std'][0],0.01)
+
+    def test_quarter_totals_roundtrip(self):
+        import math
+        from layer2_model.ml_fusion import implied_over25_from_total as convert
+        for line in (0.25,1.75,2,2.25,2.5,2.75,3,3.25,3.5,3.75,4):
+            mu=2.8
+            mass=[math.exp(-mu)*mu**k/math.factorial(k) for k in range(40)]
+            lines=[line-.25,line+.25] if line%0.5 else [line]
+            win=sum(p for k,p in enumerate(mass) for t in lines if k>t)
+            loss=sum(p for k,p in enumerate(mass) for t in lines if k<t)
+            self.assertAlmostEqual(convert(line,1+loss/win,1+win/loss),sum(mass[3:]),places=8)
+        self.assertLess(convert(2.25,2,2),.5)
+        self.assertGreater(convert(2.75,2,2),.5)
+        self.assertIsNone(convert(2.68,2,2))
+
+    def test_date_boundaries(self):
+        from layer2_model.train_meta import date_folds
+        rows=[{'match_date':'2026-10-%02d'%day} for day in (1,1,1,2,3,3,4,4)]
+        folds=list(date_folds(rows,2,2))
+        self.assertEqual(folds,[(3,6),(6,8)])
+        for start,end in folds:
+            self.assertLess(rows[start-1]['match_date'],rows[start]['match_date'])
+        with self.assertRaises(ValueError):list(date_folds(rows[::-1],2,2))
+        with self.assertRaises(ValueError):list(date_folds(rows,2,0))
+
+    def test_cn_locked_singles_parlays_and_void(self):
+        from paper import record_board,cn_review,settle
+        from cn_strategy import evaluate_cn_board
+        a=dict(id='101',num='001',home='H',away='A',kick=self.g['kick'],until='2026-12-14T13:00Z',
+               single=True,ready=True,cn_sp=[2,3,3],model_probs=[.59,.22,.19],sharp_probs=[.30,.31,.39])
+        b=dict(a,id='102',num='002',single=False)
+        self.assertFalse(evaluate_cn_board([dict(a,model_probs=None)])['singles'])
+        self.assertFalse(evaluate_cn_board([dict(a,ready=False)])['singles'])
+        plan=evaluate_cn_board([a,b])
+        self.assertEqual(plan['singles'][0]['prob'],.59)
+        board=dict(version=V,asof=self.t,plan=plan)
+        ledger={}
+        record_board(ledger,board)
+        a['cn_sp'][0]=2.05
+        record_board(ledger,dict(board,plan=evaluate_cn_board([b,a])))
+        self.assertEqual(len(ledger),2)
+        res={'101':final(dict(self.g,asof=self.t),self.doc,self.now)}
+        stats,_=cn_review(ledger,res)
+        self.assertEqual(stats[V]['singles']['profit'],1)
+        self.assertEqual(stats[V]['parlays']['pending'],1)
+        self.assertIsNone(stats[V]['parlays']['roi'])
+        res['102']=res['101']
+        self.assertEqual(cn_review(ledger,res)[0][V]['parlays']['profit'],3)
+        ticket=copy.deepcopy(next(t for t in ledger.values() if t['kind']=='singles'))
+        ticket['legs'][0].update(handicap=-1,index=1)
+        self.assertEqual(settle(ticket,res)[0],'win')
+        ticket['legs'][0].update(handicap=1,index=2)
+        self.assertEqual(settle(ticket,res)[0],'loss')
+        res['102']={'void':'cancelled'}
+        self.assertEqual(cn_review(ledger,res)[0][V]['parlays']['void'],1)
+        with self.assertRaises(ValueError):
+            record_board({},dict(board,asof=a['until']))
+
+    def test_board_and_replay(self):
+        import odds_monitor as om,paper
+        from unittest.mock import patch
+        engine=Engine({})
+        g=dict(self.g,home_id='105',away_id='3263',league='ita.1',last='2026-12-14T03:30:00Z',
+               opening=dict(h=1.8,d=3.75,a=3.95),current=dict(h=1.8,d=3.75,a=3.95),
+               multibook=dict(sharp_probs=[.56,.24,.20],has_sharp=True))
+        d=engine.evaluate(g,parse(self.t))
+        g.update(decision=d,signal={})
+        s=dict(games=[g],asof=self.t,expires='2026-12-14T04:30Z',performance={},version=V,errors=[])
+        offer=dict(league='意甲',home='Home',away='Away',kick=g['kick'],until='2026-12-14T12:00Z',sp=[2.1,3,3])
+        with tempfile.TemporaryDirectory() as tmp,patch.object(om,'ROOT',Path(tmp)):
+            with patch.object(om,'cn_market',return_value={'001':offer}):
+                om.daily(s)
+            self.assertEqual(s['cn']['entries'][0]['model_probs'],d['probs'])
+            self.assertEqual(s['cn']['plan']['singles'][0]['prob'],round(d['probs'][0],5))
+            self.assertEqual(paper.audit_snapshot(json.loads(json.dumps(s)),(engine.base,engine.steam)),1)
+            s['cn']['entries'][0]['model_probs']=[.4,.4,.2]
+            with self.assertRaises(ValueError):paper.audit_snapshot(s,(engine.base,engine.steam))
+            with patch.object(om,'cn_market',side_effect=OSError('offline')):
+                om.daily(s)
+            self.assertFalse(s['cn']['ok'])
+            self.assertFalse(json.loads((Path(tmp)/'cn_multibook.json').read_text())['plan']['singles'])
+            self.assertEqual(len(json.loads((Path(tmp)/'cn_forecasts.json').read_text())),1)
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -14,7 +14,7 @@ from layer2_model.ml_fusion import MultinomialMetaLearner, extract_feature_vecto
 
 CODES=dict(zip('eng.1 esp.1 ita.1 ger.1 fra.1'.split(),'E0 SP1 I1 D1 F1'.split()))
 OUT=['主胜','平局','客胜']
-V='2.2'
+V='2.3'
 MIN_EV=.05
 MAX_REVERSE=.02
 # Verified by fixture, league, home/away order and team names.
@@ -48,6 +48,23 @@ def assess(base,steam,odds,delta):
     return dict(probs=p,base=base,steam=steam,ev=ev,odds=odds,shift=delta,best=j,likely=max(range(3),key=p.__getitem__),
                 threshold=math.ceil(floor*100)/100,reason='；'.join(reason) if reason else '双模型同向，价格与变盘检查通过',
                 pick=None if reason else j,status='放弃' if max(ev)<=0 else ('观望' if reason else '模拟选择'))
+
+def apply_filters(d,mb,ready):
+    """Same final gates in production and in the timestamped replay."""
+    prices,shift=d['odds'],d['shift']
+    d['ready']=ready
+    trend=mb.get('trend') or {}
+    svr=mb.get('sharp_vs_retail') or [0.0,0.0,0.0]
+    if d['pick'] is not None and trend.get('tag')=='过热警示' and trend.get('lead_side')==d['pick']:
+        d.update(status='观望',pick=None,reason='尖峰资金单边拉升超 8 个百分点，防过热追涨')
+    if d['pick'] is not None and svr[d['pick']]<=-0.02 and mb.get('sharp_venues',0)>=2 and shift[d['pick']]<0.005:
+        d.update(status='观望',pick=None,reason='尖峰交易所集体看淡（较软庄低 2pp+），防散户热门陷阱')
+    if d['pick'] is not None and prices[d['pick']]>4.50 and (d['ev'][d['pick']]<0.08 or shift[d['pick']]<0.01):
+        d.update(status='观望',pick=None,reason='高赔冷门(>4.50)且缺乏正向尖峰资金确认，规避长尾误差')
+    if not ready:
+        d.update(status='观望',pick=None,reason='等待连续两次有效采集')
+    return d
+
 
 class Engine:
     def __init__(self,completed):
@@ -144,18 +161,18 @@ class Engine:
                 fallback_ou25_prob=prob['over_2_5'],xg_net_diff=features['xg_net_diff'],
                 rest_diff=features['rest_diff'],ppg_diff=features['ppg_diff'],
                 steam_deltas=shift if steam else None,include_steam=steam)
-        pa=self.base.predict_probs(vector(pm_ref,q,False))
-        pb=self.steam.predict_probs(vector(pm_ref,q,True) if self.steam.market_offset else vector(p0,o,True))
+        xa=vector(pm_ref,q,False)
+        xb=vector(pm_ref,q,True) if self.steam.market_offset else vector(p0,o,True)
+        pa=self.base.predict_probs(xa)
+        pb=self.steam.predict_probs(xb)
         d=assess(pa,pb,prices,shift)
-        trend=mb.get('trend') or {}
-        svr=mb.get('sharp_vs_retail') or [0.0,0.0,0.0]
-        if d['pick'] is not None and trend.get('tag')=='过热警示' and trend.get('lead_side')==d['pick']:
-            d.update(status='观望',pick=None,reason='尖峰资金单边拉升超 8 个百分点，防过热追涨')
-        if d['pick'] is not None and svr[d['pick']]<=-0.02 and mb.get('sharp_venues',0)>=2 and shift[d['pick']]<0.005:
-            d.update(status='观望',pick=None,reason='尖峰交易所集体看淡（较软庄低 2pp+），防散户热门陷阱')
-        if d['pick'] is not None and prices[d['pick']]>4.50 and (d['ev'][d['pick']]<0.08 or shift[d['pick']]<0.01):
-            d.update(status='观望',pick=None,reason='高赔冷门(>4.50)且缺乏正向尖峰资金确认，规避长尾误差')
-        full_mkts=price_all_markets(tuple(d['probs']),ou25_prob=pin_lines.get('ou25_prob') or prob['over_2_5'],ah_eff=pin_lines.get('ah_eff'))
+        ready=bool(g.get('last') and 0 < (now-parse(g['last'])).total_seconds() <= 5400)
+        apply_filters(d,mb,ready)
+        svr=mb.get('sharp_vs_retail') or [0.,0.,0.]
+        ou25=pin_lines.get('ou25_prob') or prob['over_2_5']
+        ah_eff=pin_lines.get('ah_eff')
+        full_mkts=price_all_markets(tuple(d['probs']),ou25_prob=ou25,ah_eff=ah_eff)
+        d['inputs']=dict(base=xa,steam=xb,ou25=ou25,ah_eff=ah_eff)
         stake=kelly_stake(d['probs'][d['pick']],prices[d['pick']]) if d['pick'] is not None else 0.0
         d.update(market=pm_ref,dk_market=pm,market_source=mkt_source,opening_market=p0,dc=prob['1x2'],
                  elo=elo.predict_probs(h,a,date),through=through,samples=[seen[h],seen[a]],
@@ -165,6 +182,4 @@ class Engine:
                                    sharp_vs_retail=svr,asian_vs_eu=mb.get('asian_vs_eu') or [0.0,0.0,0.0],
                                    std=mb.get('std') or [0.0,0.0,0.0],verdict=mb.get('market_verdict'),
                                    open_move=mb.get('open_move')))
-        if not g.get('last') or (now-parse(g['last'])).total_seconds()>5400:
-            d.update(status='观望',pick=None,stake=0.0,reason='等待连续两次有效采集')
         return d
