@@ -1,6 +1,6 @@
 {
-  "asof": "2026-12-15T00:48:18+00:00",
-  "expires": "2026-12-15T01:18:18+00:00",
+  "asof": "2026-12-15T00:52:21+00:00",
+  "expires": "2026-12-15T01:22:21+00:00",
   "requests": 40,
   "errors": [],
   "games": [
@@ -40,32 +40,19 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 2.8,
-        "sh": 1.645,
+        "sh": 1.625,
         "d": 3.7,
         "a": 2.15,
-        "sa": 2.05,
+        "sa": 2.1,
         "over": 1.87,
         "under": 1.87,
         "line": 0.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "sh",
-          "before": 1.645,
-          "after": 1.625,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 2.05,
-          "after": 2.1,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -106,7 +93,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -121,14 +108,14 @@
           0.43574
         ],
         "consensus": [
-          0.32493,
-          0.23919,
-          0.43589
+          0.3227,
+          0.24035,
+          0.43694
         ],
         "dispersion": [
-          0.0157,
-          0.01161,
-          0.01123
+          0.00742,
+          0.01111,
+          0.0087
         ],
         "best_odds": [
           3.077,
@@ -187,21 +174,6 @@
             "margin": 6.64
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.8,
-              3.9,
-              2.2
-            ],
-            "probs": [
-              0.3338,
-              0.2345,
-              0.4316
-            ],
-            "margin": 6.81
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -231,7 +203,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.0014,
@@ -261,7 +233,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 5,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.10924,
@@ -270,16 +242,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.31953,
-              0.24643,
-              0.43405
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 5,
@@ -531,9 +493,40 @@
                 2.15
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.31813,
+              0.24613,
+              0.43574
+            ],
+            "odds_map": {
+              "pinnacle": [
+                3.04,
+                3.9,
+                2.24
+              ],
+              "polymarket": [
+                3.077,
+                4.167,
+                2.299
+              ],
+              "bet365": [
+                2.9,
+                3.9,
+                2.15
+              ],
+              "draftkings": [
+                2.8,
+                3.7,
+                2.15
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_FROSINONE",
@@ -573,9 +566,9 @@
         "best": 2,
         "likely": 2,
         "threshold": 2.39,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -5.2%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.31813,
           0.24613,
@@ -699,32 +692,19 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.323,
         "sh": 1.769,
         "d": 5.5,
         "a": 6.5,
         "sa": 1.87,
-        "over": 1.645,
-        "under": 2.2,
+        "over": 1.667,
+        "under": 2.15,
         "line": -1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "over",
-          "before": 1.645,
-          "after": 1.667,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 2.2,
-          "after": 2.15,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -759,7 +739,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -774,9 +754,9 @@
           0.12117
         ],
         "consensus": [
-          0.72309,
-          0.15266,
-          0.12425
+          0.72373,
+          0.152,
+          0.12427
         ],
         "dispersion": [
           0.01703,
@@ -840,21 +820,6 @@
             "margin": 6.88
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.35,
-              5.5,
-              6.75
-            ],
-            "probs": [
-              0.7205,
-              0.1553,
-              0.1242
-            ],
-            "margin": 7.07
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -884,7 +849,7 @@
           "total_limit": 1000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.00607,
@@ -913,8 +878,8 @@
           "effective_delta": 0.00486,
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
-          "breadth_agree": 3,
-          "breadth_total": 5,
+          "breadth_agree": 2,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.03719,
@@ -923,16 +888,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.72168,
-              0.15326,
-              0.12506
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 5,
@@ -1184,9 +1139,40 @@
                 6.5
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.72775,
+              0.15108,
+              0.12117
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.355,
+                6.09,
+                7.52
+              ],
+              "polymarket": [
+                1.379,
+                6.452,
+                8.0
+              ],
+              "bet365": [
+                1.364,
+                5.5,
+                6.5
+              ],
+              "draftkings": [
+                1.323,
+                5.5,
+                6.5
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "D1_BAY",
@@ -1226,9 +1212,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.43,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -2.6%，低于 5%；两模型未同时给出正值；市场概率逆向超过 2 个百分点",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.72775,
           0.15108,
@@ -1352,26 +1338,19 @@
         "line": 1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 7.5,
         "sh": 1.952,
         "d": 5.5,
         "a": 1.278,
-        "sa": 1.741,
+        "sa": 1.714,
         "over": 1.952,
         "under": 1.8,
         "line": 1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "sa",
-          "before": 1.741,
-          "after": 1.714,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -1400,7 +1379,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -1415,9 +1394,9 @@
           0.75692
         ],
         "consensus": [
-          0.0973,
-          0.14891,
-          0.75379
+          0.09818,
+          0.14821,
+          0.75361
         ],
         "dispersion": [
           0.00706,
@@ -1481,21 +1460,6 @@
             "margin": 7.6
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              8.5,
-              5.5,
-              1.29
-            ],
-            "probs": [
-              0.0937,
-              0.1517,
-              0.7545
-            ],
-            "margin": 7.47
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -1525,7 +1489,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.00016,
@@ -1533,9 +1497,9 @@
             -0.00117
           ],
           "recent_10m": [
-            0.00051,
-            0.00127,
-            -0.00177
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.00051,
@@ -1555,7 +1519,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 1,
-          "breadth_total": 5,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.26245,
@@ -1564,16 +1528,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.09818,
-              0.14372,
-              0.75809
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 5,
@@ -1825,9 +1779,40 @@
                 1.278
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.09834,
+              0.14474,
+              0.75692
+            ],
+            "odds_map": {
+              "pinnacle": [
+                9.12,
+                6.31,
+                1.304
+              ],
+              "polymarket": [
+                10.526,
+                6.452,
+                1.325
+              ],
+              "bet365": [
+                8.0,
+                5.5,
+                1.3
+              ],
+              "draftkings": [
+                7.5,
+                5.5,
+                1.278
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_LECCE",
@@ -1867,9 +1852,9 @@
         "best": 2,
         "likely": 2,
         "threshold": 1.37,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -2.0%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.09834,
           0.14474,
@@ -1993,45 +1978,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 1.909,
-        "sh": 1.8,
-        "d": 3.9,
+        "h": 1.952,
+        "sh": 1.833,
+        "d": 3.8,
         "a": 3.6,
         "sa": 1.833,
-        "over": 2.4,
-        "under": 1.541,
+        "over": 1.588,
+        "under": 2.3,
         "line": -0.5,
-        "total": 3.5
+        "total": 2.5
       },
-      "moves": [
-        {
-          "key": "total",
-          "before": 3.5,
-          "after": 2.5,
-          "flag": true
-        },
-        {
-          "key": "h",
-          "before": 1.909,
-          "after": 1.952,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 3.9,
-          "after": 3.8,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.8,
-          "after": 1.833,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "total",
@@ -2071,7 +2031,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -2086,24 +2046,24 @@
           0.2585
         ],
         "consensus": [
-          0.49806,
-          0.24669,
-          0.25526
+          0.49429,
+          0.24833,
+          0.25738
         ],
         "dispersion": [
-          0.02812,
-          0.01341,
+          0.01525,
+          0.00925,
           0.01878
         ],
         "best_odds": [
           2.062,
           4.0,
-          3.8
+          3.774
         ],
         "best_books": [
           "Polymarket交易所",
           "Polymarket交易所",
-          "Unibet"
+          "Polymarket交易所"
         ],
         "books": [
           {
@@ -2152,21 +2112,6 @@
             "margin": 7.19
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.89,
-              3.9,
-              3.8
-            ],
-            "probs": [
-              0.5131,
-              0.2401,
-              0.2468
-            ],
-            "margin": 4.87
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -2196,7 +2141,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 9,
+          "samples": 10,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00902,
@@ -2204,9 +2149,9 @@
             0.00473
           ],
           "recent_10m": [
-            -0.00881,
-            0.00387,
-            0.00494
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00881,
@@ -2225,8 +2170,8 @@
           "effective_delta": 0.00378,
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
-          "breadth_agree": 4,
-          "breadth_total": 5,
+          "breadth_agree": 3,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.02945,
@@ -2235,42 +2180,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:33:03+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.50623,
-              0.24,
-              0.25377
-            ],
-            "odds_map": {
-              "pinnacle": [
-                1.935,
-                3.99,
-                3.78
-              ],
-              "polymarket": [
-                1.98,
-                4.167,
-                3.922
-              ],
-              "bet365": [
-                1.85,
-                3.7,
-                3.75
-              ],
-              "unibet": [
-                1.82,
-                4.1,
-                3.9
-              ],
-              "draftkings": [
-                1.909,
-                3.9,
-                3.6
-              ]
-            }
-          },
           {
             "t": "2026-12-14T07:40:19+00:00",
             "book_count": 5,
@@ -2517,9 +2426,40 @@
                 3.6
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.49721,
+              0.24429,
+              0.2585
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.971,
+                3.93,
+                3.72
+              ],
+              "polymarket": [
+                2.062,
+                4.0,
+                3.774
+              ],
+              "bet365": [
+                1.909,
+                3.6,
+                3.7
+              ],
+              "draftkings": [
+                1.952,
+                3.8,
+                3.6
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_BRE",
@@ -2559,9 +2499,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.12,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -3.0%，低于 5%；两模型未同时给出正值；市场概率逆向超过 2 个百分点",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.49721,
           0.24429,
@@ -2685,44 +2625,19 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.526,
-        "sh": 2.25,
+        "sh": 2.2,
         "d": 4.6,
         "a": 5.25,
-        "sa": 1.541,
-        "over": 2.25,
-        "under": 1.606,
+        "sa": 1.571,
+        "over": 2.2,
+        "under": 1.625,
         "line": -1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "sh",
-          "before": 2.25,
-          "after": 2.2,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.541,
-          "after": 1.571,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 2.25,
-          "after": 2.2,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.606,
-          "after": 1.625,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -2757,7 +2672,7 @@
         }
       ],
       "multibook": {
-        "book_count": 3,
+        "book_count": 2,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -2772,24 +2687,24 @@
           0.16592
         ],
         "consensus": [
-          0.64151,
-          0.19601,
-          0.16248
+          0.63833,
+          0.1941,
+          0.16757
         ],
         "dispersion": [
-          0.01203,
-          0.0066,
-          0.01692
+          0.00501,
+          0.00172,
+          0.00329
         ],
         "best_odds": [
           1.535,
           4.87,
-          5.8
+          5.64
         ],
         "best_books": [
           "Pinnacle",
           "Pinnacle",
-          "Unibet"
+          "Pinnacle"
         ],
         "books": [
           {
@@ -2806,21 +2721,6 @@
               0.1659
             ],
             "margin": 3.41
-          },
-          {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.5,
-              4.5,
-              5.8
-            ],
-            "probs": [
-              0.6479,
-              0.1998,
-              0.1523
-            ],
-            "margin": 6.13
           },
           {
             "key": "draftkings",
@@ -2852,7 +2752,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.00256,
@@ -2860,9 +2760,9 @@
             -3e-05
           ],
           "recent_10m": [
-            0.00256,
-            -0.00253,
-            -3e-05
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.00256,
@@ -2882,7 +2782,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 3,
+          "breadth_total": 2,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.02208,
@@ -2891,16 +2791,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 3,
-            "sharp_probs": [
-              0.63828,
-              0.19577,
-              0.16595
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 3,
@@ -3082,9 +2972,30 @@
                 5.25
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 2,
+            "sharp_probs": [
+              0.64084,
+              0.19324,
+              0.16592
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.535,
+                4.87,
+                5.64
+              ],
+              "draftkings": [
+                1.526,
+                4.6,
+                5.25
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_SEV",
@@ -3124,9 +3035,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.63,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -1.6%，低于 5%；两模型未同时给出正值；市场概率逆向超过 2 个百分点",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.64084,
           0.19324,
@@ -3250,39 +3161,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.769,
-        "sh": 1.714,
+        "sh": 1.741,
         "d": 3.6,
-        "a": 4.1,
-        "sa": 1.952,
+        "a": 3.95,
+        "sa": 1.909,
         "over": 1.8,
         "under": 1.952,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "a",
-          "before": 4.1,
-          "after": 3.95,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.714,
-          "after": 1.741,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.952,
-          "after": 1.909,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -3328,7 +3220,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -3343,12 +3235,12 @@
           0.21725
         ],
         "consensus": [
-          0.53166,
-          0.25441,
-          0.21393
+          0.53065,
+          0.25562,
+          0.21373
         ],
         "dispersion": [
-          0.01075,
+          0.00989,
           0.01878,
           0.01935
         ],
@@ -3409,21 +3301,6 @@
             "margin": 6.35
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.79,
-              3.65,
-              4.2
-            ],
-            "probs": [
-              0.5357,
-              0.2496,
-              0.2147
-            ],
-            "margin": 7.07
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -3453,7 +3330,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00668,
@@ -3461,9 +3338,9 @@
             0.00138
           ],
           "recent_10m": [
-            -0.0041,
-            0.00174,
-            0.00236
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.0041,
@@ -3483,7 +3360,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 3,
-          "breadth_total": 5,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.06503,
@@ -3492,16 +3369,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.53521,
-              0.24891,
-              0.21587
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 5,
@@ -3753,9 +3620,40 @@
                 3.95
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.52853,
+              0.25422,
+              0.21725
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.855,
+                3.77,
+                4.39
+              ],
+              "polymarket": [
+                1.905,
+                3.846,
+                4.651
+              ],
+              "bet365": [
+                1.8,
+                3.5,
+                4.5
+              ],
+              "draftkings": [
+                1.769,
+                3.6,
+                3.95
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_SASSUOLO",
@@ -3795,9 +3693,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.0,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -6.8%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.52853,
           0.25422,
@@ -3921,57 +3819,20 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 1.8,
-        "sh": 1.769,
-        "d": 3.8,
-        "a": 3.65,
-        "sa": 1.909,
+        "h": 1.769,
+        "sh": 1.714,
+        "d": 3.85,
+        "a": 3.75,
+        "sa": 1.952,
         "over": 2.3,
-        "under": 1.571,
+        "under": 1.588,
         "line": -0.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 1.8,
-          "after": 1.769,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 3.8,
-          "after": 3.85,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 3.65,
-          "after": 3.75,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.769,
-          "after": 1.714,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.909,
-          "after": 1.952,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.571,
-          "after": 1.588,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "total",
@@ -4011,7 +3872,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -4026,13 +3887,13 @@
           0.22759
         ],
         "consensus": [
-          0.5327,
-          0.22935,
-          0.23795
+          0.53439,
+          0.22784,
+          0.23777
         ],
         "dispersion": [
           0.02121,
-          0.0137,
+          0.01164,
           0.02711
         ],
         "best_odds": [
@@ -4092,21 +3953,6 @@
             "margin": 6.72
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.82,
-              3.85,
-              3.8
-            ],
-            "probs": [
-              0.5259,
-              0.2354,
-              0.2387
-            ],
-            "margin": 7.23
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -4136,7 +3982,7 @@
           "total_limit": 1000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.01857,
@@ -4144,9 +3990,9 @@
             -0.01383
           ],
           "recent_10m": [
-            0.01644,
-            -0.00251,
-            -0.01392
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.01644,
@@ -4166,7 +4012,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
           "breadth_agree": 3,
-          "breadth_total": 5,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.0362,
@@ -4175,16 +4021,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.52626,
-              0.23233,
-              0.24142
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 5,
@@ -4436,9 +4272,40 @@
                 3.75
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.54483,
+              0.22759,
+              0.22759
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.8,
+                4.19,
+                4.19
+              ],
+              "polymarket": [
+                1.869,
+                4.255,
+                4.255
+              ],
+              "bet365": [
+                1.833,
+                4.1,
+                3.6
+              ],
+              "draftkings": [
+                1.769,
+                3.85,
+                3.75
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "D1_ELVERSBERG",
@@ -4478,9 +4345,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.93,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -3.3%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.54483,
           0.22759,
@@ -4604,45 +4471,20 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.909,
-        "sh": 1.833,
-        "d": 3.7,
-        "a": 3.4,
-        "sa": 1.8,
+        "sh": 1.87,
+        "d": 3.65,
+        "a": 3.3,
+        "sa": 1.769,
         "over": 2.3,
         "under": 1.571,
         "line": -0.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "d",
-          "before": 3.7,
-          "after": 3.65,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 3.4,
-          "after": 3.3,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.833,
-          "after": 1.87,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.8,
-          "after": 1.769,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "total",
@@ -4682,7 +4524,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -4697,14 +4539,14 @@
           0.27022
         ],
         "consensus": [
-          0.49534,
-          0.23984,
-          0.26483
+          0.49321,
+          0.23869,
+          0.2681
         ],
         "dispersion": [
-          0.01682,
-          0.01106,
-          0.02156
+          0.01464,
+          0.00941,
+          0.01312
         ],
         "best_odds": [
           2.02,
@@ -4763,21 +4605,6 @@
             "margin": 7.52
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.89,
-              3.7,
-              3.6
-            ],
-            "probs": [
-              0.5038,
-              0.2444,
-              0.2517
-            ],
-            "margin": 7.71
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -4807,7 +4634,7 @@
           "total_limit": 1000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.02171,
@@ -4837,7 +4664,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
           "breadth_agree": 4,
-          "breadth_total": 5,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.07028,
@@ -4846,16 +4673,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.50873,
-              0.23883,
-              0.25245
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 5,
@@ -5107,9 +4924,40 @@
                 3.3
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.48702,
+              0.24276,
+              0.27022
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.01,
+                3.95,
+                3.56
+              ],
+              "polymarket": [
+                2.02,
+                4.255,
+                3.636
+              ],
+              "bet365": [
+                1.9,
+                3.8,
+                3.5
+              ],
+              "draftkings": [
+                1.909,
+                3.65,
+                3.3
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "D1_MAINZ",
@@ -5149,9 +4997,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.16,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -6.9%，低于 5%；两模型未同时给出正值；市场概率逆向超过 2 个百分点",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.48702,
           0.24276,
@@ -5275,44 +5123,19 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 1.588,
-        "sh": 1.556,
+        "h": 1.606,
+        "sh": 1.571,
         "d": 4.3,
         "a": 4.3,
         "sa": 2.2,
-        "over": 1.87,
-        "under": 1.87,
+        "over": 1.909,
+        "under": 1.833,
         "line": -0.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 1.588,
-          "after": 1.606,
-          "flag": false
-        },
-        {
-          "key": "sh",
-          "before": 1.556,
-          "after": 1.571,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 1.87,
-          "after": 1.909,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.87,
-          "after": 1.833,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -5359,7 +5182,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -5374,14 +5197,14 @@
           0.2043
         ],
         "consensus": [
-          0.59171,
-          0.20259,
-          0.2057
+          0.59676,
+          0.20071,
+          0.20253
         ],
         "dispersion": [
-          0.03169,
-          0.0117,
-          0.02
+          0.00957,
+          0.00401,
+          0.00664
         ],
         "best_odds": [
           1.681,
@@ -5440,21 +5263,6 @@
             "margin": 6.94
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.68,
-              4.25,
-              4.1
-            ],
-            "probs": [
-              0.5715,
-              0.2101,
-              0.2184
-            ],
-            "margin": 7.44
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -5484,7 +5292,7 @@
           "total_limit": 1000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.0,
@@ -5514,7 +5322,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
           "breadth_agree": 0,
-          "breadth_total": 5,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.04658,
@@ -5523,16 +5331,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.59366,
-              0.20204,
-              0.2043
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 5,
@@ -5784,9 +5582,40 @@
                 4.3
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.59366,
+              0.20204,
+              0.2043
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.654,
+                4.68,
+                4.63
+              ],
+              "polymarket": [
+                1.681,
+                5.0,
+                4.878
+              ],
+              "bet365": [
+                1.6,
+                4.5,
+                4.5
+              ],
+              "draftkings": [
+                1.606,
+                4.3,
+                4.3
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "D1_AUGSBURG",
@@ -5826,9 +5655,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.77,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -4.5%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.59366,
           0.20204,
@@ -5952,45 +5781,20 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 1.444,
-        "sh": 2.0,
-        "d": 4.9,
+        "h": 1.435,
+        "sh": 1.952,
+        "d": 5.0,
         "a": 5.0,
-        "sa": 1.69,
-        "over": 1.588,
+        "sa": 1.714,
+        "over": 1.606,
         "under": 2.25,
         "line": -1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "d",
-          "before": 4.9,
-          "after": 5.0,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 2.0,
-          "after": 1.952,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.69,
-          "after": 1.714,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 1.588,
-          "after": 1.606,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -6036,7 +5840,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -6051,13 +5855,13 @@
           0.16297
         ],
         "consensus": [
-          0.66478,
-          0.17252,
-          0.1627
+          0.66769,
+          0.17019,
+          0.16212
         ],
         "dispersion": [
-          0.01719,
-          0.01599,
+          0.00694,
+          0.0075,
           0.00959
         ],
         "best_odds": [
@@ -6117,21 +5921,6 @@
             "margin": 7.43
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.48,
-              4.8,
-              5.25
-            ],
-            "probs": [
-              0.6531,
-              0.1819,
-              0.165
-            ],
-            "margin": 7.45
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -6161,7 +5950,7 @@
           "total_limit": 1000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.00977,
@@ -6169,9 +5958,9 @@
             -0.0049
           ],
           "recent_10m": [
-            -0.00211,
-            0.00154,
-            0.00057
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00211,
@@ -6190,8 +5979,8 @@
           "effective_delta": 0.00782,
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
-          "breadth_agree": 4,
-          "breadth_total": 5,
+          "breadth_agree": 3,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.04019,
@@ -6200,16 +5989,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.65909,
-              0.17305,
-              0.16787
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 5,
@@ -6461,9 +6240,40 @@
                 5.0
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.66886,
+              0.16817,
+              0.16297
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.472,
+                5.55,
+                5.72
+              ],
+              "polymarket": [
+                1.504,
+                5.714,
+                6.061
+              ],
+              "bet365": [
+                1.444,
+                5.0,
+                5.5
+              ],
+              "draftkings": [
+                1.435,
+                5.0,
+                5.0
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "D1_LEV",
@@ -6503,9 +6313,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.56,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -3.1%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.66886,
           0.16817,
@@ -6629,11 +6439,11 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 1.385,
-        "sh": 1.952,
-        "d": 4.9,
+        "h": 1.37,
+        "sh": 1.909,
+        "d": 5.0,
         "a": 7.5,
         "sa": 1.741,
         "over": 2.3,
@@ -6641,27 +6451,8 @@
         "line": -1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 1.385,
-          "after": 1.37,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 4.9,
-          "after": 5.0,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.952,
-          "after": 1.909,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "total",
@@ -6701,7 +6492,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -6716,14 +6507,14 @@
           0.11016
         ],
         "consensus": [
-          0.70683,
-          0.18163,
-          0.11154
+          0.70635,
+          0.18323,
+          0.11042
         ],
         "dispersion": [
           0.01034,
-          0.01522,
-          0.00759
+          0.01504,
+          0.0047
         ],
         "best_odds": [
           1.418,
@@ -6782,21 +6573,6 @@
             "margin": 8.02
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.38,
-              5.1,
-              7.5
-            ],
-            "probs": [
-              0.7087,
-              0.1752,
-              0.116
-            ],
-            "margin": 5.4
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -6826,7 +6602,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 9,
+          "samples": 10,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.0,
@@ -6855,8 +6631,8 @@
           "effective_delta": 0.0,
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
-          "breadth_agree": 2,
-          "breadth_total": 5,
+          "breadth_agree": 1,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.03044,
@@ -6865,42 +6641,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:33:03+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.70771,
-              0.18213,
-              0.11016
-            ],
-            "odds_map": {
-              "pinnacle": [
-                1.392,
-                5.1,
-                8.25
-              ],
-              "polymarket": [
-                1.418,
-                5.263,
-                9.091
-              ],
-              "bet365": [
-                1.38,
-                4.5,
-                7.5
-              ],
-              "unibet": [
-                1.42,
-                4.9,
-                7.0
-              ],
-              "draftkings": [
-                1.385,
-                4.9,
-                7.5
-              ]
-            }
-          },
           {
             "t": "2026-12-14T07:40:19+00:00",
             "book_count": 5,
@@ -7147,9 +6887,40 @@
                 7.5
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.70771,
+              0.18213,
+              0.11016
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.392,
+                5.1,
+                8.25
+              ],
+              "polymarket": [
+                1.418,
+                5.405,
+                9.091
+              ],
+              "bet365": [
+                1.38,
+                4.5,
+                7.5
+              ],
+              "draftkings": [
+                1.37,
+                5.0,
+                7.5
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_BOU",
@@ -7189,9 +6960,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.48,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -2.6%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.70771,
           0.18213,
@@ -7315,51 +7086,20 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 1.19,
-        "sh": 1.541,
-        "d": 7.5,
-        "a": 12.0,
-        "sa": 2.25,
+        "h": 1.235,
+        "sh": 1.625,
+        "d": 7.0,
+        "a": 9.5,
+        "sa": 2.1,
         "over": 2.0,
         "under": 1.8,
         "line": -1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 1.19,
-          "after": 1.235,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 7.5,
-          "after": 7.0,
-          "flag": true
-        },
-        {
-          "key": "a",
-          "before": 12.0,
-          "after": 9.5,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.541,
-          "after": 1.625,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 2.25,
-          "after": 2.1,
-          "flag": true
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -7399,7 +7139,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -7414,24 +7154,24 @@
           0.08673
         ],
         "consensus": [
-          0.79217,
-          0.12781,
-          0.08002
+          0.78704,
+          0.12967,
+          0.08329
         ],
         "dispersion": [
-          0.03258,
+          0.01427,
           0.02299,
-          0.01977
+          0.00961
         ],
         "best_odds": [
           1.274,
           7.407,
-          12.0
+          11.765
         ],
         "best_books": [
           "Polymarket交易所",
           "Polymarket交易所",
-          "Unibet"
+          "Polymarket交易所"
         ],
         "books": [
           {
@@ -7480,21 +7220,6 @@
             "margin": 7.39
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.21,
-              7.0,
-              12.0
-            ],
-            "probs": [
-              0.8127,
-              0.1204,
-              0.067
-            ],
-            "margin": 5.26
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -7524,7 +7249,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 9,
+          "samples": 10,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.02857,
@@ -7532,9 +7257,9 @@
             0.01576
           ],
           "recent_10m": [
-            -0.02857,
-            0.01282,
-            0.01576
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.02857,
@@ -7554,7 +7279,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 4,
-          "breadth_total": 5,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.02418,
@@ -7563,42 +7288,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:33:03+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.81871,
-              0.11032,
-              0.07097
-            ],
-            "odds_map": {
-              "pinnacle": [
-                1.206,
-                7.88,
-                11.91
-              ],
-              "polymarket": [
-                1.242,
-                8.0,
-                13.333
-              ],
-              "bet365": [
-                1.2,
-                6.25,
-                12.0
-              ],
-              "unibet": [
-                1.21,
-                7.5,
-                13.0
-              ],
-              "draftkings": [
-                1.19,
-                7.5,
-                12.0
-              ]
-            }
-          },
           {
             "t": "2026-12-14T07:40:19+00:00",
             "book_count": 5,
@@ -7845,9 +7534,40 @@
                 9.5
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.79014,
+              0.12314,
+              0.08673
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.248,
+                7.17,
+                9.97
+              ],
+              "polymarket": [
+                1.274,
+                7.407,
+                11.765
+              ],
+              "bet365": [
+                1.25,
+                5.75,
+                10.0
+              ],
+              "draftkings": [
+                1.235,
+                7.0,
+                9.5
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_MCI",
@@ -7887,9 +7607,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.33,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -2.0%，低于 5%；两模型未同时给出正值；市场概率逆向超过 2 个百分点",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.79014,
           0.12314,
@@ -8018,45 +7738,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.8,
-        "sh": 1.741,
+        "sh": 1.714,
         "d": 3.7,
-        "a": 4.2,
-        "sa": 1.909,
+        "a": 4.3,
+        "sa": 1.952,
         "over": 1.952,
-        "under": 1.833,
+        "under": 1.8,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "a",
-          "before": 4.2,
-          "after": 4.3,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.741,
-          "after": 1.714,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.909,
-          "after": 1.952,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.833,
-          "after": 1.8,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -8096,7 +7791,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -8111,14 +7806,14 @@
           0.2142
         ],
         "consensus": [
-          0.5348,
-          0.25347,
-          0.21173
+          0.53383,
+          0.25285,
+          0.21332
         ],
         "dispersion": [
-          0.01269,
+          0.01174,
           0.00612,
-          0.01439
+          0.01371
         ],
         "best_odds": [
           1.869,
@@ -8177,21 +7872,6 @@
             "margin": 9.13
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.8,
-              3.65,
-              4.5
-            ],
-            "probs": [
-              0.5387,
-              0.256,
-              0.2054
-            ],
-            "margin": 5.18
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -8221,7 +7901,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 9,
+          "samples": 10,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.00055,
@@ -8229,9 +7909,9 @@
             -0.00045
           ],
           "recent_10m": [
-            0.00268,
-            -0.00076,
-            -0.00194
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.00268,
@@ -8251,7 +7931,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 5,
+          "breadth_total": 4,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.03693,
@@ -8260,42 +7940,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:33:03+00:00",
-            "book_count": 5,
-            "sharp_probs": [
-              0.53449,
-              0.25086,
-              0.21465
-            ],
-            "odds_map": {
-              "pinnacle": [
-                1.833,
-                3.81,
-                4.43
-              ],
-              "polymarket": [
-                1.869,
-                3.922,
-                4.878
-              ],
-              "bet365": [
-                1.8,
-                3.5,
-                4.0
-              ],
-              "unibet": [
-                1.81,
-                3.8,
-                4.6
-              ],
-              "draftkings": [
-                1.8,
-                3.7,
-                4.2
-              ]
-            }
-          },
           {
             "t": "2026-12-14T07:40:19+00:00",
             "book_count": 5,
@@ -8542,9 +8186,40 @@
                 4.3
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.53504,
+              0.25075,
+              0.2142
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.833,
+                3.82,
+                4.45
+              ],
+              "polymarket": [
+                1.869,
+                3.922,
+                4.878
+              ],
+              "bet365": [
+                1.8,
+                3.5,
+                4.0
+              ],
+              "draftkings": [
+                1.8,
+                3.7,
+                4.3
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_LEEDS",
@@ -8584,9 +8259,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.97,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -4.0%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.53504,
           0.25075,
@@ -8715,51 +8390,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.15,
-        "sh": 2.05,
-        "d": 3.3,
-        "a": 3.4,
-        "sa": 1.645,
+        "h": 2.1,
+        "sh": 2.0,
+        "d": 3.35,
+        "a": 3.55,
+        "sa": 1.69,
         "over": 2.05,
         "under": 1.741,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.15,
-          "after": 2.1,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 3.3,
-          "after": 3.35,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 3.4,
-          "after": 3.55,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 2.05,
-          "after": 2.0,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.645,
-          "after": 1.69,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -8793,7 +8437,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -8808,22 +8452,22 @@
           0.26147
         ],
         "consensus": [
-          0.45141,
-          0.28167,
-          0.26692
+          0.45661,
+          0.28078,
+          0.26261
         ],
         "dispersion": [
-          0.02328,
-          0.00489,
-          0.01839
+          0.00579,
+          0.00391,
+          0.00189
         ],
         "best_odds": [
-          2.2,
+          2.198,
           3.509,
           3.774
         ],
         "best_books": [
-          "Unibet",
+          "Polymarket交易所",
           "Polymarket交易所",
           "Polymarket交易所"
         ],
@@ -8859,21 +8503,6 @@
             "margin": 0.49
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.2,
-              3.3,
-              3.35
-            ],
-            "probs": [
-              0.4358,
-              0.2843,
-              0.2799
-            ],
-            "margin": 5.61
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -8903,7 +8532,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.023,
@@ -8911,9 +8540,9 @@
             -0.01243
           ],
           "recent_10m": [
-            0.023,
-            -0.01057,
-            -0.01243
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.023,
@@ -8933,7 +8562,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 3,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "温和走强",
           "dk_ev_vs_sharp": [
             -0.03589,
@@ -8942,16 +8571,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.4361,
-              0.29,
-              0.2739
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -9168,9 +8787,35 @@
                 3.55
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.4591,
+              0.27943,
+              0.26147
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.13,
+                3.45,
+                3.68
+              ],
+              "polymarket": [
+                2.198,
+                3.509,
+                3.774
+              ],
+              "draftkings": [
+                2.1,
+                3.35,
+                3.55
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_VALENCIA",
@@ -9210,9 +8855,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.31,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -4.5%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.4591,
           0.27943,
@@ -9336,50 +8981,19 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.4,
-        "sh": 2.4,
-        "d": 3.35,
+        "h": 2.45,
+        "sh": 2.35,
+        "d": 3.4,
         "a": 2.6,
-        "sa": 1.488,
-        "over": 1.714,
+        "sa": 1.5,
+        "over": 1.741,
         "under": 2.05,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.4,
-          "after": 2.45,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 3.35,
-          "after": 3.4,
-          "flag": false
-        },
-        {
-          "key": "sh",
-          "before": 2.4,
-          "after": 2.35,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.488,
-          "after": 1.5,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 1.714,
-          "after": 1.741,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -9408,7 +9022,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -9423,14 +9037,14 @@
           0.3503
         ],
         "consensus": [
-          0.37755,
-          0.2675,
-          0.35495
+          0.37986,
+          0.26664,
+          0.3535
         ],
         "dispersion": [
-          0.0147,
-          0.00694,
-          0.01085
+          0.00546,
+          0.00612,
+          0.00855
         ],
         "best_odds": [
           2.597,
@@ -9489,21 +9103,6 @@
             "margin": 6.67
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.55,
-              3.4,
-              2.6
-            ],
-            "probs": [
-              0.3683,
-              0.2709,
-              0.3607
-            ],
-            "margin": 7.09
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -9533,7 +9132,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.00393,
@@ -9541,9 +9140,9 @@
             -0.00329
           ],
           "recent_10m": [
-            0.00393,
-            -0.00064,
-            -0.00329
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.00393,
@@ -9562,8 +9161,8 @@
           "effective_delta": 0.00314,
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
-          "breadth_agree": 2,
-          "breadth_total": 4,
+          "breadth_agree": 1,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.06165,
@@ -9572,16 +9171,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.37907,
-              0.26734,
-              0.35359
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -9803,9 +9392,40 @@
                 2.6
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.383,
+              0.2667,
+              0.3503
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.54,
+                3.61,
+                2.77
+              ],
+              "polymarket": [
+                2.597,
+                3.636,
+                2.817
+              ],
+              "bet365": [
+                2.5,
+                3.5,
+                2.625
+              ],
+              "draftkings": [
+                2.45,
+                3.4,
+                2.6
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_ACM",
@@ -9845,9 +9465,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.77,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -6.9%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.383,
           0.2667,
@@ -9971,44 +9591,19 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.909,
-        "sh": 1.833,
-        "d": 3.85,
-        "a": 3.65,
+        "sh": 1.8,
+        "d": 3.8,
+        "a": 3.7,
         "sa": 1.833,
         "over": 1.625,
-        "under": 2.25,
+        "under": 2.2,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "d",
-          "before": 3.85,
-          "after": 3.8,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 3.65,
-          "after": 3.7,
-          "flag": false
-        },
-        {
-          "key": "sh",
-          "before": 1.833,
-          "after": 1.8,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 2.25,
-          "after": 2.2,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -10055,7 +9650,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -10070,12 +9665,12 @@
           0.2469
         ],
         "consensus": [
-          0.50801,
-          0.24425,
-          0.24774
+          0.50898,
+          0.24376,
+          0.24726
         ],
         "dispersion": [
-          0.00916,
+          0.00893,
           0.00793,
           0.00764
         ],
@@ -10136,21 +9731,6 @@
             "margin": 6.69
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.92,
-              3.8,
-              3.75
-            ],
-            "probs": [
-              0.5042,
-              0.2462,
-              0.2496
-            ],
-            "margin": 5.07
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -10180,7 +9760,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 9,
+          "samples": 10,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.01642,
@@ -10188,9 +9768,9 @@
             -0.01048
           ],
           "recent_10m": [
-            0.01642,
-            -0.00594,
-            -0.01048
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.01642,
@@ -10210,7 +9790,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 1,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.02026,
@@ -10219,37 +9799,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:33:03+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.4968,
-              0.24582,
-              0.25738
-            ],
-            "odds_map": {
-              "pinnacle": [
-                1.971,
-                3.9,
-                3.73
-              ],
-              "bet365": [
-                1.9,
-                3.7,
-                3.7
-              ],
-              "unibet": [
-                1.91,
-                3.9,
-                3.7
-              ],
-              "draftkings": [
-                1.909,
-                3.85,
-                3.65
-              ]
-            }
-          },
           {
             "t": "2026-12-14T07:40:19+00:00",
             "book_count": 4,
@@ -10466,9 +10015,40 @@
                 3.7
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.51322,
+              0.23988,
+              0.2469
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.909,
+                3.99,
+                3.88
+              ],
+              "polymarket": [
+                1.942,
+                4.082,
+                4.082
+              ],
+              "bet365": [
+                1.9,
+                3.7,
+                3.7
+              ],
+              "draftkings": [
+                1.909,
+                3.8,
+                3.7
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_LIV",
@@ -10508,9 +10088,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.06,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -2.3%，低于 5%；两模型未同时给出正值；市场概率逆向超过 2 个百分点",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.51322,
           0.23988,
@@ -10634,45 +10214,20 @@
         "line": 0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.85,
-        "sh": 1.571,
+        "h": 2.95,
+        "sh": 1.588,
         "d": 3.6,
-        "a": 2.3,
-        "sa": 2.2,
+        "a": 2.25,
+        "sa": 2.15,
         "over": 1.69,
         "under": 2.1,
         "line": 0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.85,
-          "after": 2.95,
-          "flag": true
-        },
-        {
-          "key": "a",
-          "before": 2.3,
-          "after": 2.25,
-          "flag": false
-        },
-        {
-          "key": "sh",
-          "before": 1.571,
-          "after": 1.588,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 2.2,
-          "after": 2.15,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -10712,7 +10267,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -10727,14 +10282,14 @@
           0.43001
         ],
         "consensus": [
-          0.31775,
-          0.26048,
-          0.42177
+          0.31325,
+          0.25972,
+          0.42702
         ],
         "dispersion": [
-          0.02131,
-          0.00494,
-          0.024
+          0.00833,
+          0.00352,
+          0.00608
         ],
         "best_odds": [
           3.226,
@@ -10778,21 +10333,6 @@
             "margin": -0.5
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.85,
-              3.55,
-              2.35
-            ],
-            "probs": [
-              0.3312,
-              0.2627,
-              0.406
-            ],
-            "margin": 5.81
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -10822,7 +10362,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.02482,
@@ -10830,9 +10370,9 @@
             0.02683
           ],
           "recent_10m": [
-            -0.01428,
-            -0.00038,
-            0.01466
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.01428,
@@ -10852,7 +10392,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 3,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "温和走强",
           "dk_ev_vs_sharp": [
             -0.08568,
@@ -10861,16 +10401,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.33476,
-              0.26206,
-              0.40318
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -11087,9 +10617,35 @@
                 2.25
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.30994,
+              0.26005,
+              0.43001
+            ],
+            "odds_map": {
+              "pinnacle": [
+                3.12,
+                3.7,
+                2.27
+              ],
+              "polymarket": [
+                3.226,
+                3.846,
+                2.353
+              ],
+              "draftkings": [
+                2.95,
+                3.6,
+                2.25
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_OSASUNA",
@@ -11129,9 +10685,9 @@
         "best": 2,
         "likely": 2,
         "threshold": 2.41,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -1.7%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.30994,
           0.26005,
@@ -11260,26 +10816,19 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 2.15,
         "sh": 2.1,
         "d": 3.9,
-        "a": 2.65,
+        "a": 2.7,
         "sa": 1.625,
         "over": 1.833,
         "under": 1.909,
         "line": -0.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "a",
-          "before": 2.65,
-          "after": 2.7,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -11326,7 +10875,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -11341,13 +10890,13 @@
           0.33392
         ],
         "consensus": [
-          0.43291,
-          0.22851,
-          0.33858
+          0.43443,
+          0.22646,
+          0.33912
         ],
         "dispersion": [
-          0.01139,
-          0.00859,
+          0.01046,
+          0.00086,
           0.01071
         ],
         "best_odds": [
@@ -11392,21 +10941,6 @@
             "margin": 7.49
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.2,
-              3.85,
-              2.75
-            ],
-            "probs": [
-              0.4284,
-              0.2347,
-              0.337
-            ],
-            "margin": 7.79
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -11436,7 +10970,7 @@
           "total_limit": 1000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.00431,
@@ -11466,7 +11000,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
           "breadth_agree": 1,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.05456,
@@ -11475,16 +11009,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.43543,
-              0.2261,
-              0.33847
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -11701,9 +11225,35 @@
                 2.7
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.43974,
+              0.22634,
+              0.33392
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.22,
+                4.23,
+                2.9
+              ],
+              "bet365": [
+                2.2,
+                4.0,
+                2.7
+              ],
+              "draftkings": [
+                2.15,
+                3.9,
+                2.7
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "D1_RBL",
@@ -11743,9 +11293,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.4,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -5.7%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.43974,
           0.22634,
@@ -11869,51 +11419,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.0,
-        "sh": 1.909,
-        "d": 3.25,
-        "a": 3.55,
-        "sa": 1.741,
+        "h": 1.87,
+        "sh": 1.87,
+        "d": 3.4,
+        "a": 3.75,
+        "sa": 1.8,
         "over": 1.69,
         "under": 2.1,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.0,
-          "after": 1.87,
-          "flag": true
-        },
-        {
-          "key": "d",
-          "before": 3.25,
-          "after": 3.4,
-          "flag": true
-        },
-        {
-          "key": "a",
-          "before": 3.55,
-          "after": 3.75,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.909,
-          "after": 1.87,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.741,
-          "after": 1.8,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -11959,7 +11478,7 @@
         }
       ],
       "multibook": {
-        "book_count": 5,
+        "book_count": 4,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -11974,14 +11493,14 @@
           0.23711
         ],
         "consensus": [
-          0.50359,
-          0.25998,
-          0.23643
+          0.50601,
+          0.26077,
+          0.23322
         ],
         "dispersion": [
           0.03898,
           0.02655,
-          0.02461
+          0.01243
         ],
         "best_odds": [
           2.02,
@@ -12040,21 +11559,6 @@
             "margin": 7.58
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.93,
-              3.55,
-              3.65
-            ],
-            "probs": [
-              0.4939,
-              0.2568,
-              0.2493
-            ],
-            "margin": 7.38
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -12084,7 +11588,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.02213,
@@ -12092,9 +11596,9 @@
             -0.01255
           ],
           "recent_10m": [
-            0.02162,
-            -0.00925,
-            -0.01237
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.02162,
@@ -12113,8 +11617,8 @@
           "effective_delta": 0.0177,
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
-          "breadth_agree": 4,
-          "breadth_total": 4,
+          "breadth_agree": 3,
+          "breadth_total": 3,
           "tag": "温和走强",
           "dk_ev_vs_sharp": [
             -0.08,
@@ -12123,16 +11627,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.46985,
-              0.28049,
-              0.24966
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -12354,9 +11848,40 @@
                 3.75
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 4,
+            "sharp_probs": [
+              0.49198,
+              0.27091,
+              0.23711
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.99,
+                3.55,
+                4.04
+              ],
+              "polymarket": [
+                2.02,
+                3.774,
+                4.255
+              ],
+              "bet365": [
+                1.8,
+                3.7,
+                4.0
+              ],
+              "draftkings": [
+                1.87,
+                3.4,
+                3.75
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_ROM",
@@ -12396,9 +11921,9 @@
         "best": 1,
         "likely": 0,
         "threshold": 3.83,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -6.8%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.49198,
           0.27091,
@@ -12522,38 +12047,19 @@
         "line": -2.5,
         "total": 4.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.125,
-        "sh": 1.769,
+        "sh": 1.741,
         "d": 10.0,
         "a": 15.0,
         "sa": 1.909,
-        "over": 1.952,
-        "under": 1.8,
+        "over": 1.909,
+        "under": 1.87,
         "line": -2.5,
         "total": 4.5
       },
-      "moves": [
-        {
-          "key": "sh",
-          "before": 1.769,
-          "after": 1.741,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 1.952,
-          "after": 1.909,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.8,
-          "after": 1.87,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -12588,7 +12094,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -12603,14 +12109,14 @@
           0.04649
         ],
         "consensus": [
-          0.87687,
-          0.07558,
-          0.04755
+          0.87545,
+          0.07526,
+          0.04929
         ],
         "dispersion": [
-          0.00751,
+          0.00271,
           0.00415,
-          0.01103
+          0.00686
         ],
         "best_odds": [
           1.143,
@@ -12654,21 +12160,6 @@
             "margin": 0.49
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.12,
-              10.0,
-              17.0
-            ],
-            "probs": [
-              0.8812,
-              0.0765,
-              0.0423
-            ],
-            "margin": 5.17
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -12698,7 +12189,7 @@
           "total_limit": 1325.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00252,
@@ -12706,9 +12197,9 @@
             0.00131
           ],
           "recent_10m": [
-            0.00156,
-            -0.00091,
-            -0.00065
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.00156,
@@ -12728,7 +12219,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
           "breadth_agree": 1,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.01407,
@@ -12737,16 +12228,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.8789,
-              0.07592,
-              0.04518
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -12963,9 +12444,35 @@
                 15.0
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.87638,
+              0.07713,
+              0.04649
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.13,
+                10.73,
+                17.15
+              ],
+              "polymarket": [
+                1.143,
+                13.333,
+                18.182
+              ],
+              "draftkings": [
+                1.125,
+                10.0,
+                15.0
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_BAR",
@@ -13005,9 +12512,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.2,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -0.8%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.87638,
           0.07713,
@@ -13131,38 +12638,19 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.2,
+        "h": 2.25,
         "sh": 2.15,
         "d": 3.2,
-        "a": 3.05,
+        "a": 3.0,
         "sa": 1.588,
         "over": 1.909,
-        "under": 1.833,
+        "under": 1.8,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.2,
-          "after": 2.25,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 3.05,
-          "after": 3.0,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.833,
-          "after": 1.8,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -13197,7 +12685,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -13212,14 +12700,14 @@
           0.29986
         ],
         "consensus": [
-          0.4135,
-          0.27969,
-          0.3068
+          0.41622,
+          0.27974,
+          0.30404
         ],
         "dispersion": [
-          0.01506,
+          0.00648,
           0.01576,
-          0.01523
+          0.00928
         ],
         "best_odds": [
           2.36,
@@ -13263,21 +12751,6 @@
             "margin": 7.19
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.33,
-              3.3,
-              2.95
-            ],
-            "probs": [
-              0.4054,
-              0.2796,
-              0.3151
-            ],
-            "margin": 7.12
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -13307,7 +12780,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.00215,
@@ -13315,9 +12788,9 @@
             -0.00076
           ],
           "recent_10m": [
-            0.00059,
-            -0.00117,
-            0.00058
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.00059,
@@ -13337,7 +12810,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.06866,
@@ -13346,16 +12819,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.41178,
-              0.28761,
-              0.30062
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -13572,9 +13035,35 @@
                 3.0
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.41393,
+              0.2862,
+              0.29986
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.36,
+                3.38,
+                3.23
+              ],
+              "bet365": [
+                2.25,
+                3.4,
+                3.0
+              ],
+              "draftkings": [
+                2.25,
+                3.2,
+                3.0
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_FIO",
@@ -13614,9 +13103,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.55,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -7.2%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.41393,
           0.2862,
@@ -13740,51 +13229,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 1.645,
-        "sh": 1.588,
-        "d": 4.0,
-        "a": 4.9,
-        "sa": 2.15,
+        "h": 1.625,
+        "sh": 1.571,
+        "d": 4.1,
+        "a": 5.0,
+        "sa": 2.2,
         "over": 1.69,
         "under": 2.15,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 1.645,
-          "after": 1.625,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 4.0,
-          "after": 4.1,
-          "flag": true
-        },
-        {
-          "key": "a",
-          "before": 4.9,
-          "after": 5.0,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.588,
-          "after": 1.571,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 2.15,
-          "after": 2.2,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -13824,7 +13282,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -13839,14 +13297,14 @@
           0.17553
         ],
         "consensus": [
-          0.59979,
-          0.22445,
-          0.17576
+          0.59862,
+          0.22271,
+          0.17867
         ],
         "dispersion": [
           0.00934,
-          0.00949,
-          0.01345
+          0.00486,
+          0.00495
         ],
         "best_odds": [
           1.681,
@@ -13890,21 +13348,6 @@
             "margin": -0.01
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.61,
-              4.0,
-              5.4
-            ],
-            "probs": [
-              0.6033,
-              0.2297,
-              0.167
-            ],
-            "margin": 5.63
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -13934,7 +13377,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.01873,
@@ -13942,9 +13385,9 @@
             -0.01206
           ],
           "recent_10m": [
-            0.01873,
-            -0.00666,
-            -0.01206
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.01873,
@@ -13964,7 +13407,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 2,
-          "breadth_total": 3,
+          "breadth_total": 2,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.01803,
@@ -13973,16 +13416,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 3,
-            "sharp_probs": [
-              0.58556,
-              0.22685,
-              0.18759
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 3,
@@ -14169,9 +13602,35 @@
                 5.0
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.60429,
+              0.22019,
+              0.17553
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.625,
+                4.3,
+                5.35
+              ],
+              "polymarket": [
+                1.681,
+                4.444,
+                5.556
+              ],
+              "draftkings": [
+                1.625,
+                4.1,
+                5.0
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_VALLECANO",
@@ -14211,9 +13670,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.73,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -1.2%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.60429,
           0.22019,
@@ -14337,63 +13796,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.0,
-        "sh": 1.952,
-        "d": 3.0,
-        "a": 3.8,
-        "sa": 1.714,
-        "over": 2.1,
-        "under": 1.69,
+        "h": 1.952,
+        "sh": 1.909,
+        "d": 3.1,
+        "a": 3.9,
+        "sa": 1.769,
+        "over": 2.05,
+        "under": 1.714,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.0,
-          "after": 1.952,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 3.0,
-          "after": 3.1,
-          "flag": true
-        },
-        {
-          "key": "a",
-          "before": 3.8,
-          "after": 3.9,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.952,
-          "after": 1.909,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.714,
-          "after": 1.769,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 2.1,
-          "after": 2.05,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.69,
-          "after": 1.714,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -14439,7 +13855,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -14454,22 +13870,22 @@
           0.21336
         ],
         "consensus": [
-          0.48058,
-          0.28583,
-          0.23358
+          0.48681,
+          0.28575,
+          0.22744
         ],
         "dispersion": [
-          0.02776,
+          0.0075,
           0.02783,
-          0.03866
+          0.02893
         ],
         "best_odds": [
-          2.05,
+          2.0,
           3.4,
           4.48
         ],
         "best_books": [
-          "Unibet",
+          "Pinnacle",
           "Bet365",
           "Pinnacle"
         ],
@@ -14505,21 +13921,6 @@
             "margin": 7.36
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.05,
-              3.2,
-              3.6
-            ],
-            "probs": [
-              0.4619,
-              0.2861,
-              0.252
-            ],
-            "margin": 7.81
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -14549,7 +13950,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.0165,
@@ -14557,9 +13958,9 @@
             -0.00964
           ],
           "recent_10m": [
-            0.0165,
-            -0.00685,
-            -0.00964
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.0165,
@@ -14578,8 +13979,8 @@
           "effective_delta": 0.0132,
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
-          "breadth_agree": 4,
-          "breadth_total": 4,
+          "breadth_agree": 3,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.04416,
@@ -14588,16 +13989,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.47317,
-              0.30382,
-              0.223
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -14814,9 +14205,35 @@
                 3.9
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.48967,
+              0.29697,
+              0.21336
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.0,
+                3.25,
+                4.48
+              ],
+              "bet365": [
+                1.95,
+                3.4,
+                3.75
+              ],
+              "draftkings": [
+                1.952,
+                3.1,
+                3.9
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_TORINO",
@@ -14856,9 +14273,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.15,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -4.4%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.48967,
           0.29697,
@@ -14982,51 +14399,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.15,
-        "sh": 2.1,
-        "d": 3.35,
-        "a": 3.05,
-        "sa": 1.625,
+        "h": 2.2,
+        "sh": 2.15,
+        "d": 3.25,
+        "a": 3.0,
+        "sa": 1.606,
         "over": 1.8,
         "under": 1.952,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.15,
-          "after": 2.2,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 3.35,
-          "after": 3.25,
-          "flag": true
-        },
-        {
-          "key": "a",
-          "before": 3.05,
-          "after": 3.0,
-          "flag": false
-        },
-        {
-          "key": "sh",
-          "before": 2.1,
-          "after": 2.15,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.625,
-          "after": 1.606,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "d",
@@ -15066,7 +14452,7 @@
         }
       ],
       "multibook": {
-        "book_count": 3,
+        "book_count": 2,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -15081,14 +14467,14 @@
           0.30243
         ],
         "consensus": [
-          0.42135,
-          0.27437,
-          0.30428
+          0.42182,
+          0.27633,
+          0.30184
         ],
         "dispersion": [
-          0.0023,
-          0.00618,
-          0.00789
+          0.00176,
+          0.00059,
+          0.00118
         ],
         "best_odds": [
           2.32,
@@ -15115,21 +14501,6 @@
               0.3024
             ],
             "margin": 3.01
-          },
-          {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.25,
-              3.4,
-              3.0
-            ],
-            "probs": [
-              0.4204,
-              0.2704,
-              0.3091
-            ],
-            "margin": 7.19
           },
           {
             "key": "draftkings",
@@ -15161,7 +14532,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.01531,
@@ -15169,9 +14540,9 @@
             0.01157
           ],
           "recent_10m": [
-            -0.01531,
-            0.00375,
-            0.01157
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.01531,
@@ -15191,7 +14562,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 2,
-          "breadth_total": 3,
+          "breadth_total": 2,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.07393,
@@ -15200,16 +14571,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 3,
-            "sharp_probs": [
-              0.43625,
-              0.27288,
-              0.29086
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 3,
@@ -15391,9 +14752,30 @@
                 3.0
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 2,
+            "sharp_probs": [
+              0.42094,
+              0.27663,
+              0.30243
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.32,
+                3.49,
+                3.2
+              ],
+              "draftkings": [
+                2.2,
+                3.25,
+                3.0
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_VENEZIA",
@@ -15433,9 +14815,9 @@
         "best": 2,
         "likely": 0,
         "threshold": 3.43,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -8.1%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.42094,
           0.27663,
@@ -15559,38 +14941,19 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 2.3,
         "sh": 2.15,
         "d": 3.35,
         "a": 3.1,
-        "sa": 1.606,
-        "over": 1.952,
-        "under": 1.8,
+        "sa": 1.588,
+        "over": 2.0,
+        "under": 1.769,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "sa",
-          "before": 1.606,
-          "after": 1.588,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 1.952,
-          "after": 2.0,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.8,
-          "after": 1.769,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -15631,7 +14994,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -15646,9 +15009,9 @@
           0.30739
         ],
         "consensus": [
-          0.41646,
-          0.2771,
-          0.30643
+          0.41611,
+          0.27709,
+          0.3068
         ],
         "dispersion": [
           0.00857,
@@ -15697,21 +15060,6 @@
             "margin": 7.19
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.3,
-              3.4,
-              3.1
-            ],
-            "probs": [
-              0.4175,
-              0.2771,
-              0.3053
-            ],
-            "margin": 5.15
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -15741,7 +15089,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 9,
+          "samples": 10,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00183,
@@ -15749,9 +15097,9 @@
             0.00177
           ],
           "recent_10m": [
-            -0.00183,
-            5e-05,
-            0.00177
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00183,
@@ -15770,8 +15118,8 @@
           "effective_delta": 0.00142,
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
-          "breadth_agree": 2,
-          "breadth_total": 4,
+          "breadth_agree": 1,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.05279,
@@ -15780,37 +15128,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:33:03+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.41366,
-              0.28073,
-              0.30562
-            ],
-            "odds_map": {
-              "pinnacle": [
-                2.35,
-                3.42,
-                3.15
-              ],
-              "bet365": [
-                2.2,
-                3.4,
-                3.1
-              ],
-              "unibet": [
-                2.2,
-                3.5,
-                3.4
-              ],
-              "draftkings": [
-                2.3,
-                3.35,
-                3.1
-              ]
-            }
-          },
           {
             "t": "2026-12-14T07:40:19+00:00",
             "book_count": 4,
@@ -16022,9 +15339,35 @@
                 3.1
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.41183,
+              0.28078,
+              0.30739
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.37,
+                3.44,
+                3.15
+              ],
+              "bet365": [
+                2.25,
+                3.4,
+                3.0
+              ],
+              "draftkings": [
+                2.3,
+                3.35,
+                3.1
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_SUN",
@@ -16064,9 +15407,9 @@
         "best": 2,
         "likely": 0,
         "threshold": 3.41,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -4.5%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.41183,
           0.28078,
@@ -16190,7 +15533,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.323,
         "sh": 1.833,
@@ -16198,18 +15541,11 @@
         "a": 8.5,
         "sa": 1.833,
         "over": 2.35,
-        "under": 1.571,
+        "under": 1.588,
         "line": -1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "under",
-          "before": 1.571,
-          "after": 1.588,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -16256,7 +15592,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -16271,13 +15607,13 @@
           0.09639
         ],
         "consensus": [
-          0.74312,
-          0.16102,
-          0.09586
+          0.74283,
+          0.16147,
+          0.0957
         ],
         "dispersion": [
           0.00496,
-          0.00471,
+          0.0045,
           0.00947
         ],
         "best_odds": [
@@ -16322,21 +15658,6 @@
             "margin": 8.69
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.32,
-              5.6,
-              9.0
-            ],
-            "probs": [
-              0.744,
-              0.1597,
-              0.0963
-            ],
-            "margin": 4.73
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -16366,7 +15687,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 9,
+          "samples": 10,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00106,
@@ -16374,9 +15695,9 @@
             0.0003
           ],
           "recent_10m": [
-            -0.00106,
-            0.00076,
-            0.0003
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00106,
@@ -16396,7 +15717,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.01647,
@@ -16405,37 +15726,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:33:03+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.74447,
-              0.15944,
-              0.09609
-            ],
-            "odds_map": {
-              "pinnacle": [
-                1.322,
-                5.68,
-                9.17
-              ],
-              "bet365": [
-                1.3,
-                5.0,
-                8.5
-              ],
-              "unibet": [
-                1.34,
-                5.3,
-                8.5
-              ],
-              "draftkings": [
-                1.323,
-                5.5,
-                8.5
-              ]
-            }
-          },
           {
             "t": "2026-12-14T07:40:19+00:00",
             "book_count": 4,
@@ -16647,9 +15937,35 @@
                 8.5
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.74341,
+              0.1602,
+              0.09639
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.327,
+                5.74,
+                9.32
+              ],
+              "bet365": [
+                1.3,
+                5.0,
+                8.5
+              ],
+              "draftkings": [
+                1.323,
+                5.5,
+                8.5
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_BHA",
@@ -16689,9 +16005,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.41,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -1.0%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.74341,
           0.1602,
@@ -16815,32 +16131,19 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 2.15,
         "sh": 2.0,
-        "d": 3.3,
+        "d": 3.35,
         "a": 3.45,
-        "sa": 1.69,
+        "sa": 1.667,
         "over": 2.05,
         "under": 1.741,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "d",
-          "before": 3.3,
-          "after": 3.35,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.69,
-          "after": 1.667,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -16881,7 +16184,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -16896,9 +16199,9 @@
           0.26686
         ],
         "consensus": [
-          0.45503,
-          0.28137,
-          0.26359
+          0.45716,
+          0.28117,
+          0.26167
         ],
         "dispersion": [
           0.02848,
@@ -16947,21 +16250,6 @@
             "margin": 7.33
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.15,
-              3.35,
-              3.5
-            ],
-            "probs": [
-              0.4487,
-              0.282,
-              0.2694
-            ],
-            "margin": 4.93
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -16991,7 +16279,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 9,
+          "samples": 10,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -6e-05,
@@ -16999,9 +16287,9 @@
             -0.00027
           ],
           "recent_10m": [
-            -6e-05,
-            0.00032,
-            -0.00027
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -6e-05,
@@ -17020,8 +16308,8 @@
           "effective_delta": 0.00026,
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
-          "breadth_agree": 1,
-          "breadth_total": 4,
+          "breadth_agree": 0,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.03585,
@@ -17030,37 +16318,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:33:03+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.4485,
-              0.28438,
-              0.26713
-            ],
-            "odds_map": {
-              "pinnacle": [
-                2.17,
-                3.37,
-                3.58
-              ],
-              "bet365": [
-                2.0,
-                3.3,
-                3.7
-              ],
-              "unibet": [
-                2.02,
-                3.45,
-                3.75
-              ],
-              "draftkings": [
-                2.1,
-                3.35,
-                3.55
-              ]
-            }
-          },
           {
             "t": "2026-12-14T07:40:19+00:00",
             "book_count": 4,
@@ -17272,9 +16529,35 @@
                 3.45
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.44844,
+              0.2847,
+              0.26686
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.18,
+                3.39,
+                3.61
+              ],
+              "bet365": [
+                2.0,
+                3.3,
+                3.7
+              ],
+              "draftkings": [
+                2.15,
+                3.35,
+                3.45
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_NFO",
@@ -17314,9 +16597,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.36,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -4.0%，低于 5%；两模型未同时给出正值；市场概率逆向超过 2 个百分点",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.44844,
           0.2847,
@@ -17440,51 +16723,20 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.952,
-        "sh": 1.909,
-        "d": 3.65,
-        "a": 3.25,
+        "sh": 1.87,
+        "d": 3.6,
+        "a": 3.35,
         "sa": 1.769,
-        "over": 2.2,
-        "under": 1.625,
+        "over": 2.15,
+        "under": 1.645,
         "line": -0.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "d",
-          "before": 3.65,
-          "after": 3.6,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 3.25,
-          "after": 3.35,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.909,
-          "after": 1.87,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 2.2,
-          "after": 2.15,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.625,
-          "after": 1.645,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -17524,7 +16776,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -17539,9 +16791,9 @@
           0.26485
         ],
         "consensus": [
-          0.47669,
-          0.24109,
-          0.28223
+          0.47726,
+          0.24199,
+          0.28074
         ],
         "dispersion": [
           0.02045,
@@ -17590,21 +16842,6 @@
             "margin": 7.11
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.0,
-              3.8,
-              3.2
-            ],
-            "probs": [
-              0.475,
-              0.2384,
-              0.2867
-            ],
-            "margin": 7.57
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -17634,7 +16871,7 @@
           "total_limit": 1000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00069,
@@ -17642,9 +16879,9 @@
             0.00028
           ],
           "recent_10m": [
-            -0.00069,
-            0.00041,
-            0.00028
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00069,
@@ -17664,7 +16901,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
           "breadth_agree": 1,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.05418,
@@ -17673,16 +16910,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.48523,
-              0.2502,
-              0.26457
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -17899,9 +17126,35 @@
                 3.35
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.48454,
+              0.25061,
+              0.26485
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.02,
+                3.83,
+                3.63
+              ],
+              "bet365": [
+                2.05,
+                4.0,
+                3.0
+              ],
+              "draftkings": [
+                1.952,
+                3.6,
+                3.35
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "D1_SCF",
@@ -17941,9 +17194,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.17,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -5.3%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.48454,
           0.25061,
@@ -18067,45 +17320,20 @@
         "line": 0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 4.1,
+        "h": 3.95,
         "sh": 1.833,
-        "d": 3.5,
+        "d": 3.6,
         "a": 1.909,
         "sa": 1.833,
-        "over": 1.909,
-        "under": 1.833,
+        "over": 1.952,
+        "under": 1.8,
         "line": 0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 4.1,
-          "after": 3.95,
-          "flag": true
-        },
-        {
-          "key": "d",
-          "before": 3.5,
-          "after": 3.6,
-          "flag": true
-        },
-        {
-          "key": "over",
-          "before": 1.909,
-          "after": 1.952,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.833,
-          "after": 1.8,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -18145,7 +17373,7 @@
         }
       ],
       "multibook": {
-        "book_count": 3,
+        "book_count": 2,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -18160,24 +17388,24 @@
           0.5086
         ],
         "consensus": [
-          0.23143,
-          0.26504,
-          0.50353
+          0.23019,
+          0.2626,
+          0.50721
         ],
         "dispersion": [
           0.00966,
-          0.01075,
-          0.01243
+          0.00687,
+          0.00279
         ],
         "best_odds": [
           4.24,
           3.61,
-          1.94
+          1.926
         ],
         "best_books": [
           "Pinnacle",
           "Pinnacle",
-          "Unibet"
+          "Pinnacle"
         ],
         "books": [
           {
@@ -18194,21 +17422,6 @@
               0.5086
             ],
             "margin": 3.21
-          },
-          {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              3.95,
-              3.45,
-              1.94
-            ],
-            "probs": [
-              0.2339,
-              0.2699,
-              0.4962
-            ],
-            "margin": 5.85
           },
           {
             "key": "draftkings",
@@ -18240,7 +17453,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00082,
@@ -18248,9 +17461,9 @@
             -0.00047
           ],
           "recent_10m": [
-            -0.00082,
-            0.00128,
-            -0.00047
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00082,
@@ -18270,7 +17483,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 3,
+          "breadth_total": 2,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.10983,
@@ -18279,16 +17492,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 3,
-            "sharp_probs": [
-              0.22618,
-              0.26475,
-              0.50907
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 3,
@@ -18470,9 +17673,30 @@
                 1.909
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 2,
+            "sharp_probs": [
+              0.22536,
+              0.26603,
+              0.5086
+            ],
+            "odds_map": {
+              "pinnacle": [
+                4.24,
+                3.61,
+                1.926
+              ],
+              "draftkings": [
+                3.95,
+                3.6,
+                1.909
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_CEL",
@@ -18512,9 +17736,9 @@
         "best": 2,
         "likely": 2,
         "threshold": 2.03,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -1.2%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.22536,
           0.26603,
@@ -18638,7 +17862,7 @@
         "line": -1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.357,
         "sh": 1.87,
@@ -18646,18 +17870,11 @@
         "a": 7.5,
         "sa": 1.769,
         "over": 2.15,
-        "under": 1.667,
+        "under": 1.69,
         "line": -1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "under",
-          "before": 1.667,
-          "after": 1.69,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -18698,7 +17915,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -18713,13 +17930,13 @@
           0.11206
         ],
         "consensus": [
-          0.72451,
-          0.16864,
-          0.10685
+          0.72235,
+          0.17114,
+          0.10651
         ],
         "dispersion": [
-          0.01165,
-          0.01736,
+          0.00839,
+          0.01148,
           0.01987
         ],
         "best_odds": [
@@ -18764,21 +17981,6 @@
             "margin": 7.84
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.34,
-              5.5,
-              8.0
-            ],
-            "probs": [
-              0.731,
-              0.1611,
-              0.1079
-            ],
-            "margin": 5.31
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -18808,7 +18010,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 9,
+          "samples": 10,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00091,
@@ -18816,9 +18018,9 @@
             0.00017
           ],
           "recent_10m": [
-            -0.00091,
-            0.00074,
-            0.00017
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00091,
@@ -18838,7 +18040,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.02288,
@@ -18847,37 +18049,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:33:03+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.72097,
-              0.16714,
-              0.11189
-            ],
-            "odds_map": {
-              "pinnacle": [
-                1.364,
-                5.46,
-                7.99
-              ],
-              "bet365": [
-                1.38,
-                4.5,
-                8.0
-              ],
-              "unibet": [
-                1.4,
-                5.3,
-                7.5
-              ],
-              "draftkings": [
-                1.357,
-                5.25,
-                7.5
-              ]
-            }
-          },
           {
             "t": "2026-12-14T07:40:19+00:00",
             "book_count": 4,
@@ -19089,9 +18260,35 @@
                 7.5
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.72006,
+              0.16788,
+              0.11206
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.369,
+                5.51,
+                8.11
+              ],
+              "bet365": [
+                1.333,
+                4.75,
+                8.5
+              ],
+              "draftkings": [
+                1.357,
+                5.25,
+                7.5
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_ARS",
@@ -19131,9 +18328,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.46,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -1.9%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.72006,
           0.16788,
@@ -19257,38 +18454,19 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 3.55,
+        "h": 3.6,
         "sh": 1.952,
         "d": 4.1,
-        "a": 1.769,
+        "a": 1.741,
         "sa": 1.714,
-        "over": 2.15,
+        "over": 2.1,
         "under": 1.667,
         "line": 0.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 3.55,
-          "after": 3.6,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 1.769,
-          "after": 1.741,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 2.15,
-          "after": 2.1,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -19329,7 +18507,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -19345,13 +18523,13 @@
         ],
         "consensus": [
           0.241,
-          0.2186,
-          0.5404
+          0.21551,
+          0.54349
         ],
         "dispersion": [
           0.01416,
-          0.01896,
-          0.01364
+          0.01673,
+          0.00257
         ],
         "best_odds": [
           3.88,
@@ -19395,21 +18573,6 @@
             "margin": 9.1
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              3.75,
-              3.95,
-              1.8
-            ],
-            "probs": [
-              0.241,
-              0.2279,
-              0.5311
-            ],
-            "margin": 7.54
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -19439,7 +18602,7 @@
           "total_limit": 1000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00705,
@@ -19447,9 +18610,9 @@
             0.00972
           ],
           "recent_10m": [
-            -0.01425,
-            -0.00416,
-            0.01841
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.01425,
@@ -19468,8 +18631,8 @@
           "effective_delta": 0.00778,
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
-          "breadth_agree": 3,
-          "breadth_total": 4,
+          "breadth_agree": 2,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.11325,
@@ -19478,16 +18641,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.25337,
-              0.21161,
-              0.53503
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -19704,9 +18857,35 @@
                 1.741
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.24632,
+              0.20893,
+              0.54475
+            ],
+            "odds_map": {
+              "pinnacle": [
+                3.88,
+                4.55,
+                1.8
+              ],
+              "bet365": [
+                3.8,
+                3.9,
+                1.75
+              ],
+              "draftkings": [
+                3.6,
+                4.1,
+                1.741
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "D1_UNION_BERLIN",
@@ -19746,9 +18925,9 @@
         "best": 2,
         "likely": 2,
         "threshold": 1.9,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -3.5%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.24632,
           0.20893,
@@ -19872,50 +19051,19 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 2.15,
-        "sh": 2.05,
-        "d": 3.15,
+        "sh": 2.1,
+        "d": 3.1,
         "a": 3.25,
-        "sa": 1.645,
-        "over": 2.2,
-        "under": 1.625,
+        "sa": 1.625,
+        "over": 2.25,
+        "under": 1.606,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "d",
-          "before": 3.15,
-          "after": 3.1,
-          "flag": false
-        },
-        {
-          "key": "sh",
-          "before": 2.05,
-          "after": 2.1,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.645,
-          "after": 1.625,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 2.2,
-          "after": 2.25,
-          "flag": false
-        },
-        {
-          "key": "under",
-          "before": 1.625,
-          "after": 1.606,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -19962,7 +19110,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -19977,13 +19125,13 @@
           0.27574
         ],
         "consensus": [
-          0.43508,
-          0.29169,
-          0.27323
+          0.43501,
+          0.29097,
+          0.27402
         ],
         "dispersion": [
           0.01082,
-          0.00543,
+          0.00542,
           0.00565
         ],
         "best_odds": [
@@ -20028,21 +19176,6 @@
             "margin": 7.17
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.18,
-              3.15,
-              3.4
-            ],
-            "probs": [
-              0.4353,
-              0.2939,
-              0.2709
-            ],
-            "margin": 7.03
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -20072,7 +19205,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00145,
@@ -20080,9 +19213,9 @@
             0.00081
           ],
           "recent_10m": [
-            -0.00145,
-            0.00063,
-            0.00081
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00145,
@@ -20102,7 +19235,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.07464,
@@ -20111,16 +19244,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.43185,
-              0.29323,
-              0.27493
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -20337,9 +19460,35 @@
                 3.25
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.4304,
+              0.29386,
+              0.27574
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.27,
+                3.29,
+                3.5
+              ],
+              "bet365": [
+                2.15,
+                3.2,
+                3.4
+              ],
+              "draftkings": [
+                2.15,
+                3.1,
+                3.25
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_GENOA",
@@ -20379,9 +19528,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.44,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -7.2%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.4304,
           0.29386,
@@ -20505,51 +19654,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.3,
-        "sh": 2.2,
-        "d": 3.35,
-        "a": 3.05,
-        "sa": 1.571,
+        "h": 2.4,
+        "sh": 2.25,
+        "d": 3.2,
+        "a": 3.0,
+        "sa": 1.541,
         "over": 2.15,
         "under": 1.667,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.3,
-          "after": 2.4,
-          "flag": true
-        },
-        {
-          "key": "d",
-          "before": 3.35,
-          "after": 3.2,
-          "flag": true
-        },
-        {
-          "key": "a",
-          "before": 3.05,
-          "after": 3.0,
-          "flag": false
-        },
-        {
-          "key": "sh",
-          "before": 2.2,
-          "after": 2.25,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 1.571,
-          "after": 1.541,
-          "flag": false
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -20595,7 +19713,7 @@
         }
       ],
       "multibook": {
-        "book_count": 3,
+        "book_count": 2,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -20610,14 +19728,14 @@
           0.30378
         ],
         "consensus": [
-          0.39639,
-          0.29736,
-          0.30625
+          0.39458,
+          0.29731,
+          0.30812
         ],
         "dispersion": [
-          0.00659,
+          0.00231,
           0.01099,
-          0.00992
+          0.00868
         ],
         "best_odds": [
           2.48,
@@ -20644,21 +19762,6 @@
               0.3038
             ],
             "margin": 2.92
-          },
-          {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.38,
-              3.15,
-              3.1
-            ],
-            "probs": [
-              0.4,
-              0.2975,
-              0.3025
-            ],
-            "margin": 6.02
           },
           {
             "key": "draftkings",
@@ -20690,7 +19793,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00431,
@@ -20698,9 +19801,9 @@
             -0.00369
           ],
           "recent_10m": [
-            -0.00431,
-            0.008,
-            -0.00369
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00431,
@@ -20719,8 +19822,8 @@
           "effective_delta": 0.0064,
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
-          "breadth_agree": 3,
-          "breadth_total": 3,
+          "breadth_agree": 2,
+          "breadth_total": 2,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.05579,
@@ -20729,16 +19832,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 3,
-            "sharp_probs": [
-              0.39773,
-              0.2948,
-              0.30747
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 3,
@@ -20920,9 +20013,30 @@
                 3.0
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 2,
+            "sharp_probs": [
+              0.39342,
+              0.3028,
+              0.30378
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.48,
+                3.2,
+                3.19
+              ],
+              "draftkings": [
+                2.4,
+                3.2,
+                3.0
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_GETAFE",
@@ -20962,9 +20076,9 @@
         "best": 1,
         "likely": 0,
         "threshold": 3.47,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -3.1%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.39342,
           0.3028,
@@ -21088,27 +20202,20 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 1.769,
         "sh": 1.69,
         "d": 3.65,
-        "a": 4.6,
+        "a": 4.5,
         "sa": 2.0,
         "over": 1.87,
         "under": 1.87,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "a",
-          "before": 4.6,
-          "after": 4.5,
-          "flag": true
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "h",
@@ -21148,7 +20255,7 @@
         }
       ],
       "multibook": {
-        "book_count": 3,
+        "book_count": 2,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -21163,14 +20270,14 @@
           0.19473
         ],
         "consensus": [
-          0.54424,
-          0.25536,
-          0.2004
+          0.54597,
+          0.2556,
+          0.19843
         ],
         "dispersion": [
-          0.0058,
+          0.00126,
           0.00615,
-          0.0096
+          0.00741
         ],
         "best_odds": [
           1.794,
@@ -21197,21 +20304,6 @@
               0.1947
             ],
             "margin": 3.3
-          },
-          {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.79,
-              3.65,
-              4.5
-            ],
-            "probs": [
-              0.5408,
-              0.2549,
-              0.2043
-            ],
-            "margin": 5.49
           },
           {
             "key": "draftkings",
@@ -21243,7 +20335,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00045,
@@ -21251,9 +20343,9 @@
             4e-05
           ],
           "recent_10m": [
-            -0.00045,
-            0.00041,
-            4e-05
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00045,
@@ -21273,7 +20365,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 3,
+          "breadth_total": 2,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.03306,
@@ -21282,16 +20374,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 3,
-            "sharp_probs": [
-              0.54705,
-              0.25826,
-              0.19469
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 3,
@@ -21473,9 +20555,30 @@
                 4.5
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 2,
+            "sharp_probs": [
+              0.5466,
+              0.25867,
+              0.19473
+            ],
+            "odds_map": {
+              "pinnacle": [
+                1.794,
+                3.7,
+                4.87
+              ],
+              "draftkings": [
+                1.769,
+                3.65,
+                4.5
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_ALAVES",
@@ -21515,9 +20618,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 1.92,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -3.0%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.5466,
           0.25867,
@@ -21641,50 +20744,19 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.05,
-        "sh": 2.0,
-        "d": 3.65,
-        "a": 2.95,
+        "h": 2.1,
+        "sh": 2.05,
+        "d": 3.6,
+        "a": 3.0,
         "sa": 1.667,
-        "over": 1.588,
+        "over": 1.571,
         "under": 2.3,
         "line": -0.5,
         "total": 2.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.05,
-          "after": 2.1,
-          "flag": false
-        },
-        {
-          "key": "d",
-          "before": 3.65,
-          "after": 3.6,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 2.95,
-          "after": 3.0,
-          "flag": false
-        },
-        {
-          "key": "sh",
-          "before": 2.0,
-          "after": 2.05,
-          "flag": false
-        },
-        {
-          "key": "over",
-          "before": 1.588,
-          "after": 1.571,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -21725,7 +20797,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -21740,14 +20812,14 @@
           0.31317
         ],
         "consensus": [
-          0.4427,
-          0.2495,
-          0.3078
+          0.44488,
+          0.24936,
+          0.30576
         ],
         "dispersion": [
-          0.01098,
+          0.00388,
           0.01369,
-          0.01348
+          0.01273
         ],
         "best_odds": [
           2.2,
@@ -21791,21 +20863,6 @@
             "margin": 6.55
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.17,
-              3.65,
-              2.95
-            ],
-            "probs": [
-              0.4362,
-              0.2499,
-              0.3139
-            ],
-            "margin": 7.38
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -21835,7 +20892,7 @@
           "total_limit": 1000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             -0.00869,
@@ -21843,9 +20900,9 @@
             0.0081
           ],
           "recent_10m": [
-            -0.00039,
-            -0.00028,
-            0.00067
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             -0.00039,
@@ -21865,7 +20922,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 2000.0,
           "breadth_agree": 1,
-          "breadth_total": 4,
+          "breadth_total": 3,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.06712,
@@ -21874,16 +20931,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.45292,
-              0.24201,
-              0.30507
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -22100,9 +21147,35 @@
                 3.0
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.44423,
+              0.24261,
+              0.31317
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.2,
+                3.96,
+                3.09
+              ],
+              "bet365": [
+                2.15,
+                3.6,
+                3.1
+              ],
+              "draftkings": [
+                2.1,
+                3.6,
+                3.0
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "D1_SCHALKE_04",
@@ -22142,9 +21215,9 @@
         "best": 2,
         "likely": 0,
         "threshold": 3.32,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -4.9%，低于 5%；两模型未同时给出正值；市场概率逆向超过 2 个百分点",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.44423,
           0.24261,
@@ -22268,51 +21341,20 @@
         "line": 0.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
-        "h": 2.85,
-        "sh": 1.625,
-        "d": 3.6,
-        "a": 2.15,
-        "sa": 2.1,
+        "h": 2.7,
+        "sh": 1.571,
+        "d": 3.65,
+        "a": 2.25,
+        "sa": 2.2,
         "over": 2.15,
         "under": 1.667,
         "line": 0.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "h",
-          "before": 2.85,
-          "after": 2.7,
-          "flag": true
-        },
-        {
-          "key": "d",
-          "before": 3.6,
-          "after": 3.65,
-          "flag": false
-        },
-        {
-          "key": "a",
-          "before": 2.15,
-          "after": 2.25,
-          "flag": true
-        },
-        {
-          "key": "sh",
-          "before": 1.625,
-          "after": 1.571,
-          "flag": false
-        },
-        {
-          "key": "sa",
-          "before": 2.1,
-          "after": 2.2,
-          "flag": true
-        }
-      ],
-      "alert": true,
+      "moves": [],
+      "alert": false,
       "vs_open": [
         {
           "key": "d",
@@ -22352,7 +21394,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -22367,14 +21409,14 @@
           0.41164
         ],
         "consensus": [
-          0.34073,
-          0.24314,
-          0.41612
+          0.3367,
+          0.2453,
+          0.418
         ],
         "dispersion": [
-          0.0322,
-          0.01498,
-          0.01723
+          0.02871,
+          0.01261,
+          0.01609
         ],
         "best_odds": [
           2.875,
@@ -22418,21 +21460,6 @@
             "margin": 8.01
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.65,
-              3.85,
-              2.3
-            ],
-            "probs": [
-              0.3528,
-              0.2367,
-              0.4105
-            ],
-            "margin": 7.19
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -22462,7 +21489,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.02497,
@@ -22470,9 +21497,9 @@
             -0.01863
           ],
           "recent_10m": [
-            0.02497,
-            -0.00633,
-            -0.01863
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.02497,
@@ -22491,8 +21518,8 @@
           "effective_delta": 0.01998,
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
-          "breadth_agree": 3,
-          "breadth_total": 4,
+          "breadth_agree": 2,
+          "breadth_total": 3,
           "tag": "温和走强",
           "dk_ev_vs_sharp": [
             -0.05681,
@@ -22501,16 +21528,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 4,
-            "sharp_probs": [
-              0.32436,
-              0.24537,
-              0.43027
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 4,
@@ -22727,9 +21744,35 @@
                 2.25
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.34933,
+              0.23904,
+              0.41164
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.78,
+                4.02,
+                2.37
+              ],
+              "bet365": [
+                2.875,
+                3.6,
+                2.2
+              ],
+              "draftkings": [
+                2.7,
+                3.65,
+                2.25
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "I1_ATA",
@@ -22769,9 +21812,9 @@
         "best": 2,
         "likely": 2,
         "threshold": 2.53,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -6.3%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.34933,
           0.23904,
@@ -22900,26 +21943,19 @@
         "line": 1.5,
         "total": 3.5
       },
-      "last": "2026-12-14T11:59:27+00:00",
+      "last": "2026-12-15T00:48:18+00:00",
       "prior": {
         "h": 9.0,
         "sh": 2.0,
         "d": 6.0,
-        "a": 1.278,
+        "a": 1.286,
         "sa": 1.69,
         "over": 1.909,
         "under": 1.87,
         "line": 1.5,
         "total": 3.5
       },
-      "moves": [
-        {
-          "key": "a",
-          "before": 1.278,
-          "after": 1.286,
-          "flag": false
-        }
-      ],
+      "moves": [],
       "alert": false,
       "vs_open": [
         {
@@ -22960,7 +21996,7 @@
         }
       ],
       "multibook": {
-        "book_count": 3,
+        "book_count": 2,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -22975,24 +22011,24 @@
           0.7642
         ],
         "consensus": [
-          0.0928,
-          0.14752,
-          0.75968
+          0.0929,
+          0.1439,
+          0.7632
         ],
         "dispersion": [
           0.00077,
-          0.01149,
-          0.01155
+          0.00124,
+          0.00201
         ],
         "best_odds": [
           9.46,
           6.26,
-          1.3
+          1.289
         ],
         "best_books": [
           "Pinnacle",
           "Pinnacle",
-          "Unibet"
+          "Pinnacle"
         ],
         "books": [
           {
@@ -23009,21 +22045,6 @@
               0.7642
             ],
             "margin": 4.12
-          },
-          {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              9.0,
-              5.6,
-              1.3
-            ],
-            "probs": [
-              0.0926,
-              0.1548,
-              0.7527
-            ],
-            "margin": 5.89
           },
           {
             "key": "draftkings",
@@ -23055,7 +22076,7 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 8,
+          "samples": 9,
           "first_at": "2026-12-14T07:10:18+00:00",
           "since_first": [
             0.00037,
@@ -23063,9 +22084,9 @@
             -0.00136
           ],
           "recent_10m": [
-            0.00037,
-            0.00099,
-            -0.00136
+            0.0,
+            0.0,
+            0.0
           ],
           "recent_30m": [
             0.00037,
@@ -23085,7 +22106,7 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 3,
+          "breadth_total": 2,
           "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.16732,
@@ -23094,16 +22115,6 @@
           ]
         },
         "recent_ticks": [
-          {
-            "t": "2026-12-14T07:10:18+00:00",
-            "book_count": 3,
-            "sharp_probs": [
-              0.09215,
-              0.14229,
-              0.76556
-            ],
-            "odds_map": {}
-          },
           {
             "t": "2026-12-14T07:33:03+00:00",
             "book_count": 3,
@@ -23285,9 +22296,30 @@
                 1.286
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 2,
+            "sharp_probs": [
+              0.09252,
+              0.14328,
+              0.7642
+            ],
+            "odds_map": {
+              "pinnacle": [
+                9.46,
+                6.26,
+                1.289
+              ],
+              "draftkings": [
+                9.0,
+                6.0,
+                1.286
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_LA_CORUNA",
@@ -23327,9 +22359,9 @@
         "best": 2,
         "likely": 2,
         "threshold": 1.36,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -0.5%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.09252,
           0.14328,
@@ -23458,8 +22490,18 @@
         "line": -0.5,
         "total": 3.5
       },
-      "last": null,
-      "prior": {},
+      "last": "2026-12-15T00:48:18+00:00",
+      "prior": {
+        "h": 1.952,
+        "sh": 1.833,
+        "d": 3.85,
+        "a": 3.45,
+        "sa": 1.8,
+        "over": 2.35,
+        "under": 1.571,
+        "line": -0.5,
+        "total": 3.5
+      },
       "moves": [],
       "alert": false,
       "vs_open": [
@@ -23495,7 +22537,7 @@
         }
       ],
       "multibook": {
-        "book_count": 4,
+        "book_count": 3,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -23510,13 +22552,13 @@
           0.26829
         ],
         "consensus": [
-          0.49209,
-          0.24171,
-          0.26619
+          0.49372,
+          0.24052,
+          0.26576
         ],
         "dispersion": [
-          0.01445,
-          0.00714,
+          0.01404,
+          0.00593,
           0.00865
         ],
         "best_odds": [
@@ -23561,21 +22603,6 @@
             "margin": 7.52
           },
           {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              1.98,
-              3.8,
-              3.5
-            ],
-            "probs": [
-              0.4872,
-              0.2453,
-              0.2675
-            ],
-            "margin": 5.39
-          },
-          {
             "key": "draftkings",
             "name": "DraftKings",
             "odds": [
@@ -23605,7 +22632,8 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 1,
+          "samples": 2,
+          "first_at": "2026-12-15T00:48:18+00:00",
           "since_first": [
             0.0,
             0.0,
@@ -23634,8 +22662,8 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 4,
-          "tag": "首次建档",
+          "breadth_total": 3,
+          "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.04817,
             -0.06025,
@@ -23673,9 +22701,35 @@
                 3.45
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 3,
+            "sharp_probs": [
+              0.48762,
+              0.24409,
+              0.26829
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.0,
+                3.9,
+                3.56
+              ],
+              "bet365": [
+                1.9,
+                3.8,
+                3.5
+              ],
+              "draftkings": [
+                1.952,
+                3.85,
+                3.45
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "E0_CHE",
@@ -23715,9 +22769,9 @@
         "best": 1,
         "likely": 0,
         "threshold": 4.26,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -5.1%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.48762,
           0.24409,
@@ -23841,8 +22895,18 @@
         "line": -0.5,
         "total": 2.5
       },
-      "last": null,
-      "prior": {},
+      "last": "2026-12-15T00:48:18+00:00",
+      "prior": {
+        "h": 2.05,
+        "sh": 1.952,
+        "d": 3.6,
+        "a": 3.4,
+        "sa": 1.714,
+        "over": 1.69,
+        "under": 2.1,
+        "line": -0.5,
+        "total": 2.5
+      },
       "moves": [],
       "alert": false,
       "vs_open": [
@@ -23872,7 +22936,7 @@
         }
       ],
       "multibook": {
-        "book_count": 3,
+        "book_count": 2,
         "has_sharp": true,
         "sharp_key": "pinnacle",
         "sharp_source": "Pinnacle",
@@ -23887,22 +22951,22 @@
           0.27029
         ],
         "consensus": [
-          0.47106,
-          0.25424,
-          0.2747
+          0.47429,
+          0.25355,
+          0.27216
         ],
         "dispersion": [
-          0.01596,
+          0.01259,
           0.00883,
-          0.00949
+          0.00376
         ],
         "best_odds": [
-          2.07,
+          2.05,
           3.83,
           3.54
         ],
         "best_books": [
-          "Unibet",
+          "DraftKings",
           "Pinnacle",
           "Pinnacle"
         ],
@@ -23921,21 +22985,6 @@
               0.2703
             ],
             "margin": 3.62
-          },
-          {
-            "key": "unibet",
-            "name": "Unibet",
-            "odds": [
-              2.07,
-              3.65,
-              3.35
-            ],
-            "probs": [
-              0.4646,
-              0.2556,
-              0.2798
-            ],
-            "margin": 5.56
           },
           {
             "key": "draftkings",
@@ -23967,7 +23016,8 @@
           "total_limit": 2000.0
         },
         "trend": {
-          "samples": 1,
+          "samples": 2,
+          "first_at": "2026-12-15T00:48:18+00:00",
           "since_first": [
             0.0,
             0.0,
@@ -23996,8 +23046,8 @@
           "liquidity_tier": "中盘",
           "limit_usd": 3000.0,
           "breadth_agree": 0,
-          "breadth_total": 3,
-          "tag": "首次建档",
+          "breadth_total": 2,
+          "tag": "平稳",
           "dk_ev_vs_sharp": [
             -0.01481,
             -0.10313,
@@ -24030,9 +23080,30 @@
                 3.4
               ]
             }
+          },
+          {
+            "t": "2026-12-15T00:52:21+00:00",
+            "book_count": 2,
+            "sharp_probs": [
+              0.48058,
+              0.24913,
+              0.27029
+            ],
+            "odds_map": {
+              "pinnacle": [
+                2.03,
+                3.83,
+                3.54
+              ],
+              "draftkings": [
+                2.05,
+                3.6,
+                3.4
+              ]
+            }
           }
         ],
-        "fetched_at": "2026-12-15T00:48:18+00:00"
+        "fetched_at": "2026-12-15T00:52:21+00:00"
       },
       "teams": [
         "SP1_ATH",
@@ -24072,9 +23143,9 @@
         "best": 0,
         "likely": 0,
         "threshold": 2.18,
-        "reason": "等待连续两次有效采集",
+        "reason": "最高 EV -1.2%，低于 5%；两模型未同时给出正值",
         "pick": null,
-        "status": "观望",
+        "status": "放弃",
         "market": [
           0.48058,
           0.24913,
@@ -24169,21 +23240,25 @@
     "sources": [
       "Pinnacle",
       "Polymarket交易所",
-      "Unibet",
       "Bet365",
       "DraftKings"
     ],
     "source_hits": {
       "pinnacle": 78,
       "polymarket": 20,
-      "unibet": 69,
+      "unibet": 0,
       "bet365": 28
     },
     "fetched_api_leagues": 0,
     "matched_multi": 39,
     "sharp_matches": 39,
     "quota": {},
-    "errors": []
+    "errors": [
+      "unibet:eng.1:HTTPError",
+      "unibet:esp.1:HTTPError",
+      "unibet:ger.1:HTTPError",
+      "unibet:ita.1:HTTPError"
+    ]
   },
   "performance": {
     "scored": 4,
