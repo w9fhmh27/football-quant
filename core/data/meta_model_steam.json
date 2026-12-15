@@ -124,47 +124,56 @@
   ],
   "metadata": {
     "trained_samples": 8354,
+    "trained_through": "2026-12-07",
     "oos_eval": {
-      "eval_matches": 5354,
+      "eval_matches": 1336,
       "l2_lambda": 1.0,
       "metrics": {
         "dc": {
-          "brier_score": 0.58823,
-          "log_loss": 0.98843,
-          "draw_brier": 0.18675,
-          "accuracy_pct": 52.52
+          "brier_score": 0.59198,
+          "log_loss": 0.99638,
+          "draw_brier": 0.18279,
+          "accuracy_pct": 51.5
         },
         "elo": {
-          "brier_score": 0.59196,
-          "log_loss": 0.9935,
-          "draw_brier": 0.18865,
-          "accuracy_pct": 52.73
+          "brier_score": 0.59896,
+          "log_loss": 1.00395,
+          "draw_brier": 0.18295,
+          "accuracy_pct": 51.65
         },
         "market_open": {
-          "brier_score": 0.57529,
-          "log_loss": 0.96744,
-          "draw_brier": 0.1858,
-          "accuracy_pct": 54.11
+          "brier_score": 0.58449,
+          "log_loss": 0.98253,
+          "draw_brier": 0.18166,
+          "accuracy_pct": 53.29
         },
         "market_close": {
-          "brier_score": 0.57353,
-          "log_loss": 0.9647,
-          "draw_brier": 0.18566,
-          "accuracy_pct": 54.59
+          "brier_score": 0.58288,
+          "log_loss": 0.98006,
+          "draw_brier": 0.18175,
+          "accuracy_pct": 53.07
         },
         "ml_base": {
-          "brier_score": 0.57368,
-          "log_loss": 0.96496,
-          "draw_brier": 0.18579,
-          "accuracy_pct": 54.5
+          "brier_score": 0.58324,
+          "log_loss": 0.98071,
+          "draw_brier": 0.18184,
+          "accuracy_pct": 52.84
         },
         "ml_steam": {
-          "brier_score": 0.57378,
-          "log_loss": 0.96509,
-          "draw_brier": 0.18584,
-          "accuracy_pct": 54.54
+          "brier_score": 0.58327,
+          "log_loss": 0.98076,
+          "draw_brier": 0.18184,
+          "accuracy_pct": 52.84
         }
-      }
+      },
+      "folds": [
+        {
+          "train_through": "2026-02-07",
+          "test_from": "2026-02-08",
+          "test_through": "2026-12-07",
+          "n": 1336
+        }
+      ]
     }
   }
 }
