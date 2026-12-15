@@ -155,6 +155,24 @@ def build_causal_dataset(
     return rows
 
 
+def date_folds(rows, warmup_count, refit_step):
+    """Use complete dates on both sides. Never fit on an evaluation-day result."""
+    if warmup_count < 1 or refit_step < 1:
+        raise ValueError("positive sample counts required")
+    dates = [r["match_date"][:10] for r in rows]
+    if dates != sorted(dates):
+        raise ValueError("sort matches by date before validation")
+    def end_of_day(i):
+        while i < len(rows) and dates[i] == dates[i-1]:
+            i += 1
+        return min(i, len(rows))
+    start = end_of_day(warmup_count)
+    while start < len(rows):
+        stop = end_of_day(start + refit_step)
+        yield start, stop
+        start = stop
+
+
 def evaluate_walkforward_meta(
     rows: List[Dict[str, Any]],
     warmup_count: int = 3000,
@@ -162,7 +180,10 @@ def evaluate_walkforward_meta(
     l2_lambda: float = 0.30,
 ) -> Dict[str, Any]:
     """Expanding-window walk-forward out-of-sample evaluation for Meta-Learner vs baselines."""
-    n = len(rows)
+    rows = sorted(rows, key=lambda r: (r["match_date"], r["match_id"]))
+    folds = list(date_folds(rows, warmup_count, refit_step))
+    if not folds:
+        raise ValueError("no evaluation dates after warmup")
     eval_keys = ("dc", "elo", "market_open", "market_close", "ml_base", "ml_steam")
     stats = {k: {"brier": 0.0, "logloss": 0.0, "correct": 0} for k in eval_keys}
     draw_stats = {k: {"brier_d": 0.0} for k in eval_keys}
@@ -170,16 +191,15 @@ def evaluate_walkforward_meta(
 
     meta_base: Optional[MultinomialMetaLearner] = None
     meta_steam: Optional[MultinomialMetaLearner] = None
-    last_fit_idx = -1
-
-    for i in range(warmup_count, n):
-        if meta_base is None or (i - last_fit_idx) >= refit_step:
+    starts = {start for start, _ in folds}
+    for i in range(folds[0][0], len(rows)):
+        if i in starts:
             X_b = [rows[j]["x_base"] for j in range(i)]
             X_s = [rows[j]["x_steam"] for j in range(i)]
             y_tr = [rows[j]["y"] for j in range(i)]
-            meta_base = MultinomialMetaLearner(BASE_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.05, epochs=90, market_offset=True).fit(X_b, y_tr)
-            meta_steam = MultinomialMetaLearner(STEAM_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.05, epochs=90, market_offset=True).fit(X_s, y_tr)
-            last_fit_idx = i
+            meta_base = MultinomialMetaLearner(BASE_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.05, epochs=120, market_offset=True).fit(X_b, y_tr)
+            meta_steam = MultinomialMetaLearner(STEAM_FEATURE_NAMES, l2_lambda=l2_lambda, lr=0.05, epochs=120, market_offset=True).fit(X_s, y_tr)
+
 
         r = rows[i]
         ftr = r["ftr"]
@@ -210,7 +230,9 @@ def evaluate_walkforward_meta(
             "draw_brier": round(draw_stats[k]["brier_d"] / eval_n, 5),
             "accuracy_pct": round(100.0 * stats[k]["correct"] / eval_n, 2),
         }
-    return {"eval_matches": eval_n, "l2_lambda": l2_lambda, "metrics": summary}
+    return {"eval_matches": eval_n, "l2_lambda": l2_lambda, "metrics": summary,
+            "folds": [{"train_through": rows[a-1]["match_date"], "test_from": rows[a]["match_date"],
+                       "test_through": rows[b-1]["match_date"], "n": b-a} for a, b in folds]}
 
 
 def train_and_save_production_meta(
@@ -220,10 +242,15 @@ def train_and_save_production_meta(
     """Runs full walk-forward validation + L2 grid check, then trains & saves production weights."""
     rows = build_causal_dataset(matches_by_league)
 
-    # Test L2 regularization strengths strictly out-of-sample (expanding walk-forward CV)
+    # Reserve the last complete block for reporting. The grid never sees it.
+    folds = list(date_folds(rows, 3000, 2000))
+    if len(folds) < 2:
+        raise ValueError("need a validation block and a separate test block")
+    cutoff = folds[-1][0]
+    development = rows[:cutoff]
     best_eval = None
     for lam in (0.10, 0.30, 0.60, 1.00):
-        ev = evaluate_walkforward_meta(rows, warmup_count=3000, refit_step=2000, l2_lambda=lam)
+        ev = evaluate_walkforward_meta(development, warmup_count=3000, refit_step=2000, l2_lambda=lam)
         print(
             f"[CV L2={lam:.3f}] ml_base LogLoss={ev['metrics']['ml_base']['log_loss']:.5f}, "
             f"ml_steam LogLoss={ev['metrics']['ml_steam']['log_loss']:.5f}, "
@@ -235,6 +262,8 @@ def train_and_save_production_meta(
 
     best_lam = best_eval["l2_lambda"]
 
+    validation = best_eval
+    best_eval = evaluate_walkforward_meta(rows, warmup_count=cutoff, refit_step=len(rows), l2_lambda=best_lam)
     # Fit production residual stacking models on all causal rows
     X_all_base = [r["x_base"] for r in rows]
     X_all_steam = [r["x_steam"] for r in rows]
@@ -245,11 +274,12 @@ def train_and_save_production_meta(
 
     base_path = os.path.join(out_dir, "meta_model_base.json")
     steam_path = os.path.join(out_dir, "meta_model_steam.json")
-    prod_base.save(base_path, metadata={"trained_samples": len(rows), "oos_eval": best_eval})
-    prod_steam.save(steam_path, metadata={"trained_samples": len(rows), "oos_eval": best_eval})
+    prod_base.save(base_path, metadata={"trained_samples": len(rows), "trained_through": rows[-1]["match_date"], "oos_eval": best_eval})
+    prod_steam.save(steam_path, metadata={"trained_samples": len(rows), "trained_through": rows[-1]["match_date"], "oos_eval": best_eval})
 
     report = {
         "total_causal_samples": len(rows),
+        "validation_walkforward": validation,
         "oos_walkforward_eval": best_eval,
         "top_features_base": prod_base.feature_importance()[:10],
         "top_features_steam": prod_steam.feature_importance()[:10],

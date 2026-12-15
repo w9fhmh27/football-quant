@@ -59,27 +59,34 @@ def implied_over25_from_total(
     under_o: Optional[float],
 ) -> Optional[float]:
     """Converts any 2-way market total line (e.g. 1.5, 2.5, 3.0, 3.5, 4.5) to implied P(Over 2.5)."""
-    if total_line is None or not (over_o and under_o) or over_o <= 1.0 or under_o <= 1.0:
+    if not all(isinstance(v, (int, float)) and math.isfinite(v)
+               for v in (total_line, over_o, under_o)):
         return None
-    q_o = 1.0 / over_o
-    q_u = 1.0 / under_o
-    p_over = q_o / (q_o + q_u)
-    if abs(total_line - 2.5) < 1e-6:
+    if not 0 < total_line <= 8 or min(over_o, under_o) <= 1:
+        return None
+    quarters = round(total_line * 4)
+    if abs(total_line * 4 - quarters) > 1e-6 or quarters == 0:
+        return None
+    p_over = under_o / (over_o + under_o)
+    if not 0.01 < p_over < 0.99:
+        return None
+    if quarters == 10:
         return p_over
-    if total_line <= 0.0 or total_line > 8.0 or not (0.01 < p_over < 0.99):
-        return None
-    is_int = abs(total_line - round(total_line)) < 1e-6
-    k = int(round(total_line)) if is_int else int(math.floor(total_line))
+
+    # Odd quarter lines settle as half stakes on adjacent half-goal lines.
+    # Normalize the expected winning stake by the stake that actually settles.
+    parts = (quarters - 1, quarters + 1) if quarters % 2 else (quarters,)
 
     def prob_over(lam: float) -> float:
-        if is_int:
-            cdf_k = _poisson_cdf(k, lam)
-            cdf_km1 = _poisson_cdf(k - 1, lam) if k > 0 else 0.0
-            p_push = cdf_k - cdf_km1
-            return (1.0 - cdf_k) / max(1e-9, 1.0 - p_push)
-        return 1.0 - _poisson_cdf(k, lam)
+        win = push = 0.0
+        for part in parts:
+            k = part // 4
+            win += 1.0 - _poisson_cdf(k, lam)
+            if part % 4 == 0:
+                push += math.exp(-lam) * lam**k / math.factorial(k)
+        return win / max(1e-12, len(parts) - push)
 
-    lo, hi = 0.1, 12.0
+    lo, hi = 1e-6, 32.0
     for _ in range(40):
         mid = 0.5 * (lo + hi)
         if prob_over(mid) < p_over:
