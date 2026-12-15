@@ -174,6 +174,8 @@ BOOK_LABELS: Dict[str, str] = {
     "nordicbet": "NordicBet",
     "suprabets": "Suprabets",
     "fezbet": "FEZbet",
+    "bettogoal": "Bettogoal",
+    "bovada": "Bovada",
     "sport888": "888sport",
     "betfair_sb": "Betfair SB",
     "cloudbet": "Cloudbet",
@@ -289,6 +291,15 @@ ODDSMATH_BOOKS: Dict[str, str] = {
     "Betway": "betway",
     "Suprabets": "suprabets",
     "FEZbet": "fezbet",
+    "Bettogoal": "bettogoal",
+}
+
+BOVADA_LEAGUES: Dict[str, str] = {
+    "eng.1": "england/premier-league",
+    "esp.1": "spain/la-liga",
+    "ita.1": "italy/serie-a",
+    "ger.1": "germany/1-bundesliga",
+    "fra.1": "france/ligue-1",
 }
 
 # Representative subset of books kept in rolling 7.5d tick history to keep multibook_history.json compact
@@ -1143,14 +1154,46 @@ def parse_titan007_1x2(js_text: str) -> Dict[str, Dict[str, Any]]:
     return books
 
 
+def parse_bf_titan_next(html_text: str) -> List[Tuple[str, str]]:
+    """Extracts (league_code, titan_mid) pairs for Top-5 leagues from bf.titan007.com/football/Next_YYYYMMDD.htm."""
+    out: List[Tuple[str, str]] = []
+    seen: set[str] = set()
+    for lid_s, mid in re.findall(r"name='(36|31|34|8|11),\d+'[^>]*sId='(\d+)'", html_text or ""):
+        lg = NOWGOAL_LEAGUES.get(int(lid_s))
+        if lg and mid not in seen:
+            seen.add(mid)
+            out.append((lg, mid))
+    return out
+
+
+def parse_titan007_meta(js_text: str, league: str, mid: str) -> Optional[Dict[str, Any]]:
+    """Extracts English home/away teams and UTC kickoff from 1x2d.titan007.com/{mid}.js header."""
+    hm = re.search(r'var\s+hometeam\s*=\s*"([^"]+)"', js_text or "")
+    am = re.search(r'var\s+guestteam\s*=\s*"([^"]+)"', js_text or "")
+    tm = re.search(r'var\s+MatchTime\s*=\s*"(\d{4}),(\d{1,2})(?:-1)?,(\d{1,2}),(\d{1,2}),(\d{1,2}),(\d{1,2})"', js_text or "")
+    if not (hm and am and tm):
+        return None
+    yr, mo, dy, hh, mm, ss = (int(tm.group(i)) for i in range(1, 7))
+    try:
+        kick = datetime(yr, mo, dy, hh, mm, ss, tzinfo=UTC).isoformat()
+    except ValueError:
+        return None
+    return {
+        "titan_id": mid,
+        "league": league,
+        "home": hm.group(1).strip(),
+        "away": am.group(1).strip(),
+        "kick": kick,
+    }
+
+
 def fetch_titan007_for_games(
     games: List[Dict[str, Any]],
     timeout: int = 9,
 ) -> Tuple[Dict[str, Dict[str, Dict[str, Any]]], Optional[str]]:
-    """Maps upcoming ESPN Top-5 games to Titan007 match IDs and fetches 25+ Tier-1 bookmakers."""
+    """Maps upcoming ESPN Top-5 games to Titan007 match IDs via non-Cloudflare bf.titan007.com origin."""
     if not games:
         return {}, None
-    # Nowgoal schedule day is UTC+8; fetch union of UTC date and UTC+8 date for all upcoming games
     date_set: set[str] = set()
     for g in games:
         try:
@@ -1161,36 +1204,92 @@ def fetch_titan007_for_games(
             continue
     days = sorted(date_set)[:8]
 
-    sched_events: List[Dict[str, Any]] = []
+    # Step 1: Primary — direct non-Cloudflare bf.titan007.com origin HTML (gives Top-5 sIds cleanly)
+    mid_candidates: List[Tuple[str, str]] = []
     seen_mids: set[str] = set()
-    mirrors = (
-        "https://www.nowgoal26.com",
-        "https://www.nowgoal.net",
-        "https://live.nowgoal.life",
-    )
     last_err: Optional[str] = None
-    for base in mirrors:
-        try:
-            def _fetch_day(day: str, _base: str = base) -> List[Dict[str, Any]]:
-                txt = _http_text(
-                    f"{_base}/Ajax/SoccerAjax?type=6&date={day}",
-                    timeout=timeout,
-                    headers={"Referer": f"{_base}/football/fixture", "X-Requested-With": "XMLHttpRequest"},
-                )
-                return parse_nowgoal_schedule(txt)
+    try:
+        def _fetch_bf_day(day: str) -> List[Tuple[str, str]]:
+            ymd = day.replace("-", "")
+            req = urllib.request.Request(
+                f"https://bf.titan007.com/football/Next_{ymd}.htm",
+                headers={**UA, "Accept-Encoding": "gzip", "Referer": "https://bf.titan007.com/"},
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+                if raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+            return parse_bf_titan_next(raw.decode("gb18030", errors="replace"))
 
-            with ThreadPoolExecutor(5) as pool:
-                for evs in pool.map(_fetch_day, days):
-                    for ev in evs:
-                        if ev["titan_id"] not in seen_mids:
-                            seen_mids.add(ev["titan_id"])
-                            sched_events.append(ev)
-            if sched_events:
-                last_err = None
-                break
-        except Exception as exc:
-            last_err = f"nowgoal:sched:{type(exc).__name__}"
-            continue
+        with ThreadPoolExecutor(5) as pool:
+            for pairs in pool.map(_fetch_bf_day, days):
+                for lg, mid in pairs:
+                    if mid not in seen_mids:
+                        seen_mids.add(mid)
+                        mid_candidates.append((lg, mid))
+    except Exception as exc:
+        last_err = f"titan007:bf:{type(exc).__name__}"
+
+    # Fallback: Nowgoal mirrors if bf.titan007 yielded nothing
+    sched_events: List[Dict[str, Any]] = []
+    if not mid_candidates:
+        for base in ("https://www.nowgoal26.com", "https://www.nowgoal.net", "https://live.nowgoal.life"):
+            try:
+                def _fetch_day(day: str, _base: str = base) -> List[Dict[str, Any]]:
+                    txt = _http_text(
+                        f"{_base}/Ajax/SoccerAjax?type=6&date={day}",
+                        timeout=timeout,
+                        headers={"Referer": f"{_base}/football/fixture", "X-Requested-With": "XMLHttpRequest"},
+                    )
+                    return parse_nowgoal_schedule(txt)
+
+                with ThreadPoolExecutor(5) as pool:
+                    for evs in pool.map(_fetch_day, days):
+                        for ev in evs:
+                            if ev["titan_id"] not in seen_mids:
+                                seen_mids.add(ev["titan_id"])
+                                sched_events.append(ev)
+                if sched_events:
+                    last_err = None
+                    break
+            except Exception as exc:
+                last_err = f"nowgoal:sched:{type(exc).__name__}"
+                continue
+
+    per_game: Dict[str, Dict[str, Dict[str, Any]]] = {}
+
+    if mid_candidates:
+        # Fetch 1x2d.titan007.com/{mid}.js for each Top-5 candidate (typically ~35-45 matches total)
+        def _fetch_1x2_with_meta(pair: Tuple[str, str]) -> Optional[Tuple[Dict[str, Any], Dict[str, Dict[str, Any]]]]:
+            lg, mid = pair
+            try:
+                txt = _http_text(
+                    f"https://1x2d.titan007.com/{mid}.js",
+                    timeout=timeout,
+                    headers={"Referer": "https://op1.titan007.com/"},
+                )
+                meta = parse_titan007_meta(txt, lg, mid)
+                if not meta:
+                    return None
+                books = parse_titan007_1x2(txt)
+                return (meta, books) if books else None
+            except Exception:
+                return None
+
+        fetched: List[Tuple[Dict[str, Any], Dict[str, Dict[str, Any]]]] = []
+        with ThreadPoolExecutor(8) as pool:
+            for item in pool.map(_fetch_1x2_with_meta, mid_candidates):
+                if item:
+                    fetched.append(item)
+
+        books_by_mid = {meta["titan_id"]: books for meta, books in fetched}
+        metas = [meta for meta, _ in fetched]
+        for g in games:
+            lg_metas = [m for m in metas if m["league"] == g.get("league")]
+            hit = match_event_to_game(g, lg_metas)
+            if hit:
+                per_game[g["id"]] = books_by_mid[hit["titan_id"]]
+        return per_game, (None if per_game else last_err)
 
     if not sched_events:
         return {}, last_err
@@ -1201,8 +1300,6 @@ def fetch_titan007_for_games(
         hit = match_event_to_game(g, lg_evs)
         if hit:
             matched.append((g["id"], hit["titan_id"]))
-
-    per_game: Dict[str, Dict[str, Dict[str, Any]]] = {}
 
     def _fetch_1x2(pair: Tuple[str, str]) -> Tuple[str, Dict[str, Dict[str, Any]]]:
         gid, mid = pair
@@ -1218,6 +1315,71 @@ def fetch_titan007_for_games(
                 if books:
                     per_game[gid] = books
     return per_game, None
+
+
+# ---------------------------------------------------------------------------
+# Free Source 8b: Bovada Direct Public JSON (US-cloud-friendly, all 5 leagues)
+# ---------------------------------------------------------------------------
+
+def parse_bovada_events(payload: Any) -> List[Dict[str, Any]]:
+    """Parses Bovada soccer coupon JSON into normalized 1X2 events."""
+    events: List[Dict[str, Any]] = []
+    groups = payload if isinstance(payload, list) else []
+    for grp in groups:
+        for ev in (grp or {}).get("events") or []:
+            if ev.get("live"):
+                continue
+            desc = str(ev.get("description") or "")
+            parts = re.split(r"\s+vs\.?\s+", desc, maxsplit=1, flags=re.IGNORECASE)
+            if len(parts) != 2:
+                continue
+            home, away = parts[0].strip(), parts[1].strip()
+            st_ms = ev.get("startTime")
+            if not isinstance(st_ms, (int, float)):
+                continue
+            kick = datetime.fromtimestamp(st_ms / 1000.0, tz=UTC).isoformat()
+            h_o = d_o = a_o = None
+            for dg in ev.get("displayGroups") or []:
+                for mk in dg.get("markets") or []:
+                    md = str(mk.get("description") or "")
+                    ocs = mk.get("outcomes") or []
+                    if len(ocs) == 3 and ("3-Way" in md or "Moneyline" in md):
+                        for o in ocs:
+                            dec = (o.get("price") or {}).get("decimal")
+                            try:
+                                v = round(float(dec), 3)
+                            except (TypeError, ValueError):
+                                continue
+                            ot = str(o.get("type") or "").upper()
+                            if ot == "H":
+                                h_o = v
+                            elif ot == "D":
+                                d_o = v
+                            elif ot == "A":
+                                a_o = v
+                        break
+                if h_o and d_o and a_o:
+                    break
+            trio = [h_o, d_o, a_o]
+            if _valid_trio(trio):
+                events.append({
+                    "home": home,
+                    "away": away,
+                    "kick": kick,
+                    "books": {"bovada": {"title": BOOK_LABELS["bovada"], "odds": trio}},
+                })
+    return events
+
+
+def fetch_bovada_league(league: str, timeout: int = 10) -> Tuple[List[Dict[str, Any]], Optional[str]]:
+    slug = BOVADA_LEAGUES.get(league)
+    if not slug:
+        return [], None
+    try:
+        url = f"https://www.bovada.lv/services/sports/event/coupon/events/A/description/soccer/europe/{slug}"
+        return parse_bovada_events(_http_json(url, timeout=timeout)), None
+    except Exception as exc:
+        return [], f"bovada:{league}:{type(exc).__name__}"
 
 
 # ---------------------------------------------------------------------------
@@ -1953,6 +2115,7 @@ def _collect_free_sources(
         "smarkets": 0,
         "unibet": 0,
         "bet365": 0,
+        "bovada": 0,
         "norsk_tipping": 0,
         "titan007": 0,
         "betexplorer": 0,
@@ -1968,6 +2131,7 @@ def _collect_free_sources(
         jobs.append(("unibet", lg))
         jobs.append(("polymarket", lg))
         jobs.append(("kalshi", lg))
+        jobs.append(("bovada", lg))
 
     def run_league_job(job: Tuple[str, str]) -> Tuple[str, str, List[Dict[str, Any]], Optional[str]]:
         src, lg = job
@@ -1977,8 +2141,10 @@ def _collect_free_sources(
             evs, err = fetch_kambi_league(lg)
         elif src == "polymarket":
             evs, err = fetch_polymarket_league(lg, now)
-        else:
+        elif src == "kalshi":
             evs, err = fetch_kalshi_league(lg)
+        else:
+            evs, err = fetch_bovada_league(lg)
         return src, lg, evs, err
 
     bet365_map: Dict[str, List[float]] = {}

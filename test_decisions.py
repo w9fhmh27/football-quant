@@ -278,6 +278,16 @@ class Checks(unittest.TestCase):
         self.assertEqual(be_f[0]['be_id'],'61OFdvHb')
         be_o=mb.parse_betexplorer_odds({'odds':'<tr data-bid="15"><td class="in-bookmaker-logo-link"><span>William Hill</span></td><td data-odd="1.91"></td><td data-odd="3.75"></td><td data-odd="3.60"></td></tr><tr data-bid="899"><td class="in-bookmaker-logo-link"><span>Cloudbet</span></td><td data-odd="1.93"></td><td data-odd="3.90"></td><td data-odd="3.65"></td></tr>'})
         self.assertEqual(set(be_o.keys()),{'williamhill','cloudbet'})
+        # 5b. bf.titan007 origin + 1x2 meta + Bovada parsers
+        self.assertEqual(mb.parse_bf_titan_next("name='36,1' infoid='1' sId='3004001'"),[('eng.1','3004001')])
+        tm=mb.parse_titan007_meta('var MatchTime="2026,12-1,19,12,30,00";\nvar hometeam="Brentford";\nvar guestteam="Newcastle United";','eng.1','3004001')
+        self.assertEqual((tm['home'],tm['away']),('Brentford','Newcastle United'))
+        self.assertTrue(tm['kick'].startswith('2026-12-19T12:30:00'))
+        bv=mb.parse_bovada_events([{'events':[{'description':'Brentford vs Newcastle United','startTime':1797683400000,'live':False,
+            'displayGroups':[{'markets':[{'description':'3-Way Moneyline','outcomes':[
+                {'type':'H','price':{'decimal':'1.95'}},{'type':'D','price':{'decimal':'3.85'}},{'type':'A','price':{'decimal':'3.65'}}]}]}]}]}])
+        self.assertEqual(len(bv),1)
+        self.assertEqual(bv[0]['books']['bovada']['odds'],[1.95,3.85,3.65])
         # 6. Tiered sharp-vs-retail divergence verdict
         books={
             'pinnacle':{'title':'Pinnacle','odds':[1.80,3.80,4.60]},
