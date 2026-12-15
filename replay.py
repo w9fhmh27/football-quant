@@ -9,6 +9,50 @@ from layer2_model.metrics import brier_score, log_loss
 from collections import defaultdict
 
 from statistics import mean
+from pathlib import Path
+
+
+def replay_snapshots():
+    from paper import audit_snapshot, record_board, cn_review
+    from decision import ROOT
+    from review import record, totals
+    models = [MultinomialMetaLearner.load(str(ROOT/'core/data'/('meta_model_'+key+'.json')))
+              for key in ('base','steam')]
+    ledger, domestic = {}, {}
+    skipped = count = evaluated = 0
+    for path in sorted(Path('monitor/history').glob('*.jsonl*')):
+        opener = gzip.open if path.suffix == '.gz' else open
+        with opener(path, 'rt', encoding='utf-8') as stream:
+            for snapshot in map(json.loads, stream):
+                n = audit_snapshot(snapshot, models)
+                if n is None:
+                    skipped += 1
+                    continue
+                count += 1
+                evaluated += n
+                record_board(domestic, snapshot['cn'])
+                for g in snapshot['games']:
+                    record(ledger, g, snapshot['asof'])
+    print('verified snapshots', count, 'predictions', evaluated, 'skipped incompatible', skipped)
+    if count:
+        results = json.loads(Path('monitor/results.json').read_text())
+        print('main', totals(ledger,results)[0])
+        print('CN', cn_review(domestic,results)[0])
+
+
+if '--snapshots' in sys.argv:
+    replay_snapshots()
+    sys.exit(0)
+if '--train' in sys.argv:
+    from layer2_model.train_meta import train_and_save_production_meta
+    leagues=defaultdict(list)
+    with gzip.open('foundation/matches.jsonl.gz','rt') as stream:
+        for m in map(json.loads,stream):
+            if m.get('status')=='FINISHED' and m.get('ftr') in ('H','D','A'):
+                leagues[m['league']].append(m)
+    print(train_and_save_production_meta(leagues,'core/data')['oos_walkforward_eval'])
+    sys.exit(0)
+print('Historical closing-price benchmark only. Use --snapshots for actual board decisions.')
 TOP5={'E0','D1','I1','SP1','F1'}
 lg=defaultdict(list)
 for m in map(json.loads,gzip.open('foundation/matches.jsonl.gz','rt')):
@@ -45,4 +89,4 @@ for r in test:
     if ev[j]>=.05 and min(pa[j],pb[j])*prices[j]>1 and r['p_mkt'][j]-r['p_open'][j]>=-.02:
         returns.append(prices[j]*(j==r['y'])-1)
 metrics['actual_draw']=[int(r['y']==1) for r in test]
-print('scores',{k:round(mean(v),5) for k,v in metrics.items()});print('screen',len(returns),sum(r>0 for r in returns),sum(returns),sum(returns)/max(1,len(returns)))
+print('scores',{k:round(mean(v),5) for k,v in metrics.items()});print('screen',len(returns),sum(r>0 for r in returns),sum(returns),mean(returns) if returns else None)

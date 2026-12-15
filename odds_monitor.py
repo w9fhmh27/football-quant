@@ -130,7 +130,8 @@ def observe():
 
 NAMES.update({"Frosinone":"弗罗西诺内","Lazio":"拉齐奥","Bayern Munich":"拜仁","Werder Bremen":"不来梅","Lecce":"莱切","Internazionale":"国际米兰","Brentford":"布伦特福德","Newcastle United":"纽卡斯尔","Sevilla":"塞维利亚","Racing Santander":"桑坦德","Sassuolo":"萨索洛","Parma":"帕尔马","SV Elversberg":"埃弗斯堡","Hamburg SV":"汉堡","Mainz":"美因茨","FC Cologne":"科隆","FC Augsburg":"奥格斯堡","SC Paderborn 07":"帕德博恩","Bayer Leverkusen":"勒沃库森","Eintracht Frankfurt":"法兰克福","AFC Bournemouth":"伯恩茅斯","Coventry City":"考文垂","Manchester City":"曼城","Leeds United":"利兹联","Fulham":"富勒姆","Valencia":"巴伦西亚","AC Milan":"AC米兰","Como":"科莫","Liverpool":"利物浦","Osasuna":"奥萨苏纳","Villarreal":"比利亚雷亚尔","RB Leipzig":"莱比锡","Borussia Dortmund":"多特蒙德","AS Roma":"罗马","Barcelona":"巴萨","Real Sociedad":"皇家社会","Fiorentina":"佛罗伦萨","Bologna":"博洛尼亚","Rayo Vallecano":"巴列卡诺","Málaga":"马拉加","Torino":"都灵","Cagliari":"卡利亚里","Venezia":"威尼斯","Sunderland":"桑德兰","Crystal Palace":"水晶宫","Brighton & Hove Albion":"布赖顿","Ipswich Town":"伊普斯","Nottingham Forest":"诺丁汉森林","Everton":"埃弗顿","SC Freiburg":"弗赖堡","VfB Stuttgart":"斯图加特","Atlético Madrid":"马竞","Arsenal":"阿森纳","Manchester United":"曼联","1. FC Union Berlin":"柏林联合","TSG Hoffenheim":"霍芬海姆","Udinese":"乌迪内斯","Getafe":"赫塔费","Levante":"莱万特","Alavés":"阿拉维斯","Elche":"埃尔切","Schalke 04":"沙尔克04","Borussia Mönchengladbach":"门兴","Napoli":"那不勒斯","Deportivo":"拉科鲁尼亚","Real Madrid":"皇马","Burnley":"伯恩利","Southampton":"南安普顿"})
 from cn_strategy import evaluate_cn_board
-from decision import OUT
+from decision import OUT, V
+from paper import record_board, cn_review
 from lineups import archive_old_logs, enrich_pre_kickoff_lineups
 from multibook import enrich as enrich_multibook
 from review import run as make_decisions
@@ -180,21 +181,17 @@ def daily(s):
             if len(hits)!=1:continue
             g=hits[0];d=g['decision'];single=num in singles
             info['matched']+=1;info['singles']+=int(single);info['scored']+=int('probs' in d)
-            j=d.get('pick')
-            item=dict(num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,valid=False)
-            if j is not None and d.get('probs'):
-                sp=o['sp'][j];ev=d['probs'][j]*sp-1
-                item.update(side=OUT[j],sp=sp,external=d['odds'][j],floor=d['threshold'],p=round(d['probs'][j],5),ev=round(ev,5),valid=bool(single and ev>=.05 and sp>=d['threshold'] and min(d['base'][j],d['steam'][j])*sp>1))
+            item=dict(id=g['id'],num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,valid=False)
             info['entries'].append(item)
             mb=g.get('multibook') or {}
-            ref_p=mb.get('sharp_probs') or d.get('market')
+            ref_p=d.get('probs')
             if ref_p:
                 cn_evs=[round(ref_p[i]*o['sp'][i]-1,5) for i in range(3)]
                 bj=max(range(3),key=cn_evs.__getitem__)
                 tr=mb.get('trend') or {}
-                cn_entry=dict(num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,
+                cn_entry=dict(id=g['id'],ready=d['ready'],num=num,league=o['league'],home=o['home'],away=o['away'],kick=o['kick'],until=o['until'],single=single,
                               cn_sp=o['sp'],sharp_source=mb.get('sharp_source',g.get('book')),book_count=mb.get('book_count',1),
-                              sharp_probs=list(ref_p),cn_ev=cn_evs,best_side=OUT[bj],best_ev=cn_evs[bj],
+                              model_probs=list(ref_p),sharp_probs=mb.get('sharp_probs'),cn_ev=cn_evs,best_side=OUT[bj],best_ev=cn_evs[bj],
                               shift=d.get('shift') or [0,0,0],lead_side=tr.get('lead_side'),
                               trend_tag=tr.get('tag','—'),lead_delta=tr.get('lead_delta',0.0))
                 if 'rq_line' in o and 'rq_sp' in o:
@@ -207,12 +204,27 @@ def daily(s):
                         rj=max(range(3),key=rq_evs.__getitem__)
                         cn_entry.update(rq_probs=rq_p,rq_ev=rq_evs,rq_best_side=OUT[rj],rq_best_ev=rq_evs[rj])
                 cn_multi.append(cn_entry)
-        info['ok']=True
         cn_plan=evaluate_cn_board(cn_multi)
-        (ROOT/'cn_multibook.json').write_text(encode(dict(day=day.isoformat(),asof=s['asof'],entries=cn_multi,plan=cn_plan))+'\n')
+        for item in info['entries']:
+            leg=next((x for x in cn_plan['singles'] if x['id']==item['id'] and x['handicap']==0),None)
+            if leg:
+                item.update(valid=True,side=leg['side'],sp=leg['sp'],p=leg['prob'],ev=leg['ev'])
+        info['ok']=True
         print('CN inputs',len(offers),'matched',info['matched'],'single',info['singles'],'pass',sum(m['valid'] for m in info['entries']),'plan_s',len(cn_plan['singles']),'plan_p',len(cn_plan['parlays']))
     except Exception as exc:
-        print('CN unavailable',type(exc).__name__);info['entries']=[]
+        print('CN unavailable',type(exc).__name__)
+        info.update(ok=False,entries=[])
+        cn_multi=[];cn_plan=evaluate_cn_board([])
+    board=dict(day=day.isoformat(),asof=s['asof'],version=V,ok=info['ok'],entries=cn_multi,plan=cn_plan)
+    s['cn']=board
+    ledger=load(ROOT/'cn_forecasts.json',{})
+    record_board(ledger,board)
+    stats,report=cn_review(ledger,load(ROOT/'results.json',{}))
+    s['performance']['cn_by_version']=stats
+    for path,value in [('cn_forecasts',ledger),('cn_multibook',board),('performance',s['performance'])]:
+        (ROOT/(path+'.json')).write_text(encode(value)+'\n')
+    with (ROOT/'review.md').open('a',encoding='utf-8') as f:
+        f.write('\n'+report)
     (ROOT/'daily.json').write_text(encode(info)+'\n')
 
 def action(m):
@@ -374,7 +386,13 @@ def publish(s,state):
     rows=s['games'];asof=s['asof'];expires=s['expires'];err=s['errors'];fresh=[m for m in rows if m['current']]
     day=now.astimezone(JST).strftime('%Y-%m-%d')
     compact_games=[{k:v for k,v in m.items() if k not in ('source','home_color','away_color','home_abbr','away_abbr','multibook')} for m in rows]
-    with (hist/(day+'.jsonl')).open('a',encoding='utf8') as f: f.write(encode(dict(asof=asof,games=compact_games))+'\n')
+    for row,m in zip(compact_games,rows):
+        tr=(m.get('multibook') or {}).get('trend') or {}
+        row['signal']={k:tr.get(k) for k in ('tag','lead_side')}
+        mb=m.get('multibook') or {}
+        row['multibook']={k:mb.get(k) for k in ('sharp_probs','sharp_source')}
+    with (hist/(day+'.jsonl')).open('a',encoding='utf8') as f:
+        f.write(encode(dict(version=V,asof=asof,games=compact_games,cn=s['cn']))+'\n')
     (ROOT/'state.json').write_text(encode(state)+'\n')
     (ROOT/'latest.json').write_text(json.dumps(s,ensure_ascii=False,indent=2)+'\n')
     (ROOT/'board.svg').write_text(artwork(rows,asof,expires,err))
@@ -433,7 +451,7 @@ def publish(s,state):
 def export_web(s):
     docs=Path('docs'); docs.mkdir(exist_ok=True)
     hist=load(ROOT/'multibook_history.json',{})
-    cn=load(ROOT/'cn_multibook.json',{'entries':[]})
+    cn=s['cn']
     perf=load(ROOT/'performance.json',s.get('performance') or {})
     games=[]
     for m in s.get('games') or []:
@@ -497,7 +515,7 @@ def notify_alerts(payload,cn_day,cut_label,in_cutoff_window):
     sent=load(ROOT/'notified.json',{})
     msgs=[]
     plan=(payload.get('cn') or {}).get('plan') or {}
-    if in_cutoff_window and sent.get('cutoff')!=cn_day:
+    if in_cutoff_window and payload['cn'].get('ok') and sent.get('cutoff')!=cn_day:
         sent['cutoff']=cn_day
         n_s,n_p=len(plan.get('singles') or []),len(plan.get('parlays') or [])
         msgs.append((f'五大联赛 {cut_label} 截单定稿',f"{plan.get('summary','今日已定稿')}（单关{n_s}/2串1 {n_p}）"))
@@ -532,8 +550,8 @@ if __name__=='__main__':
     enrich_multibook(snapshot,ROOT)
     make_decisions(snapshot)
     enrich_pre_kickoff_lineups(snapshot)
-    publish(snapshot,state)
     daily(snapshot)
+    publish(snapshot,state)
     export_web(snapshot)
     archived=archive_old_logs(ROOT)
     if archived: print('Archived old logs:',archived)

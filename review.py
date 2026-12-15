@@ -55,24 +55,36 @@ def fetch_result(row,now):
 
 def record(ledger,m,asof):
     key=m['id'];old=ledger.get(key);d=m['decision']
+    at=parse(asof)
+    if at>=parse(m['kick']):return
     if old and (old['kick']!=m['kick'] or old['home_id']!=m['home_id'] or old['away_id']!=m['away_id']):
         old=None
-    if old and old['decision']['pick'] is not None:
-        # Never mutate locked decision/asof/odds; only refresh latest pre-match reference for CLV.
-        mb=m.get('multibook') or {}
-        closing=mb.get('sharp_probs') or d.get('market')
-        if closing:
-            old['closing_probs']=list(closing)
-            old['closing_source']=mb.get('sharp_source') or d.get('market_source') or m.get('book')
-        return
-    if old and ('probs' in old['decision'] and 'probs' not in d):return
-    item={k:m[k] for k in ('id','home','away','kick','league','home_id','away_id','book','decision','current','opening')}
-    item.update(asof=asof,teams=m.get('teams'),version=V)
+    if old and at<parse(old.get('closing_asof') or old['asof']):return
+    if not old or old['decision']['pick'] is None:
+        if old and 'probs' in old['decision'] and 'probs' not in d:return
+        item={k:m[k] for k in ('id','home','away','kick','league','home_id','away_id','book','decision','current','opening')}
+        item.update(asof=asof,teams=m.get('teams'),version=V)
+        ledger[key]=item
+    # Keep the first pick immutable. Never invent a timestamp for a legacy quote.
     mb=m.get('multibook') or {}
-    if mb.get('sharp_probs'):
-        item['closing_probs']=list(mb['sharp_probs'])
-        item['closing_source']=mb.get('sharp_source')
-    ledger[key]=item
+    ref=mb.get('sharp_probs') or d.get('market')
+    if ref and len(ref)==3 and all(0<x<1 for x in ref) and abs(sum(ref)-1)<1e-3:
+        ledger[key].update(closing_probs=list(ref),closing_asof=asof,
+                           closing_source=mb.get('sharp_source') or d.get('market_source') or m.get('book'))
+
+
+def closing_value(row,result):
+    """Latest observed pre-match price within 30 minutes, only after confirmed FT."""
+    j=row['decision']['pick']
+    stamp=row.get('closing_asof')
+    ref=row.get('closing_probs') or []
+    if j is None or not stamp or len(ref)!=3 or 'outcome' not in result or 'void' in result:
+        return None
+    kick=parse(result.get('kick') or row['kick'])
+    if not (parse(row['asof'])<=parse(stamp)<kick and kick-parse(stamp)<=timedelta(minutes=30)):
+        return None
+    return row['decision']['odds'][j]*ref[j]-1
+
 
 def totals(ledger,res):
     sample=[]; picks=[]; clvs=[]; ou_sample=[]; summaries=[]; by_ver={}
@@ -83,12 +95,12 @@ def totals(ledger,res):
         vb=by_ver.setdefault(ver,dict(sample=[],picks=[],clvs=[],tracked=0,locked=0))
         vb['tracked']+=1
         if bet and key not in res: vb['locked']+=1
-        if bet and r.get('closing_probs') and len(r['closing_probs'])==3:
-            c_val=d['odds'][j]*r['closing_probs'][j]-1
+        c_val=closing_value(r,z)
+        if c_val is not None:
             clvs.append(c_val); vb['clvs'].append(c_val)
         ret=None; score='待赛果';hit=None
         if 'void' in z:score='作废'
-        if 'outcome' in z:
+        elif 'outcome' in z:
             i=z['outcome'];score='%d–%d'%tuple(z['score'])
             if 'probs' in d:
                 def brier(q):return sum((x-int(k==i))**2 for k,x in enumerate(q))
@@ -131,15 +143,16 @@ def review(s,ledger,res,errors):
         lines+=['',f"模拟结算 {stats['settled']} 场，命中 {stats['wins']}，净收益 {stats['profit']:+.2f} 单位，收益率 {stats['roi']:+.1%}。"]
     else:lines+=['','尚无已结算的模拟选择，收益率暂不可用。']
     if stats.get('clv') is not None:
-        lines+=['',f"已跟踪收盘价价值（CLV，共 {stats['clv_n']} 场锁定单）：均值 **{stats['clv']:+.2%}**（>0 表示锁定时拿到了优于临场基准的价格）。"]
+        lines+=['',f"已完赛临场参考 CLV（共 {stats['clv_n']} 场）：均值 **{stats['clv']:+.2%}**（>0 表示锁定时拿到了优于临场基准的价格）。"]
+    lines+=['','临场参考 CLV 只统计已确认完赛、开球前 30 分钟内有带时间戳报价的模拟选择。使用最后一次赛前采样，排除作废、待赛及无时间戳的旧记录。']
     if len(stats.get('by_version') or {})>1:
-        lines+=['','### 按模型版本分账','','| 版本 | 跟踪 | 待结算 | 已结算 | 命中率 | 模型 Brier | 市场 Brier | 净收益 | CLV |','|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+        lines+=['','### 按模型版本分账','','| 版本 | 跟踪 | 待结算 | 已结算选择 | 已评分预测 | 方向命中率 | 模型 Brier | 市场 Brier | 净收益 | CLV |','|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
         for ver,vs in sorted(stats['by_version'].items()):
             hit_s='—' if vs['hit'] is None else f"{vs['hit']:.1%}"
             br_s='—' if vs['brier'] is None else f"{vs['brier']:.4f}"
             mk_s='—' if vs['market'] is None else f"{vs['market']:.4f}"
             clv_s='—' if vs['clv'] is None else f"{vs['clv']:+.2%}"
-            lines.append(f"| v{ver} | {vs['tracked']} | {vs['locked']} | {vs['settled']} | {hit_s} | {br_s} | {mk_s} | {vs['profit']:+.2f} | {clv_s} |")
+            lines.append(f"| v{ver} | {vs['tracked']} | {vs['locked']} | {vs['settled']} | {vs['scored']} | {hit_s} | {br_s} | {mk_s} | {vs['profit']:+.2f} | {clv_s} |")
     lines+=['','每次模拟选择按 1 单位等额记账，命中净额为十进制赔率减一，未中记负一。仅采用 ESPN 确认的常规时间完赛结果。取消、确认改期或失效记录不计入收益。','',
             '| 开球 | 比赛 | 模拟选择 | 比分 | 净额 |','|---|---|---|---|---:|']
     for row in rows[:80]: lines.append(f'| {row[1]} | {row[2]} | {row[5]} {row[6]} | {row[7]} | {row[8]} |')
