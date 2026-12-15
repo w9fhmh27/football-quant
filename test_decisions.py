@@ -1,5 +1,5 @@
 """Offline verification of the pre-match and post-match lifecycle."""
-from decision import assess,Engine,parse,CODES
+from decision import assess,Engine,parse,CODES,V
 from review import final,record,totals
 import json,gzip,os,copy,tempfile,unittest
 from pathlib import Path
@@ -133,7 +133,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(ledger['101']['closing_probs'],[0.55,0.25,0.20])
         s,_=totals(ledger,{})
         self.assertAlmostEqual(s['clv'],2.0*0.55-1.0,places=5)
-        self.assertIn('2.1',s['by_version'])
+        self.assertIn(V,s['by_version'])
         self.assertIn('full_markets',d)
         self.assertIn('-1',d['full_markets']['hhad'])
     def test_free_crawler_parsers(self):
@@ -234,5 +234,60 @@ class Checks(unittest.TestCase):
             self.assertEqual(archive_old_logs(tp,keep_plain_days=7),1)
             self.assertFalse(old_f.exists())
             self.assertTrue((tp/'multibook_series'/'2020-01-01.jsonl.gz').exists())
+
+    def test_expanded_30book_parsers_and_tiered_signals(self):
+        import multibook as mb
+        # 1. Kalshi parser
+        k_evs=mb.parse_kalshi_events({'events':[{'title':'Brentford vs Newcastle','markets':[
+            {'yes_sub_title':'Brentford','yes_bid_dollars':'0.49','yes_ask_dollars':'0.51','expected_expiration_time':'2026-12-19T15:30:00Z','volume_fp':'2000'},
+            {'yes_sub_title':'Tie','yes_bid_dollars':'0.25','yes_ask_dollars':'0.27','expected_expiration_time':'2026-12-19T15:30:00Z','volume_fp':'500'},
+            {'yes_sub_title':'Newcastle','yes_bid_dollars':'0.24','yes_ask_dollars':'0.26','expected_expiration_time':'2026-12-19T15:30:00Z','volume_fp':'1000'},
+        ]}]})
+        self.assertEqual(len(k_evs),1)
+        self.assertAlmostEqual(k_evs[0]['books']['kalshi']['odds'][0],2.0,places=2)
+        # 2. Smarkets orderbook midpoint parser
+        sm=mb.parse_smarkets_quote('Brentford','Newcastle',
+            [{'id':'1','name':'Brentford'},{'id':'2','name':'Draw'},{'id':'3','name':'Newcastle'}],
+            {'1':{'bids':[{'price':4950}],'offers':[{'price':5050}]},
+             '2':{'bids':[{'price':2500}],'offers':[{'price':2550}]},
+             '3':{'bids':[{'price':2450}],'offers':[{'price':2500}]}})
+        self.assertIsNotNone(sm)
+        self.assertAlmostEqual(sm[0],2.0,places=2)
+        # 3. Norsk Tipping parser
+        nk=mb.parse_norsk_tipping({'eventList':[{'country':{'name':'England'},'tournament':{'name':'England - Premier League'},
+            'homeParticipant':'Brentford','awayParticipant':'Newcastle United',
+            'mainMarket':{'marketName':'HUB','live':False,'betStop':'2026-12-19T12:30:00Z',
+                'selections':[{'selectionOdds':'1.90'},{'selectionOdds':'3.60'},{'selectionOdds':'3.80'}]}}]})
+        self.assertEqual(len(nk['eng.1']),1)
+        self.assertEqual(nk['eng.1'][0]['books']['norsk_tipping']['odds'],[1.9,3.6,3.8])
+        # 4. Nowgoal schedule + Titan007 1x2 parser
+        ng=mb.parse_nowgoal_schedule("B[1]=[36,'ENG PR','English Premier League'];\nA[1]=[3004001,1,10,20,'Brentford','Newcastle United','2026,11,19,12,30,00'];")
+        self.assertEqual(len(ng),1)
+        self.assertEqual(ng[0]['titan_id'],'3004001')
+        self.assertTrue(ng[0]['kick'].startswith('2026-12-19T12:30:00'))
+        tt=mb.parse_titan007_1x2('var game=Array("177|x|Pinnacle|1.80|3.90|4.10|0|0|0|0|1.95|3.95|3.75","2|x|Betfair|1.82|3.90|4.00|0|0|0|0|1.98|3.95|3.80","281|x|Bet 365|1.85|3.75|3.80|0|0|0|0|1.91|3.60|3.70","115|x|William Hill|1.85|3.75|3.80|0|0|0|0|1.91|3.75|3.60");')
+        self.assertEqual(set(tt.keys()),{'pinnacle','betfair','bet365','williamhill'})
+        self.assertEqual(tt['pinnacle']['init_odds'],[1.8,3.9,4.1])
+        # 5. OddsMath parser
+        om_d=mb.parse_oddsmath_day({'data':{'1281':{'events':{'5168639':{'hometeam_name':'Brentford','awayteam_name':'Newcastle United','time':'2026-12-19 12:30:00'}}}}})
+        self.assertEqual(len(om_d),1)
+        om_l=mb.parse_oddsmath_live({'data':{'SBOBET':{'live':{'1':1.98,'X':3.50,'2':3.60}},'Betfair':{'live':{'1':2.00,'X':3.95,'2':3.85}}}})
+        self.assertEqual(set(om_l.keys()),{'sbobet','betfair'})
+        # 6. Tiered sharp-vs-retail divergence verdict
+        books={
+            'pinnacle':{'title':'Pinnacle','odds':[1.80,3.80,4.60]},
+            'betfair':{'title':'Betfair','odds':[1.82,3.85,4.65]},
+            'sbobet':{'title':'SBOBET','odds':[1.81,3.70,4.50]},
+            'bet365':{'title':'Bet365','odds':[1.95,3.50,3.90]},
+            'williamhill':{'title':'William Hill','odds':[1.95,3.50,3.90]},
+            'ladbrokes':{'title':'Ladbrokes','odds':[1.95,3.50,3.90]},
+            'bwin':{'title':'Bwin','odds':[1.95,3.50,3.90]},
+        }
+        s=mb.summarize_books(books)
+        self.assertEqual(s['book_count'],7)
+        self.assertGreater(s['sharp_vs_retail'][0],0.02)
+        self.assertEqual(s['market_verdict'],'尖峰领涨·软庄滞后')
+        self.assertIsNotNone(s['tier_probs']['asian'])
+        self.assertGreater(s['std'][0],0.01)
 
 if __name__=='__main__':unittest.main(verbosity=2)

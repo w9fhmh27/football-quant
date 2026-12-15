@@ -77,32 +77,186 @@ POLYMARKET_SERIES: Dict[str, int] = {
 # Ordered preference for sharpest market benchmark
 SHARP_PRIORITY: Tuple[str, ...] = (
     "pinnacle",
-    "polymarket",
+    "betfair",
     "betfair_ex_eu",
-    "matchbook",
     "smarkets",
+    "matchbook",
+    "polymarket",
+    "kalshi",
     "betfair_ex_uk",
 )
 
+# Precision weights for multi-venue sharp composite (Pinnacle primary anchor + sharp exchanges/Asian sharp)
+SHARP_WEIGHTS: Dict[str, float] = {
+    "pinnacle": 3.5,
+    "betfair": 2.0,
+    "betfair_ex_eu": 2.0,
+    "betfair_ex_uk": 1.6,
+    "smarkets": 1.5,
+    "matchbook": 1.5,
+    "sbobet": 1.2,
+    "crown": 1.0,
+    "polymarket": 0.8,
+    "kalshi": 0.8,
+}
+
+# Market tier classification for cross-market divergence analysis
+BOOK_TIERS: Dict[str, str] = {
+    "pinnacle": "sharp",
+    "betfair": "sharp",
+    "betfair_ex_eu": "sharp",
+    "betfair_ex_uk": "sharp",
+    "smarkets": "sharp",
+    "matchbook": "sharp",
+    "polymarket": "sharp",
+    "kalshi": "sharp",
+    "sbobet": "asian",
+    "crown": "asian",
+    "macauslot": "asian",
+    "ibcbet": "asian",
+    "mansion88": "asian",
+    "easybets": "asian",
+    "dafabet": "asian",
+    "bet12": "asian",
+    "marathon": "low_margin",
+    "marathonbet": "low_margin",
+    "onexbet": "low_margin",
+}
+
 BOOK_LABELS: Dict[str, str] = {
     "pinnacle": "Pinnacle",
-    "polymarket": "Polymarket交易所",
+    "betfair": "Betfair交易所",
     "betfair_ex_eu": "Betfair交易所",
     "betfair_ex_uk": "Betfair UK",
-    "matchbook": "Matchbook",
-    "smarkets": "Smarkets",
+    "smarkets": "Smarkets交易所",
+    "matchbook": "Matchbook交易所",
+    "polymarket": "Polymarket交易所",
+    "kalshi": "Kalshi交易所",
+    "sbobet": "SBOBET利记",
+    "crown": "Crown皇冠",
+    "macauslot": "澳彩Macauslot",
+    "ibcbet": "沙巴IBCBET",
+    "mansion88": "明升M88",
+    "easybets": "易胜博",
+    "dafabet": "大发Dafabet",
+    "bet12": "12BET",
+    "marathon": "Marathonbet",
+    "marathonbet": "Marathonbet",
+    "onexbet": "1xBet",
+    "bet365": "Bet365",
+    "williamhill": "William Hill",
+    "ladbrokes": "Ladbrokes立博",
+    "coral": "Coral",
+    "paddypower": "Paddy Power",
+    "skybet": "SkyBet",
+    "betvictor": "BetVictor伟德",
+    "betway": "Betway必威",
+    "bwin": "Bwin",
+    "interwetten": "Interwetten",
+    "tipico": "Tipico德国",
+    "tipico_de": "Tipico德国",
+    "oddset": "Oddset德国",
+    "snai": "SNAI意大利",
+    "winamax": "Winamax法国",
     "unibet": "Unibet",
     "unibet_eu": "Unibet",
-    "bet365": "Bet365",
+    "betsson": "Betsson瑞典",
+    "norsk_tipping": "Norsk Tipping",
     "draftkings": "DraftKings",
-    "onexbet": "1xBet",
-    "marathonbet": "Marathonbet",
-    "betsson": "Betsson",
+    "sportingbet": "Sportingbet",
+    "bet10": "10BET",
+    "eurobet": "Eurobet",
+    "expekt": "Expekt",
+    "toto": "TOTO荷兰",
     "coolbet": "Coolbet",
-    "tipico_de": "Tipico",
     "nordicbet": "NordicBet",
-    "williamhill": "William Hill",
+    "suprabets": "Suprabets",
+    "fezbet": "FEZbet",
 }
+
+# Curated Tier-1 global independent bookmakers on Titan007/Nowgoal (cid -> canonical key)
+TITAN_BOOKS: Dict[str, str] = {
+    "177": "pinnacle",
+    "2": "betfair",
+    "841": "smarkets",
+    "352": "matchbook",
+    "474": "sbobet",
+    "545": "crown",
+    "80": "macauslot",
+    "649": "ibcbet",
+    "517": "mansion88",
+    "90": "easybets",
+    "798": "dafabet",
+    "18": "bet12",
+    "800": "marathon",
+    "816": "marathon",
+    "1047": "onexbet",
+    "281": "bet365",
+    "115": "williamhill",
+    "82": "ladbrokes",
+    "88": "coral",
+    "826": "paddypower",
+    "167": "skybet",
+    "1017": "betvictor",
+    "81": "betvictor",
+    "482": "betway",
+    "255": "bwin",
+    "104": "interwetten",
+    "527": "tipico",
+    "370": "oddset",
+    "110": "snai",
+    "1069": "winamax",
+    "386": "unibet",
+    "665": "betsson",
+    "422": "sportingbet",
+    "16": "bet10",
+    "71": "eurobet",
+    "70": "expekt",
+    "450": "toto",
+}
+
+# Nowgoal/Titan007 Top-5 League IDs
+NOWGOAL_LEAGUES: Dict[int, str] = {
+    36: "eng.1",
+    31: "esp.1",
+    34: "ita.1",
+    8: "ger.1",
+    11: "fra.1",
+}
+
+# Kalshi Exchange Top-5 game winner series tickers
+KALSHI_SERIES: Dict[str, str] = {
+    "eng.1": "KXEPLGAME",
+    "esp.1": "KXLALIGAGAME",
+    "ita.1": "KXSERIEAGAME",
+    "ger.1": "KXBUNDESLIGAGAME",
+    "fra.1": "KXLIGUE1GAME",
+}
+
+# OddsMath Top-5 league IDs & bookmaker key mapping (automatic fallback/complement)
+ODDSMATH_LEAGUES: Dict[str, str] = {
+    "1281": "eng.1",
+    "1122": "esp.1",
+    "1315": "ita.1",
+    "1219": "ger.1",
+    "1147": "fra.1",
+}
+
+ODDSMATH_BOOKS: Dict[str, str] = {
+    "Betfair": "betfair",
+    "SBOBET": "sbobet",
+    "Marathonbet": "marathon",
+    "1XBET": "onexbet",
+    "Betway": "betway",
+    "Suprabets": "suprabets",
+    "FEZbet": "fezbet",
+}
+
+# Representative subset of books kept in rolling 7.5d tick history to keep multibook_history.json compact
+HISTORY_BOOK_KEYS: Tuple[str, ...] = (
+    "pinnacle", "betfair", "smarkets", "matchbook", "polymarket", "kalshi",
+    "sbobet", "crown", "macauslot", "bet365", "williamhill", "unibet", "draftkings",
+)
 
 _STOPWORDS = {
     "fc", "cf", "sc", "ac", "as", "sv", "rc", "cd", "ud", "sd", "ss", "us",
@@ -155,14 +309,29 @@ _TEAM_CANON: Dict[str, str] = {
     "rc strasbourg": "strasbourg",
     "lille osc": "lille",
     "bayern": "bayern munich",
+    "bayern munchen": "bayern munich",
     "fc bayern munchen": "bayern munich",
     "fc bayern munich": "bayern munich",
+    "bremen": "werder bremen",
     "sv werder bremen": "werder bremen",
     "borussia monchengladbach": "monchengladbach",
     "gladbach": "monchengladbach",
     "1 fc koln": "cologne",
     "fc koln": "cologne",
     "fc cologne": "cologne",
+    "koln": "cologne",
+    "santander": "racing santander",
+    "racing de santander": "racing santander",
+    "como 1907": "como",
+    "elche cf": "elche",
+    "ud levante": "levante",
+    "levante ud": "levante",
+    "malaga cf": "malaga",
+    "coventry": "coventry city",
+    "ipswich": "ipswich town",
+    "leeds": "leeds united",
+    "hull": "hull city",
+    "bournemouth": "afc bournemouth",
     "1 fc union berlin": "union berlin",
     "fsv mainz 05": "mainz",
     "1 fsv mainz 05": "mainz",
@@ -271,13 +440,20 @@ def team_similarity(a: str, b: str) -> float:
     return inter / max(len(ta), len(tb))
 
 
-def _http_json(url: str, timeout: int = 10) -> Any:
-    req = urllib.request.Request(url, headers={**UA, "Accept-Encoding": "gzip"})
+def _http_text(url: str, timeout: int = 10, headers: Optional[Dict[str, str]] = None) -> str:
+    h = {**UA, "Accept-Encoding": "gzip"}
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, headers=h)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read()
         if raw[:2] == b"\x1f\x8b":
             raw = gzip.decompress(raw)
-        return json.loads(raw.decode("utf-8"))
+        return raw.decode("utf-8", errors="replace")
+
+
+def _http_json(url: str, timeout: int = 10) -> Any:
+    return json.loads(_http_text(url, timeout=timeout))
 
 
 # ---------------------------------------------------------------------------
@@ -575,6 +751,518 @@ def fetch_espn_bet365(game: Dict[str, Any], timeout: int = 8) -> Tuple[str, Opti
 
 
 # ---------------------------------------------------------------------------
+# Free Source 5: Kalshi Exchange (US regulated prediction market, zero key)
+# ---------------------------------------------------------------------------
+
+def parse_kalshi_events(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Parses Kalshi /events?with_nested_markets=true into normalized 1X2 events."""
+    events: List[Dict[str, Any]] = []
+    for ev in (payload or {}).get("events") or []:
+        title = str(ev.get("title") or "")
+        m = re.split(r"\s+(?:vs\.?|at)\s+", title, maxsplit=1, flags=re.IGNORECASE)
+        if len(m) != 2:
+            continue
+        home, away = m[0].strip(), m[1].strip()
+        mkts = ev.get("markets") or []
+        if len(mkts) < 3:
+            continue
+        kick = None
+        p_h = p_d = p_a = None
+        vol_sum = 0.0
+        for mk in mkts:
+            if not kick:
+                exp = mk.get("expected_expiration_time") or mk.get("close_time")
+                if exp:
+                    try:
+                        kick = (_parse_iso(exp) - timedelta(hours=3)).isoformat()
+                    except Exception:
+                        kick = exp
+            try:
+                vol_sum += float(mk.get("volume_fp") or 0.0)
+            except (TypeError, ValueError):
+                pass
+            bid = mk.get("yes_bid_dollars")
+            ask = mk.get("yes_ask_dollars")
+            last = mk.get("last_price_dollars")
+            p_val = None
+            try:
+                if bid is not None and ask is not None:
+                    b_f, a_f = float(bid), float(ask)
+                    if 0.01 < b_f < 0.99 and 0.01 < a_f < 0.99 and (a_f - b_f) <= 0.12:
+                        p_val = 0.5 * (b_f + a_f)
+                if p_val is None and last is not None:
+                    l_f = float(last)
+                    if 0.01 < l_f < 0.99:
+                        p_val = l_f
+            except (TypeError, ValueError):
+                continue
+            if p_val is None:
+                continue
+            sub = str(mk.get("yes_sub_title") or mk.get("title") or "").strip()
+            low = sub.lower()
+            if low in ("tie", "draw") or low.startswith("tie ") or low.startswith("draw"):
+                p_d = p_val
+            else:
+                sh = team_similarity(home, sub)
+                sa = team_similarity(away, sub)
+                if sh >= sa and sh >= 0.45:
+                    p_h = p_val
+                elif sa > sh and sa >= 0.45:
+                    p_a = p_val
+        if kick and p_h and p_d and p_a:
+            trio = [round(1.0 / p_h, 3), round(1.0 / p_d, 3), round(1.0 / p_a, 3)]
+            if _valid_trio(trio):
+                events.append({
+                    "home": home,
+                    "away": away,
+                    "kick": kick,
+                    "books": {
+                        "kalshi": {
+                            "title": BOOK_LABELS["kalshi"],
+                            "odds": trio,
+                            "volume": round(vol_sum, 2) if vol_sum > 0 else None,
+                        }
+                    },
+                })
+    return events
+
+
+def fetch_kalshi_league(league: str, timeout: int = 10) -> Tuple[List[Dict[str, Any]], Optional[str]]:
+    tk = KALSHI_SERIES.get(league)
+    if not tk:
+        return [], None
+    try:
+        url = (
+            f"https://api.elections.kalshi.com/trade-api/v2/events"
+            f"?series_ticker={tk}&status=open&with_nested_markets=true&limit=25"
+        )
+        return parse_kalshi_events(_http_json(url, timeout=timeout)), None
+    except Exception as exc:
+        return [], f"kalshi:{league}:{type(exc).__name__}"
+
+
+# ---------------------------------------------------------------------------
+# Free Source 6: Norsk Tipping (Norway State Bookmaker, independent Nordic)
+# ---------------------------------------------------------------------------
+
+def parse_norsk_tipping(payload: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
+    """Parses Norsk Tipping FBL eventList into per-league 1X2 events."""
+    by_league: Dict[str, List[Dict[str, Any]]] = {lg: [] for lg in SPORT_KEYS}
+    for ev in (payload or {}).get("eventList") or []:
+        country = str((ev.get("country") or {}).get("name") or "").lower()
+        tourn = str((ev.get("tournament") or {}).get("name") or "").lower()
+        lg = None
+        if "england" in country and "premier league" in tourn:
+            lg = "eng.1"
+        elif "spania" in country and "primera division" in tourn:
+            lg = "esp.1"
+        elif "italia" in country and "serie a" in tourn and "serie b" not in tourn:
+            lg = "ita.1"
+        elif "tyskland" in country and "bundesliga" in tourn and "2." not in tourn and "3." not in tourn:
+            lg = "ger.1"
+        elif "frankrike" in country and "ligue 1" in tourn:
+            lg = "fra.1"
+        if not lg:
+            continue
+        mm = ev.get("mainMarket") or {}
+        if mm.get("marketName") not in ("HUB", "1X2") or mm.get("live"):
+            continue
+        sels = mm.get("selections") or []
+        if len(sels) != 3:
+            continue
+        try:
+            trio = [round(float(sels[i]["selectionOdds"]), 3) for i in range(3)]
+        except (KeyError, TypeError, ValueError):
+            continue
+        home = ev.get("homeParticipant")
+        away = ev.get("awayParticipant")
+        kick = mm.get("betStop") or ev.get("startTime")
+        if home and away and kick and _valid_trio(trio):
+            by_league[lg].append({
+                "home": home,
+                "away": away,
+                "kick": kick,
+                "books": {
+                    "norsk_tipping": {
+                        "title": BOOK_LABELS["norsk_tipping"],
+                        "odds": trio,
+                    }
+                },
+            })
+    return by_league
+
+
+def fetch_norsk_tipping(timeout: int = 10) -> Tuple[Dict[str, List[Dict[str, Any]]], Optional[str]]:
+    try:
+        js = _http_json("https://api.norsk-tipping.no/OddsenGameInfo/v1/api/events/FBL?limit=250", timeout=timeout)
+        return parse_norsk_tipping(js), None
+    except Exception as exc:
+        return {}, f"norsk_tipping:{type(exc).__name__}"
+
+
+# ---------------------------------------------------------------------------
+# Free Source 7: Smarkets Sharp Exchange (live orderbook bids/offers, zero key)
+# ---------------------------------------------------------------------------
+
+_SMARKETS_SLUG_MAP: Dict[str, str] = {
+    "england-premier-league": "eng.1",
+    "spain-la-liga": "esp.1",
+    "italy-serie-a": "ita.1",
+    "germany-bundesliga": "ger.1",
+    "france-ligue-1": "fra.1",
+}
+
+
+def parse_smarkets_quote(
+    home: str,
+    away: str,
+    contracts: List[Dict[str, Any]],
+    quotes: Dict[str, Any],
+) -> Optional[List[float]]:
+    """Converts Smarkets basis-point orderbook bids/offers into decimal 1X2 odds."""
+    p_h = p_d = p_a = None
+    for c in contracts or []:
+        cid = str(c.get("id") or "")
+        q = quotes.get(cid) or {}
+        bids = q.get("bids") or []
+        offers = q.get("offers") or []
+        bp = float(bids[0]["price"]) if bids and bids[0].get("price") else None
+        op = float(offers[0]["price"]) if offers and offers[0].get("price") else None
+        if bp and op and (op - bp) <= 600:
+            mid = 0.5 * (bp + op)
+        elif bp:
+            mid = bp
+        elif op:
+            mid = op
+        else:
+            continue
+        if not (100.0 < mid < 9900.0):
+            continue
+        dec = round(10000.0 / mid, 3)
+        cname = str(c.get("name") or "").strip()
+        if cname.lower() == "draw":
+            p_d = dec
+        else:
+            sh = team_similarity(home, cname)
+            sa = team_similarity(away, cname)
+            if sh >= sa and sh >= 0.45:
+                p_h = dec
+            elif sa > sh and sa >= 0.45:
+                p_a = dec
+    trio = [p_h, p_d, p_a]
+    return trio if _valid_trio(trio) else None
+
+
+def fetch_smarkets_for_games(
+    games: List[Dict[str, Any]],
+    timeout: int = 8,
+) -> Tuple[Dict[str, Dict[str, Any]], Optional[str]]:
+    """Fetches live Smarkets exchange orderbook quotes for matched Top-5 games."""
+    if not games:
+        return {}, None
+    days = sorted({g["kick"][:10] for g in games if g.get("kick")})
+    raw_evs: List[Dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    try:
+        def _day_fetch(day: str) -> List[Dict[str, Any]]:
+            url = (
+                f"https://api.smarkets.com/v3/events/?type=football_match&state=upcoming"
+                f"&start_datetime_min={day}T00:00:00Z&start_datetime_max={day}T23:59:59Z&limit=200"
+            )
+            return (_http_json(url, timeout=timeout) or {}).get("events") or []
+
+        with ThreadPoolExecutor(4) as pool:
+            for evs in pool.map(_day_fetch, days[:6]):
+                for e in evs:
+                    eid = str(e.get("id") or "")
+                    slug = str(e.get("full_slug") or "")
+                    lg = next((v for k, v in _SMARKETS_SLUG_MAP.items() if k in slug), None)
+                    if not (eid and lg) or eid in seen_ids:
+                        continue
+                    name = str(e.get("name") or "")
+                    parts = re.split(r"\s+vs\.?\s+", name, maxsplit=1, flags=re.IGNORECASE)
+                    if len(parts) != 2:
+                        continue
+                    seen_ids.add(eid)
+                    raw_evs.append({
+                        "smarkets_id": eid,
+                        "league": lg,
+                        "home": parts[0].strip(),
+                        "away": parts[1].strip(),
+                        "kick": e.get("start_datetime") or "",
+                    })
+    except Exception as exc:
+        return {}, f"smarkets:list:{type(exc).__name__}"
+
+    if not raw_evs:
+        return {}, None
+
+    matched_pairs: List[Tuple[Dict[str, Any], Dict[str, Any]]] = []
+    for g in games:
+        lg_evs = [e for e in raw_evs if e["league"] == g.get("league")]
+        hit = match_event_to_game(g, lg_evs)
+        if hit:
+            matched_pairs.append((g, hit))
+
+    out: Dict[str, Dict[str, Any]] = {}
+
+    def _quote_one(pair: Tuple[Dict[str, Any], Dict[str, Any]]) -> Tuple[str, Optional[List[float]]]:
+        g, ev = pair
+        try:
+            mkts = (_http_json(f"https://api.smarkets.com/v3/events/{ev['smarkets_id']}/markets/", timeout=timeout) or {}).get("markets") or []
+            ft = next((m for m in mkts if (m.get("market_type") or {}).get("name") == "WINNER_3_WAY"), None)
+            if not ft:
+                return g["id"], None
+            mid = ft["id"]
+            cjs = _http_json(f"https://api.smarkets.com/v3/markets/{mid}/contracts/", timeout=timeout) or {}
+            qjs = _http_json(f"https://api.smarkets.com/v3/markets/{mid}/quotes/", timeout=timeout) or {}
+            trio = parse_smarkets_quote(ev["home"], ev["away"], cjs.get("contracts") or [], qjs)
+            return g["id"], trio
+        except Exception:
+            return g["id"], None
+
+    if matched_pairs:
+        with ThreadPoolExecutor(6) as pool:
+            for gid, trio in pool.map(_quote_one, matched_pairs):
+                if trio:
+                    out[gid] = {"title": BOOK_LABELS["smarkets"], "odds": trio}
+    return out, None
+
+
+# ---------------------------------------------------------------------------
+# Free Source 8: Nowgoal + Titan007 Curated Global 28-Book Crawler (zero key)
+# ---------------------------------------------------------------------------
+
+def parse_nowgoal_schedule(js_text: str) -> List[Dict[str, Any]]:
+    """Parses Nowgoal Ajax/SoccerAjax?type=6 JS array into Top-5 match IDs."""
+    leagues: Dict[int, str] = {}
+    for m in re.finditer(r"B\[(\d+)\]=\[(\d+),'([^']*)','([^']*)'", js_text or ""):
+        bidx = int(m.group(1))
+        lid = int(m.group(2))
+        if lid in NOWGOAL_LEAGUES:
+            leagues[bidx] = NOWGOAL_LEAGUES[lid]
+    if not leagues:
+        return []
+    events: List[Dict[str, Any]] = []
+    for m in re.finditer(r"A\[\d+\]=\[(\d+),(\d+),\d+,\d+,'([^']*)','([^']*)','(\d{4}),(\d{1,2}),(\d{1,2}),(\d{1,2}),(\d{1,2}),(\d{1,2})'", js_text or ""):
+        bidx = int(m.group(2))
+        lg = leagues.get(bidx)
+        if not lg:
+            continue
+        mid = m.group(1)
+        home = m.group(3).strip()
+        away = m.group(4).strip()
+        yr, mo0, dy, hh, mm, ss = (int(m.group(i)) for i in range(5, 11))
+        try:
+            kick = datetime(yr, mo0 + 1, dy, hh, mm, ss, tzinfo=UTC).isoformat()
+        except ValueError:
+            continue
+        events.append({
+            "titan_id": mid,
+            "league": lg,
+            "home": home,
+            "away": away,
+            "kick": kick,
+        })
+    return events
+
+
+def parse_titan007_1x2(js_text: str) -> Dict[str, Dict[str, Any]]:
+    """Extracts curated Tier-1 global bookmakers (live + opening odds) from 1x2d.titan007.com/{mid}.js."""
+    gm = re.search(r"var\s+game\s*=\s*Array\((.*?)\);", js_text or "", re.S)
+    if not gm:
+        return {}
+    books: Dict[str, Dict[str, Any]] = {}
+    for item in re.findall(r'"([^"]+)"', gm.group(1)):
+        parts = item.split("|")
+        if len(parts) < 13:
+            continue
+        cid = parts[0].strip()
+        bkey = TITAN_BOOKS.get(cid)
+        if not bkey or bkey in books:
+            continue
+        try:
+            init_trio = [round(float(parts[3]), 3), round(float(parts[4]), 3), round(float(parts[5]), 3)]
+        except (TypeError, ValueError):
+            init_trio = None
+        try:
+            cur_trio = [round(float(parts[10]), 3), round(float(parts[11]), 3), round(float(parts[12]), 3)]
+        except (TypeError, ValueError):
+            cur_trio = None
+        if not _valid_trio(cur_trio):
+            if _valid_trio(init_trio):
+                cur_trio = init_trio
+            else:
+                continue
+        entry: Dict[str, Any] = {
+            "title": BOOK_LABELS.get(bkey, parts[2].strip() or bkey),
+            "odds": cur_trio,
+        }
+        if _valid_trio(init_trio):
+            entry["init_odds"] = init_trio
+        books[bkey] = entry
+    return books
+
+
+def fetch_titan007_for_games(
+    games: List[Dict[str, Any]],
+    timeout: int = 9,
+) -> Tuple[Dict[str, Dict[str, Dict[str, Any]]], Optional[str]]:
+    """Maps upcoming ESPN Top-5 games to Titan007 match IDs and fetches 25+ Tier-1 bookmakers."""
+    if not games:
+        return {}, None
+    # Nowgoal schedule day is UTC+8; fetch union of UTC date and UTC+8 date for all upcoming games
+    date_set: set[str] = set()
+    for g in games:
+        try:
+            dt = _parse_iso(g["kick"])
+            date_set.add(dt.date().isoformat())
+            date_set.add((dt + timedelta(hours=8)).date().isoformat())
+        except Exception:
+            continue
+    days = sorted(date_set)[:8]
+
+    sched_events: List[Dict[str, Any]] = []
+    seen_mids: set[str] = set()
+    try:
+        def _fetch_day(day: str) -> List[Dict[str, Any]]:
+            txt = _http_text(f"https://www.nowgoal26.com/Ajax/SoccerAjax?type=6&date={day}", timeout=timeout)
+            return parse_nowgoal_schedule(txt)
+
+        with ThreadPoolExecutor(5) as pool:
+            for evs in pool.map(_fetch_day, days):
+                for ev in evs:
+                    if ev["titan_id"] not in seen_mids:
+                        seen_mids.add(ev["titan_id"])
+                        sched_events.append(ev)
+    except Exception as exc:
+        return {}, f"nowgoal:sched:{type(exc).__name__}"
+
+    if not sched_events:
+        return {}, None
+
+    matched: List[Tuple[str, str]] = []
+    for g in games:
+        lg_evs = [e for e in sched_events if e["league"] == g.get("league")]
+        hit = match_event_to_game(g, lg_evs)
+        if hit:
+            matched.append((g["id"], hit["titan_id"]))
+
+    per_game: Dict[str, Dict[str, Dict[str, Any]]] = {}
+
+    def _fetch_1x2(pair: Tuple[str, str]) -> Tuple[str, Dict[str, Dict[str, Any]]]:
+        gid, mid = pair
+        try:
+            txt = _http_text(f"https://1x2d.titan007.com/{mid}.js", timeout=timeout)
+            return gid, parse_titan007_1x2(txt)
+        except Exception:
+            return gid, {}
+
+    if matched:
+        with ThreadPoolExecutor(8) as pool:
+            for gid, books in pool.map(_fetch_1x2, matched):
+                if books:
+                    per_game[gid] = books
+    return per_game, None
+
+
+# ---------------------------------------------------------------------------
+# Free Source 9: OddsMath Public JSON (automatic complement / fallback)
+# ---------------------------------------------------------------------------
+
+def parse_oddsmath_day(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Extracts Top-5 match IDs from OddsMath events-by-day.json."""
+    out: List[Dict[str, Any]] = []
+    data = (payload or {}).get("data") or {}
+    if not isinstance(data, dict):
+        return out
+    for lid, lobj in data.items():
+        lg = ODDSMATH_LEAGUES.get(str(lid))
+        if not lg:
+            continue
+        for ev_id, ev in (lobj.get("events") or {}).items():
+            home = ev.get("hometeam_name")
+            away = ev.get("awayteam_name")
+            t_str = str(ev.get("time") or "").strip()
+            if not (home and away and t_str):
+                continue
+            kick = t_str.replace(" ", "T") + "Z" if "T" not in t_str else t_str
+            out.append({
+                "om_id": str(ev_id),
+                "league": lg,
+                "home": home,
+                "away": away,
+                "kick": kick,
+            })
+    return out
+
+
+def parse_oddsmath_live(payload: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """Extracts bookmaker 1X2 odds from OddsMath live-odds.json."""
+    books: Dict[str, Dict[str, Any]] = {}
+    data = (payload or {}).get("data") or {}
+    if not isinstance(data, dict):
+        return books
+    for raw_name, bobj in data.items():
+        bkey = ODDSMATH_BOOKS.get(raw_name)
+        if not bkey or not isinstance(bobj, dict):
+            continue
+        lv = bobj.get("live") or {}
+        try:
+            trio = [round(float(lv["1"]), 3), round(float(lv["X"]), 3), round(float(lv["2"]), 3)]
+        except (KeyError, TypeError, ValueError):
+            continue
+        if _valid_trio(trio):
+            books[bkey] = {"title": BOOK_LABELS.get(bkey, raw_name), "odds": trio}
+    return books
+
+
+def fetch_oddsmath_for_games(
+    games: List[Dict[str, Any]],
+    timeout: int = 9,
+) -> Tuple[Dict[str, Dict[str, Dict[str, Any]]], Optional[str]]:
+    """Fetches OddsMath multi-book odds as complement/fallback for games with sparse coverage."""
+    if not games:
+        return {}, None
+    days = sorted({g["kick"][:10] for g in games if g.get("kick")})[:6]
+    day_evs: List[Dict[str, Any]] = []
+    try:
+        def _day(d: str) -> List[Dict[str, Any]]:
+            u = f"https://www.oddsmath.com/api/v1/events-by-day.json/?language=en&country_code=GB&timezone=UTC&day={d}&grouping_mode=0"
+            return parse_oddsmath_day(_http_json(u, timeout=timeout))
+
+        with ThreadPoolExecutor(4) as pool:
+            for evs in pool.map(_day, days):
+                day_evs.extend(evs)
+    except Exception as exc:
+        return {}, f"oddsmath:day:{type(exc).__name__}"
+
+    matched: List[Tuple[str, str]] = []
+    for g in games:
+        lg_evs = [e for e in day_evs if e["league"] == g.get("league")]
+        hit = match_event_to_game(g, lg_evs)
+        if hit:
+            matched.append((g["id"], hit["om_id"]))
+
+    per_game: Dict[str, Dict[str, Dict[str, Any]]] = {}
+
+    def _one(pair: Tuple[str, str]) -> Tuple[str, Dict[str, Dict[str, Any]]]:
+        gid, om_id = pair
+        try:
+            u = f"https://www.oddsmath.com/api/v1/live-odds.json/?event_id={om_id}&cat_id=0&include_exchanges=1&language=en&country_code=GB"
+            return gid, parse_oddsmath_live(_http_json(u, timeout=timeout))
+        except Exception:
+            return gid, {}
+
+    if matched:
+        with ThreadPoolExecutor(6) as pool:
+            for gid, books in pool.map(_one, matched):
+                if books:
+                    per_game[gid] = books
+    return per_game, None
+
+
+# ---------------------------------------------------------------------------
 # Optional Source 5: The Odds API v4 (only if ODDS_API_KEY env var is set)
 # ---------------------------------------------------------------------------
 
@@ -688,11 +1376,24 @@ def match_event_to_game(game: Dict[str, Any], events: List[Dict[str, Any]]) -> O
     return best_ev
 
 
+def _weighted_probs(
+    keys: List[str],
+    probs_by_book: Dict[str, Tuple[float, float, float]],
+    weights: Dict[str, float],
+) -> Optional[List[float]]:
+    w_sum = sum(weights.get(k, 1.0) for k in keys)
+    if w_sum <= 0:
+        return None
+    raw = [sum(probs_by_book[k][i] * weights.get(k, 1.0) for k in keys) / w_sum for i in range(3)]
+    s = sum(raw)
+    return [round(x / s, 5) for x in raw] if s > 0 else None
+
+
 def summarize_books(
     books: Dict[str, Dict[str, Any]],
     dk_current: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Computes sharp benchmark, multi-book consensus, dispersion, and best odds."""
+    """Computes tiered sharp/asian/retail consensus, cross-book divergence, dispersion, and best odds."""
     merged: Dict[str, Dict[str, Any]] = {k: dict(v) for k, v in (books or {}).items()}
     if dk_current and all(k in dk_current for k in ("h", "d", "a")):
         dk_trio = [float(dk_current["h"]), float(dk_current["d"]), float(dk_current["a"])]
@@ -713,15 +1414,36 @@ def summarize_books(
         return {}
 
     n = len(probs_by_book)
-    cons = [round(sum(p[i] for p in probs_by_book.values()) / n, 5) for i in range(3)]
-    s_cons = sum(cons)
-    cons = [round(x / s_cons, 5) for x in cons]
+    all_keys = list(probs_by_book.keys())
+    # Margin-precision weighted consensus across all books (low-margin books carry higher signal weight)
+    margin_weights = {
+        k: min(4000.0, 1.0 / (max(overrounds[k] - 1.0, 0.015) ** 2))
+        for k in all_keys
+    }
+    cons = _weighted_probs(all_keys, probs_by_book, margin_weights) or [
+        round(sum(p[i] for p in probs_by_book.values()) / n, 5) for i in range(3)
+    ]
+
+    # Tier breakdown: sharp exchanges/Pinnacle vs Asian sharp/major vs EU/US retail
+    sharp_keys = [k for k in all_keys if k in SHARP_WEIGHTS]
+    sharp_pure_keys = [k for k in all_keys if BOOK_TIERS.get(k) == "sharp"]
+    asian_keys = [k for k in all_keys if BOOK_TIERS.get(k) == "asian"]
+    retail_keys = [k for k in all_keys if BOOK_TIERS.get(k, "retail") == "retail"]
 
     sharp_key = next((k for k in SHARP_PRIORITY if k in probs_by_book), None)
+    sharp_composite = _weighted_probs(sharp_keys, probs_by_book, SHARP_WEIGHTS) if sharp_keys else None
+    asian_cons = _weighted_probs(asian_keys, probs_by_book, margin_weights) if asian_keys else None
+    retail_cons = _weighted_probs(retail_keys, probs_by_book, margin_weights) if retail_keys else None
+
     if sharp_key is not None:
-        sharp_probs = [round(x, 5) for x in probs_by_book[sharp_key]]
+        # Use multi-venue sharp composite when >= 2 sharp venues exist (Pinnacle anchored at highest weight)
+        sharp_probs = sharp_composite if (sharp_composite and len(sharp_keys) >= 2) else [round(x, 5) for x in probs_by_book[sharp_key]]
         sharp_odds = list(merged[sharp_key]["odds"])
         sharp_source = BOOK_LABELS.get(sharp_key, sharp_key)
+    elif sharp_composite is not None:
+        sharp_probs = sharp_composite
+        sharp_odds = [round(1.0 / max(1e-6, p), 3) for p in sharp_probs]
+        sharp_source = f"亚洲尖峰({len(sharp_keys)}家)"
     else:
         sharp_probs = list(cons)
         sharp_odds = [round(1.0 / max(1e-6, p), 3) for p in cons]
@@ -731,6 +1453,59 @@ def summarize_books(
         round(max(p[i] for p in probs_by_book.values()) - min(p[i] for p in probs_by_book.values()), 5)
         for i in range(3)
     ]
+    mean_unw = [sum(p[i] for p in probs_by_book.values()) / n for i in range(3)]
+    std = [
+        round(math.sqrt(sum((p[i] - mean_unw[i]) ** 2 for p in probs_by_book.values()) / n), 5)
+        for i in range(3)
+    ]
+
+    # Smart-money vs retail divergence & Asian vs EU divergence
+    sharp_vs_retail = (
+        [round(sharp_probs[i] - retail_cons[i], 5) for i in range(3)]
+        if (sharp_composite and retail_cons)
+        else [0.0, 0.0, 0.0]
+    )
+    asian_vs_eu = (
+        [round(asian_cons[i] - retail_cons[i], 5) for i in range(3)]
+        if (asian_cons and retail_cons)
+        else [0.0, 0.0, 0.0]
+    )
+
+    # Cross-book opening-to-current movement breadth (using per-bookmaker init_odds when present)
+    open_deltas: Dict[str, List[float]] = {}
+    for k in all_keys:
+        io = merged[k].get("init_odds")
+        if _valid_trio(io):
+            p0 = power_devig(float(io[0]), float(io[1]), float(io[2]))
+            open_deltas[k] = [probs_by_book[k][i] - p0[i] for i in range(3)]
+    open_move: Optional[Dict[str, Any]] = None
+    if len(open_deltas) >= 3:
+        avg_d = [round(sum(v[i] for v in open_deltas.values()) / len(open_deltas), 5) for i in range(3)]
+        lead = max(range(3), key=lambda i: avg_d[i])
+        agree_n = sum(1 for v in open_deltas.values() if v[lead] >= 0.005)
+        open_move = {
+            "total": len(open_deltas),
+            "agree": agree_n,
+            "lead_side": lead if avg_d[lead] >= 0.006 else None,
+            "avg_delta": avg_d,
+        }
+
+    # Cross-book market verdict for quick win/draw/loss intelligence
+    max_svr = max(sharp_vs_retail)
+    min_svr = min(sharp_vs_retail)
+    max_std = max(std)
+    if max_svr >= 0.012 and len(sharp_keys) >= 2 and len(retail_keys) >= 3:
+        market_verdict = "尖峰领涨·软庄滞后"
+    elif open_move and open_move["total"] >= 10 and open_move["lead_side"] is not None and (open_move["agree"] / open_move["total"]) >= 0.70 and open_move["avg_delta"][open_move["lead_side"]] >= 0.012:
+        market_verdict = f"全市场共振({open_move['agree']}/{open_move['total']}家)"
+    elif min_svr <= -0.015 and len(sharp_keys) >= 2 and len(retail_keys) >= 3:
+        market_verdict = "散户虚热警示"
+    elif max_std >= 0.018:
+        market_verdict = "机构分歧显著"
+    elif max_std <= 0.008 and n >= 10:
+        market_verdict = "机构高度一致"
+    else:
+        market_verdict = "市场定价均衡"
 
     best_odds: List[float] = []
     best_books: List[str] = []
@@ -739,28 +1514,51 @@ def summarize_books(
         best_odds.append(round(float(merged[bk]["odds"][i]), 3))
         best_books.append(merged[bk]["title"])
 
+    tier_rank = {"sharp": 0, "asian": 1, "low_margin": 2, "retail": 3}
     order_rank = {k: idx for idx, k in enumerate(SHARP_PRIORITY)}
-    ordered_keys = sorted(probs_by_book.keys(), key=lambda k: (order_rank.get(k, 99), k == "draftkings", k))
-    book_rows = [
-        {
+    ordered_keys = sorted(
+        probs_by_book.keys(),
+        key=lambda k: (tier_rank.get(BOOK_TIERS.get(k, "retail"), 3), order_rank.get(k, 99), overrounds[k], k),
+    )
+    book_rows = []
+    for k in ordered_keys:
+        row: Dict[str, Any] = {
             "key": k,
             "name": merged[k]["title"],
+            "tier": BOOK_TIERS.get(k, "retail"),
             "odds": merged[k]["odds"],
             "probs": [round(x, 4) for x in probs_by_book[k]],
             "margin": round((overrounds[k] - 1.0) * 100.0, 2),
         }
-        for k in ordered_keys
-    ]
+        if _valid_trio(merged[k].get("init_odds")):
+            row["init_odds"] = merged[k]["init_odds"]
+        book_rows.append(row)
 
     return {
         "book_count": n,
         "has_sharp": sharp_key is not None,
         "sharp_key": sharp_key,
         "sharp_source": sharp_source,
+        "sharp_venues": len(sharp_keys),
         "sharp_odds": sharp_odds,
         "sharp_probs": sharp_probs,
         "consensus": cons,
+        "tier_probs": {
+            "sharp": sharp_composite,
+            "asian": asian_cons,
+            "retail": retail_cons,
+        },
+        "tier_counts": {
+            "sharp": len(sharp_pure_keys),
+            "asian": len(asian_keys),
+            "retail": len(retail_keys),
+        },
+        "sharp_vs_retail": sharp_vs_retail,
+        "asian_vs_eu": asian_vs_eu,
+        "std": std,
         "dispersion": dispersion,
+        "open_move": open_move,
+        "market_verdict": market_verdict,
         "best_odds": best_odds,
         "best_books": best_books,
         "books": book_rows,
@@ -965,47 +1763,105 @@ def _collect_free_sources(
     leagues_present: List[str],
     games: List[Dict[str, Any]],
     now: datetime,
-) -> Tuple[Dict[str, List[Dict[str, Any]]], Dict[str, List[float]], Dict[str, int], List[str]]:
-    """Concurrently crawls Pinnacle, Unibet/Kambi, Polymarket, and ESPN Bet365 (all free, zero key)."""
+) -> Tuple[
+    Dict[str, List[Dict[str, Any]]],
+    Dict[str, List[float]],
+    Dict[str, Dict[str, Any]],
+    Dict[str, Dict[str, Dict[str, Any]]],
+    Dict[str, int],
+    List[str],
+]:
+    """Concurrently crawls 8 free zero-key pipelines (30+ global bookmakers & exchanges)."""
     by_league: Dict[str, List[Dict[str, Any]]] = {lg: [] for lg in leagues_present}
-    source_hits = {"pinnacle": 0, "polymarket": 0, "unibet": 0, "bet365": 0}
+    source_hits = {
+        "pinnacle": 0,
+        "polymarket": 0,
+        "kalshi": 0,
+        "smarkets": 0,
+        "unibet": 0,
+        "bet365": 0,
+        "norsk_tipping": 0,
+        "titan007": 0,
+        "oddsmath": 0,
+    }
     errors: List[str] = []
+    targets = [g for g in games if g.get("league") in SPORT_KEYS]
 
+    # Run per-league APIs + cross-league crawlers concurrently
     jobs: List[Tuple[str, str]] = []
     for lg in leagues_present:
         jobs.append(("pinnacle", lg))
         jobs.append(("unibet", lg))
         jobs.append(("polymarket", lg))
+        jobs.append(("kalshi", lg))
 
-    def run_job(job: Tuple[str, str]) -> Tuple[str, str, List[Dict[str, Any]], Optional[str]]:
+    def run_league_job(job: Tuple[str, str]) -> Tuple[str, str, List[Dict[str, Any]], Optional[str]]:
         src, lg = job
         if src == "pinnacle":
             evs, err = fetch_pinnacle_league(lg)
         elif src == "unibet":
             evs, err = fetch_kambi_league(lg)
-        else:
+        elif src == "polymarket":
             evs, err = fetch_polymarket_league(lg, now)
+        else:
+            evs, err = fetch_kalshi_league(lg)
         return src, lg, evs, err
 
-    with ThreadPoolExecutor(6) as pool:
-        for src, lg, evs, err in pool.map(run_job, jobs):
-            if err:
-                errors.append(err)
-            if evs:
-                by_league[lg].extend(evs)
-                source_hits[src] += len(evs)
-
-    # Fetch Bet365 odds from ESPN Core API for upcoming priced games
     bet365_map: Dict[str, List[float]] = {}
-    targets = [g for g in games if g.get("league") in SPORT_KEYS]
-    if targets:
-        with ThreadPoolExecutor(4) as pool:
-            for gid, trio in pool.map(fetch_espn_bet365, targets):
-                if trio:
-                    bet365_map[gid] = trio
-                    source_hits["bet365"] += 1
+    smarkets_map: Dict[str, Dict[str, Any]] = {}
+    titan_map: Dict[str, Dict[str, Dict[str, Any]]] = {}
 
-    return by_league, bet365_map, source_hits, errors
+    with ThreadPoolExecutor(6) as outer:
+        fut_norsk = outer.submit(fetch_norsk_tipping)
+        fut_smarkets = outer.submit(fetch_smarkets_for_games, targets)
+        fut_titan = outer.submit(fetch_titan007_for_games, targets)
+
+        with ThreadPoolExecutor(8) as lpool:
+            for src, lg, evs, err in lpool.map(run_league_job, jobs):
+                if err:
+                    errors.append(err)
+                if evs:
+                    by_league[lg].extend(evs)
+                    source_hits[src] += len(evs)
+
+        if targets:
+            with ThreadPoolExecutor(4) as bpool:
+                for gid, trio in bpool.map(fetch_espn_bet365, targets):
+                    if trio:
+                        bet365_map[gid] = trio
+                        source_hits["bet365"] += 1
+
+        norsk_by_lg, err_nk = fut_norsk.result()
+        if err_nk:
+            errors.append(err_nk)
+        for lg, evs in (norsk_by_lg or {}).items():
+            if lg in by_league and evs:
+                by_league[lg].extend(evs)
+                source_hits["norsk_tipping"] += len(evs)
+
+        smarkets_map, err_sm = fut_smarkets.result()
+        if err_sm:
+            errors.append(err_sm)
+        source_hits["smarkets"] = len(smarkets_map)
+
+        titan_map, err_tt = fut_titan.result()
+        if err_tt:
+            errors.append(err_tt)
+        source_hits["titan007"] = len(titan_map)
+
+    # Automatic OddsMath fallback/complement for any game with < 15 books from Titan007
+    sparse_games = [g for g in targets if len(titan_map.get(g["id"]) or {}) < 15]
+    if sparse_games:
+        om_map, err_om = fetch_oddsmath_for_games(sparse_games)
+        if err_om:
+            errors.append(err_om)
+        for gid, books in om_map.items():
+            dst = titan_map.setdefault(gid, {})
+            for bk, binfo in books.items():
+                dst.setdefault(bk, binfo)
+            source_hits["oddsmath"] += 1
+
+    return by_league, bet365_map, smarkets_map, titan_map, source_hits, errors
 
 
 def enrich(
@@ -1013,7 +1869,7 @@ def enrich(
     root: Path = Path("monitor"),
     enable_live_crawl: bool = True,
 ) -> Dict[str, Any]:
-    """Enriches snapshot['games'] in-place with free multi-book quotes, sharp benchmark & trend."""
+    """Enriches snapshot['games'] in-place with 25-30+ global bookmakers, sharp composite & trend."""
     now = _parse_iso(snapshot["asof"])
     api_key = (os.getenv("ODDS_API_KEY") or "").strip()
     regions = (os.getenv("ODDS_API_REGIONS") or "eu").strip()
@@ -1032,11 +1888,15 @@ def enrich(
 
     free_by_league: Dict[str, List[Dict[str, Any]]] = {lg: [] for lg in leagues_present}
     bet365_map: Dict[str, List[float]] = {}
-    source_hits = {"pinnacle": 0, "polymarket": 0, "unibet": 0, "bet365": 0}
+    smarkets_map: Dict[str, Dict[str, Any]] = {}
+    titan_map: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    source_hits: Dict[str, int] = {}
     errors: List[str] = []
 
     if enable_live_crawl and leagues_present:
-        free_by_league, bet365_map, source_hits, free_errs = _collect_free_sources(leagues_present, games, now)
+        free_by_league, bet365_map, smarkets_map, titan_map, source_hits, free_errs = _collect_free_sources(
+            leagues_present, games, now
+        )
         errors.extend(free_errs)
 
     # Optional The Odds API merge (only if ODDS_API_KEY is configured)
@@ -1077,12 +1937,21 @@ def enrich(
 
     matched_multi = 0
     sharp_matches = 0
+    max_books_seen = 0
+    unique_book_keys: set[str] = set()
     tick_batch: List[Dict[str, Any]] = []
+    hist_key_set = set(HISTORY_BOOK_KEYS)
+
     for g in games:
         lg = g.get("league")
+        gid = g["id"]
         merged_books: Dict[str, Dict[str, Any]] = {}
 
-        # Merge free crawler sources per source type so every source gets matched independently
+        # 1. Start with curated 28-book Titan007/OddsMath quotes (includes opening init_odds)
+        for bk, binfo in (titan_map.get(gid) or {}).items():
+            merged_books[bk] = dict(binfo)
+
+        # 2. Overlay direct real-time APIs (preserve init_odds from Titan007 when present)
         lg_free = free_by_league.get(lg) or []
         by_src: Dict[str, List[Dict[str, Any]]] = {}
         for ev in lg_free:
@@ -1093,16 +1962,28 @@ def enrich(
         for skey, ev_list in by_src.items():
             hit = match_event_to_game(g, ev_list)
             if hit:
-                merged_books.update(hit["books"])
+                for bk, binfo in hit["books"].items():
+                    prev_init = (merged_books.get(bk) or {}).get("init_odds")
+                    merged_books[bk] = dict(binfo)
+                    if prev_init and "init_odds" not in merged_books[bk]:
+                        merged_books[bk]["init_odds"] = prev_init
                 if hit.get("pinnacle_lines"):
                     pin_lines.update(hit["pinnacle_lines"])
 
-        # Merge Bet365 via direct ESPN game ID
-        b365 = bet365_map.get(g["id"])
-        if b365:
-            merged_books["bet365"] = {"title": "Bet365", "odds": b365}
+        if gid in smarkets_map:
+            prev_init = (merged_books.get("smarkets") or {}).get("init_odds")
+            merged_books["smarkets"] = dict(smarkets_map[gid])
+            if prev_init:
+                merged_books["smarkets"]["init_odds"] = prev_init
 
-        # Merge optional The Odds API cached events
+        b365 = bet365_map.get(gid)
+        if b365:
+            prev_init = (merged_books.get("bet365") or {}).get("init_odds")
+            merged_books["bet365"] = {"title": "Bet365", "odds": b365}
+            if prev_init:
+                merged_books["bet365"]["init_odds"] = prev_init
+
+        # 3. Merge optional The Odds API cached events
         api_events = ((cache.get("leagues") or {}).get(lg) or {}).get("events") or []
         if api_events:
             hit_api = match_event_to_game(g, api_events)
@@ -1114,7 +1995,9 @@ def enrich(
         if not summary:
             continue
 
-        gid = g["id"]
+        unique_book_keys.update(summary["_probs_map"].keys())
+        max_books_seen = max(max_books_seen, summary["book_count"])
+
         prior_series = new_history.get(gid) or []
         if prior_series:
             last_pt = prior_series[-1]
@@ -1132,6 +2015,8 @@ def enrich(
             except Exception:
                 pass
         if should_append:
+            compact_pmap = {k: v for k, v in summary["_probs_map"].items() if k in hist_key_set} or summary["_probs_map"]
+            compact_omap = {k: v for k, v in summary["_odds_map"].items() if k in hist_key_set} or summary["_odds_map"]
             pt_obj: Dict[str, Any] = {
                 "t": now.isoformat(),
                 "kick": g["kick"],
@@ -1139,8 +2024,10 @@ def enrich(
                 "sharp_source": summary["sharp_source"],
                 "sharp_probs": summary["sharp_probs"],
                 "consensus": summary["consensus"],
-                "probs_map": summary["_probs_map"],
-                "odds_map": summary["_odds_map"],
+                "sharp_vs_retail": summary["sharp_vs_retail"],
+                "std": summary["std"],
+                "probs_map": compact_pmap,
+                "odds_map": compact_omap,
             }
             if pin_lines:
                 pt_obj["lines"] = {k: pin_lines[k] for k in ("ah_line", "ah_eff", "total_line", "ou25_prob", "ah_limit") if k in pin_lines}
@@ -1157,6 +2044,9 @@ def enrich(
             "sharp_source": summary["sharp_source"],
             "sharp_probs": summary["sharp_probs"],
             "consensus": summary["consensus"],
+            "tier_probs": summary["tier_probs"],
+            "sharp_vs_retail": summary["sharp_vs_retail"],
+            "std": summary["std"],
             "odds_map": summary["_odds_map"],
         }
         if pin_lines:
@@ -1193,12 +2083,17 @@ def enrich(
         with (series_dir / f"{day_str}.jsonl").open("a", encoding="utf-8") as fh:
             fh.write(line + "\n")
 
-    active_sources = [BOOK_LABELS.get(k, k) for k, v in source_hits.items() if v > 0]
-    if any(g.get("current") for g in games):
-        active_sources.append("DraftKings")
+    tier_rank = {"sharp": 0, "asian": 1, "low_margin": 2, "retail": 3}
+    ordered_active = sorted(
+        unique_book_keys,
+        key=lambda k: (tier_rank.get(BOOK_TIERS.get(k, "retail"), 3), k),
+    )
+    active_sources = [BOOK_LABELS.get(k, k) for k in ordered_active]
     meta = {
         "enabled": True,
         "mode": "free+oddsapi" if api_key else "free_crawler",
+        "book_total": len(active_sources),
+        "max_books_per_match": max_books_seen,
         "sources": active_sources,
         "source_hits": source_hits,
         "fetched_api_leagues": fetched_api,
@@ -1209,8 +2104,8 @@ def enrich(
     }
     snapshot["multibook_meta"] = meta
     print(
-        f"Multibook mode={meta['mode']} sources={source_hits} "
-        f"matched={matched_multi} sharp={sharp_matches} errs={len(errors)}",
+        f"Multibook mode={meta['mode']} books={len(active_sources)} max/match={max_books_seen} "
+        f"sources={source_hits} matched={matched_multi} sharp={sharp_matches} errs={len(errors)}",
         flush=True,
     )
     return meta

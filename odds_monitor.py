@@ -255,10 +255,11 @@ def multibook_summary(s):
     games=[g for g in s['games'] if g.get('multibook')]
     if not games: return []
     out=['## 多家赔率对比与资金趋势','']
-    srcs=' / '.join(meta.get('sources') or ['DraftKings'])
+    srcs=' / '.join((meta.get('sources') or ['DraftKings'])[:12])
+    if len(meta.get('sources') or [])>12: srcs+=f" 等共 {len(meta['sources'])} 家"
     rem=(meta.get('quota') or {}).get('remaining')
     q_str=f" · OddsAPI 剩余 {rem}" if rem is not None else ''
-    out+=[f"已接入免费多源采集（**{srcs}**）：{meta.get('matched_multi',0)} 场多机构对齐，{meta.get('sharp_matches',0)} 场含尖峰/交易所基准（Pinnacle / Polymarket）{q_str}。[导出多庄表](multibook.csv)",'']
+    out+=[f"已接入免费多源采集（**{srcs}**）：单场最高 **{meta.get('max_books_per_match',0)} 家**机构同步对比，{meta.get('matched_multi',0)} 场多机构对齐，{meta.get('sharp_matches',0)} 场含尖峰/交易所复合基准{q_str}。[导出多庄表](multibook.csv)",'']
     active=[g for g in games if (g['multibook'].get('trend') or {}).get('tag') not in (None,'平稳','首次建档')]
     active.sort(key=lambda g:abs((g['multibook'].get('trend') or {}).get('lead_delta',0)),reverse=True)
     if active:
@@ -287,13 +288,19 @@ def multibook_detail(m):
     tr=mb.get('trend') or {}
     ls=tr.get('lead_side')
     dir_txt=(OUT[ls]+f" {100*tr['lead_delta']:+.2f}pp") if ls is not None else '无显著单边'
-    out=['',f"**多庄基准**　{mb['sharp_source']}（共 {mb['book_count']} 家）· 趋势 **{tr.get('tag','—')}**（{dir_txt}，同向 {tr.get('breadth_agree',0)}/{tr.get('breadth_total',mb['book_count'])}，已采样 {tr.get('samples',1)} 次）",'']
+    out=['',f"**多庄基准**　{mb['sharp_source']}（共 {mb['book_count']} 家 · 尖峰/交易所 {mb.get('sharp_venues',0)} 家 · {mb.get('market_verdict','—')}）· 趋势 **{tr.get('tag','—')}**（{dir_txt}，同向 {tr.get('breadth_agree',0)}/{tr.get('breadth_total',mb['book_count'])}，已采样 {tr.get('samples',1)} 次）",'']
+    tp=mb.get('tier_probs') or {}; svr=mb.get('sharp_vs_retail') or [0,0,0]; std=mb.get('std') or [0,0,0]
+    if tp.get('sharp') and tp.get('retail'):
+        sp_t=tp['sharp']; rt_t=tp['retail']; as_t=tp.get('asian')
+        as_s=f" · 亚洲大庄 {as_t[0]:.1%}/{as_t[1]:.1%}/{as_t[2]:.1%}" if as_t else ''
+        out+=[f"**分层共识**　尖峰 {sp_t[0]:.1%}/{sp_t[1]:.1%}/{sp_t[2]:.1%} vs 软庄 {rt_t[0]:.1%}/{rt_t[1]:.1%}/{rt_t[2]:.1%}{as_s} · 尖峰-软庄差 {100*svr[0]:+.1f}/{100*svr[1]:+.1f}/{100*svr[2]:+.1f}pp · 标准差 {100*max(std):.1f}pp",'']
     if mb.get('book_count',0)>=2:
-        out+=['| 机构 | 胜 / 平 / 负 | 去水概率 | 抽水 |','|---|---|---|---:|']
-        for b in mb.get('books',[])[:12]:
+        out+=['| 机构 | 层级 | 胜 / 平 / 负 | 去水概率 | 抽水 |','|---|---|---|---|---:|']
+        t_cn={'sharp':'尖峰','asian':'亚洲','low_margin':'低水','retail':'主流'}
+        for b in mb.get('books',[])[:30]:
             od=' / '.join(f"{x:.2f}" for x in b['odds'])
             pr=' / '.join(f"{x:.1%}" for x in b['probs'])
-            out.append(f"| {html.escape(b['name'])} | {od} | {pr} | {b['margin']:.1f}% |")
+            out.append(f"| {html.escape(b['name'])} | {t_cn.get(b.get('tier','retail'),'主流')} | {od} | {pr} | {b['margin']:.1f}% |")
         best=' / '.join(f"{mb['best_odds'][i]:.2f}({mb['best_books'][i]})" for i in range(3))
         out+=['',f"**各方向最高价**　{best}"]
     ticks=mb.get('recent_ticks') or []
@@ -310,14 +317,16 @@ def multibook_detail(m):
 def export_multibook(s):
     with (ROOT/'multibook.csv').open('w',newline='',encoding='utf-8-sig') as f:
         w=csv.writer(f)
-        w.writerow(['快照 JST','开赛 JST','联赛','主队','客队','机构数','尖峰基准','基准胜','基准平','基准负','共识胜','共识平','共识负','最大分歧','趋势标签','主导方向','累计变动','3h变动','同向比例','DK胜','DK平','DK负','赛事ID'])
+        w.writerow(['快照 JST','开赛 JST','联赛','主队','客队','机构数','尖峰数','尖峰基准','基准胜','基准平','基准负','共识胜','共识平','共识负','尖峰软庄差胜','尖峰软庄差平','尖峰软庄差负','最大标准差','最大分歧','跨庄判断','趋势标签','主导方向','累计变动','3h变动','同向比例','DK胜','DK平','DK负','赛事ID'])
         for m in s['games']:
             mb=m.get('multibook')
             if not mb: continue
             tr=mb.get('trend') or {};ls=tr.get('lead_side');q=m.get('current') or {}
             sp=mb['sharp_probs'];cp=mb['consensus'];r3=tr.get('recent_3h') or [0,0,0]
+            svr=mb.get('sharp_vs_retail') or [0,0,0]; std=mb.get('std') or [0,0,0]
             w.writerow([stamp(s['asof']),stamp(m['kick']),LG[m['league']],name(m['home']),name(m['away']),
-                        mb['book_count'],mb['sharp_source'],*sp,*cp,round(max(mb['dispersion']),5),
+                        mb['book_count'],mb.get('sharp_venues',0),mb['sharp_source'],*sp,*cp,*svr,
+                        round(max(std),5),round(max(mb['dispersion']),5),mb.get('market_verdict',''),
                         tr.get('tag',''),OUT[ls] if ls is not None else '',tr.get('lead_delta',0),
                         r3[ls] if ls is not None else 0,f"{tr.get('breadth_agree',0)}/{tr.get('breadth_total',mb['book_count'])}",
                         q.get('h',''),q.get('d',''),q.get('a',''),m['id']])
@@ -446,8 +455,12 @@ def export_web(s):
                           form_diff=d.get('form_diff'),rest=d.get('rest'),samples=d.get('samples')),
             lineup=m.get('lineup'),
             multibook=dict(book_count=mb.get('book_count',0),has_sharp=bool(mb.get('has_sharp')),
-                           sharp_source=mb.get('sharp_source'),sharp_probs=mb.get('sharp_probs'),
-                           consensus=mb.get('consensus'),dispersion=mb.get('dispersion'),
+                           sharp_source=mb.get('sharp_source'),sharp_venues=mb.get('sharp_venues',0),
+                           sharp_probs=mb.get('sharp_probs'),consensus=mb.get('consensus'),
+                           tier_probs=mb.get('tier_probs'),tier_counts=mb.get('tier_counts'),
+                           sharp_vs_retail=mb.get('sharp_vs_retail'),asian_vs_eu=mb.get('asian_vs_eu'),
+                           std=mb.get('std'),dispersion=mb.get('dispersion'),
+                           open_move=mb.get('open_move'),market_verdict=mb.get('market_verdict'),
                            best_odds=mb.get('best_odds'),best_books=mb.get('best_books'),
                            lines=mb.get('lines') or {},books=mb.get('books') or [],
                            trend=mb.get('trend') or {},series=series) if mb else None,

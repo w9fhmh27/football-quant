@@ -323,6 +323,14 @@ function render() {
       (fm.top_scores && fm.top_scores.length ? `比分 ${fm.top_scores.map(x => x[0]).join(' / ')}` : ''),
     ].filter(Boolean).join(' · ');
 
+    const tp = mb.tier_probs || {};
+    const intelLine = [
+      (mb.book_count ? `${mb.book_count}家` : ''),
+      (mb.market_verdict || ''),
+      (tp.sharp && tp.retail ? `尖峰 ${(tp.sharp[bestIdx]*100).toFixed(1)}% vs 软庄 ${(tp.retail[bestIdx]*100).toFixed(1)}%` : ''),
+      (mb.std ? `分歧 ${(Math.max(...mb.std)*100).toFixed(1)}pp` : ''),
+    ].filter(Boolean).join(' · ');
+
     const bookRows = (mb.books || []).map(b => `
       <tr>
         <td>${esc(b.name)}</td>
@@ -356,8 +364,9 @@ function render() {
         </div>
         ${cnBrief}
         <details>
-          <summary>详情 ▾</summary>
-          ${extraLine ? `<div style="font-size:12px;color:var(--muted);margin-top:6px">${esc(extraLine)}</div>` : ''}
+          <summary>详情${mb.book_count ? ` · ${mb.book_count}家` : ''} ▾</summary>
+          ${intelLine ? `<div style="font-size:12px;color:var(--blue);margin-top:6px">${esc(intelLine)}</div>` : ''}
+          ${extraLine ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(extraLine)}</div>` : ''}
           ${bookRows ? `<table><thead><tr><th>机构</th><th>主胜</th><th>平局</th><th>客胜</th></tr></thead><tbody>${bookRows}</tbody></table>` : ''}
           ${(mb.series || []).length >= 2 ? `<table><thead><tr><th>时间</th><th>主胜</th><th>平局</th><th>客胜</th></tr></thead><tbody>${tickRows}</tbody></table>` : ''}
         </details>
