@@ -268,11 +268,16 @@ class Checks(unittest.TestCase):
         tt=mb.parse_titan007_1x2('var game=Array("177|x|Pinnacle|1.80|3.90|4.10|0|0|0|0|1.95|3.95|3.75","2|x|Betfair|1.82|3.90|4.00|0|0|0|0|1.98|3.95|3.80","281|x|Bet 365|1.85|3.75|3.80|0|0|0|0|1.91|3.60|3.70","115|x|William Hill|1.85|3.75|3.80|0|0|0|0|1.91|3.75|3.60");')
         self.assertEqual(set(tt.keys()),{'pinnacle','betfair','bet365','williamhill'})
         self.assertEqual(tt['pinnacle']['init_odds'],[1.8,3.9,4.1])
-        # 5. OddsMath parser
+        # 5. OddsMath & BetExplorer parsers
         om_d=mb.parse_oddsmath_day({'data':{'1281':{'events':{'5168639':{'hometeam_name':'Brentford','awayteam_name':'Newcastle United','time':'2026-12-19 12:30:00'}}}}})
         self.assertEqual(len(om_d),1)
         om_l=mb.parse_oddsmath_live({'data':{'SBOBET':{'live':{'1':1.98,'X':3.50,'2':3.60}},'Betfair':{'live':{'1':2.00,'X':3.95,'2':3.85}}}})
         self.assertEqual(set(om_l.keys()),{'sbobet','betfair'})
+        be_f=mb.parse_betexplorer_fixtures('<a href="/football/england/premier-league/brentford-newcastle/61OFdvHb/"><span>Brentford</span> - <span>Newcastle</span></a>','eng.1')
+        self.assertEqual(len(be_f),1)
+        self.assertEqual(be_f[0]['be_id'],'61OFdvHb')
+        be_o=mb.parse_betexplorer_odds({'odds':'<tr data-bid="15"><td class="in-bookmaker-logo-link"><span>William Hill</span></td><td data-odd="1.91"></td><td data-odd="3.75"></td><td data-odd="3.60"></td></tr><tr data-bid="899"><td class="in-bookmaker-logo-link"><span>Cloudbet</span></td><td data-odd="1.93"></td><td data-odd="3.90"></td><td data-odd="3.65"></td></tr>'})
+        self.assertEqual(set(be_o.keys()),{'williamhill','cloudbet'})
         # 6. Tiered sharp-vs-retail divergence verdict
         books={
             'pinnacle':{'title':'Pinnacle','odds':[1.80,3.80,4.60]},

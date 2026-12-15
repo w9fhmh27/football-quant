@@ -121,6 +121,8 @@ BOOK_TIERS: Dict[str, str] = {
     "marathon": "low_margin",
     "marathonbet": "low_margin",
     "onexbet": "low_margin",
+    "cloudbet": "low_margin",
+    "megapari": "low_margin",
 }
 
 BOOK_LABELS: Dict[str, str] = {
@@ -172,6 +174,43 @@ BOOK_LABELS: Dict[str, str] = {
     "nordicbet": "NordicBet",
     "suprabets": "Suprabets",
     "fezbet": "FEZbet",
+    "sport888": "888sport",
+    "betfair_sb": "Betfair SB",
+    "cloudbet": "Cloudbet",
+    "stake": "Stake.com",
+    "roobet": "Roobet",
+    "duelbits": "Duelbits",
+    "megapari": "Megapari",
+    "rainbet": "Rainbet",
+    "betsio": "Bets.io",
+}
+
+BETEXPLORER_PATHS: Dict[str, str] = {
+    "eng.1": "/football/england/premier-league/fixtures/",
+    "esp.1": "/football/spain/laliga/fixtures/",
+    "ita.1": "/football/italy/serie-a/fixtures/",
+    "ger.1": "/football/germany/bundesliga/fixtures/",
+    "fra.1": "/football/france/ligue-1/fixtures/",
+}
+
+BETEXPLORER_BOOKS: Dict[str, str] = {
+    "betfair exchange": "betfair",
+    "betfair": "betfair_sb",
+    "william hill": "williamhill",
+    "bwin": "bwin",
+    "betsson": "betsson",
+    "888sport": "sport888",
+    "cloudbet": "cloudbet",
+    "stake.com": "stake",
+    "roobet": "roobet",
+    "duelbits": "duelbits",
+    "megapari": "megapari",
+    "rainbet": "rainbet",
+    "bets.io": "betsio",
+    "bet365": "bet365",
+    "unibet": "unibet",
+    "betway": "betway",
+    "1xbet": "onexbet",
 }
 
 # Curated Tier-1 global independent bookmakers on Titan007/Nowgoal (cid -> canonical key)
@@ -1124,22 +1163,37 @@ def fetch_titan007_for_games(
 
     sched_events: List[Dict[str, Any]] = []
     seen_mids: set[str] = set()
-    try:
-        def _fetch_day(day: str) -> List[Dict[str, Any]]:
-            txt = _http_text(f"https://www.nowgoal26.com/Ajax/SoccerAjax?type=6&date={day}", timeout=timeout)
-            return parse_nowgoal_schedule(txt)
+    mirrors = (
+        "https://www.nowgoal26.com",
+        "https://www.nowgoal.net",
+        "https://live.nowgoal.life",
+    )
+    last_err: Optional[str] = None
+    for base in mirrors:
+        try:
+            def _fetch_day(day: str, _base: str = base) -> List[Dict[str, Any]]:
+                txt = _http_text(
+                    f"{_base}/Ajax/SoccerAjax?type=6&date={day}",
+                    timeout=timeout,
+                    headers={"Referer": f"{_base}/football/fixture", "X-Requested-With": "XMLHttpRequest"},
+                )
+                return parse_nowgoal_schedule(txt)
 
-        with ThreadPoolExecutor(5) as pool:
-            for evs in pool.map(_fetch_day, days):
-                for ev in evs:
-                    if ev["titan_id"] not in seen_mids:
-                        seen_mids.add(ev["titan_id"])
-                        sched_events.append(ev)
-    except Exception as exc:
-        return {}, f"nowgoal:sched:{type(exc).__name__}"
+            with ThreadPoolExecutor(5) as pool:
+                for evs in pool.map(_fetch_day, days):
+                    for ev in evs:
+                        if ev["titan_id"] not in seen_mids:
+                            seen_mids.add(ev["titan_id"])
+                            sched_events.append(ev)
+            if sched_events:
+                last_err = None
+                break
+        except Exception as exc:
+            last_err = f"nowgoal:sched:{type(exc).__name__}"
+            continue
 
     if not sched_events:
-        return {}, None
+        return {}, last_err
 
     matched: List[Tuple[str, str]] = []
     for g in games:
@@ -1251,6 +1305,125 @@ def fetch_oddsmath_for_games(
         try:
             u = f"https://www.oddsmath.com/api/v1/live-odds.json/?event_id={om_id}&cat_id=0&include_exchanges=1&language=en&country_code=GB"
             return gid, parse_oddsmath_live(_http_json(u, timeout=timeout))
+        except Exception:
+            return gid, {}
+
+    if matched:
+        with ThreadPoolExecutor(6) as pool:
+            for gid, books in pool.map(_one, matched):
+                if books:
+                    per_game[gid] = books
+    return per_game, None
+
+
+# ---------------------------------------------------------------------------
+# Free Source 10: BetExplorer Global 17-Book Crawler (US/EU cloud-friendly)
+# ---------------------------------------------------------------------------
+
+def parse_betexplorer_fixtures(html_text: str, league: str) -> List[Dict[str, Any]]:
+    """Extracts chronological upcoming match IDs and teams from a BetExplorer fixtures page."""
+    out: List[Dict[str, Any]] = []
+    seen: set[str] = set()
+    for href, mid, inner in re.findall(
+        r'href="(/football/[^/]+/[^/]+/[^/]+/([A-Za-z0-9]{8})/)"[^>]*>(.*?)</a>',
+        html_text or "",
+        re.S,
+    ):
+        if mid in seen:
+            continue
+        teams = [re.sub(r"<[^>]+>", "", x).strip() for x in re.findall(r"<span>(.*?)</span>", inner, re.S)]
+        if len(teams) != 2 or not teams[0] or not teams[1]:
+            continue
+        seen.add(mid)
+        out.append({
+            "be_id": mid,
+            "href": href,
+            "league": league,
+            "home": teams[0],
+            "away": teams[1],
+        })
+    return out
+
+
+def parse_betexplorer_odds(payload: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """Extracts 1X2 odds for all mapped bookmakers from BetExplorer /match-odds/.../odds/ JSON."""
+    html_body = (payload or {}).get("odds") or ""
+    if not html_body:
+        return {}
+    books: Dict[str, Dict[str, Any]] = {}
+    for _bid, row in re.findall(r'<tr[^>]*data-bid="(\d+)"[^>]*>(.*?)</tr>', html_body, re.S):
+        name_m = re.search(r'class="in-bookmaker-logo-link"[^>]*>.*?<span[^>]*>([^<]+)<', row, re.S) or re.search(r'title="([^"]+)"', row)
+        if not name_m:
+            continue
+        raw_name = name_m.group(1).strip()
+        bkey = BETEXPLORER_BOOKS.get(raw_name.lower())
+        if not bkey or bkey in books:
+            continue
+        vals = re.findall(r'data-odd="([0-9.]+)"', row)
+        if len(vals) < 3:
+            continue
+        try:
+            trio = [round(float(vals[0]), 3), round(float(vals[1]), 3), round(float(vals[2]), 3)]
+        except ValueError:
+            continue
+        if _valid_trio(trio):
+            books[bkey] = {"title": BOOK_LABELS.get(bkey, raw_name), "odds": trio}
+    return books
+
+
+def fetch_betexplorer_for_games(
+    leagues_present: List[str],
+    games: List[Dict[str, Any]],
+    timeout: int = 9,
+) -> Tuple[Dict[str, Dict[str, Dict[str, Any]]], Optional[str]]:
+    """Fetches BetExplorer 17-book European/crypto odds for upcoming Top-5 games."""
+    if not games or not leagues_present:
+        return {}, None
+    by_lg: Dict[str, List[Dict[str, Any]]] = {}
+    try:
+        def _fetch_lg(lg: str) -> Tuple[str, List[Dict[str, Any]]]:
+            p = BETEXPLORER_PATHS.get(lg)
+            if not p:
+                return lg, []
+            txt = _http_text("https://www.betexplorer.com" + p, timeout=timeout)
+            return lg, parse_betexplorer_fixtures(txt, lg)
+
+        with ThreadPoolExecutor(5) as pool:
+            for lg, evs in pool.map(_fetch_lg, leagues_present):
+                by_lg[lg] = evs
+    except Exception as exc:
+        return {}, f"betexplorer:list:{type(exc).__name__}"
+
+    matched: List[Tuple[str, str, str]] = []
+    for g in games:
+        lg_evs = by_lg.get(g.get("league") or "") or []
+        best = None
+        best_sc = 0.0
+        # Chronological list: pick first exact match or highest similarity match
+        for ev in lg_evs:
+            sh = team_similarity(g["home"], ev["home"])
+            sa = team_similarity(g["away"], ev["away"])
+            if sh >= 0.6 and sa >= 0.6:
+                sc = sh + sa
+                if sc > best_sc:
+                    best_sc = sc
+                    best = ev
+                    if sc >= 1.95:
+                        break
+        if best:
+            matched.append((g["id"], best["be_id"], best["href"]))
+
+    per_game: Dict[str, Dict[str, Dict[str, Any]]] = {}
+
+    def _one(triple: Tuple[str, str, str]) -> Tuple[str, Dict[str, Dict[str, Any]]]:
+        gid, mid, href = triple
+        try:
+            txt = _http_text(
+                f"https://www.betexplorer.com/match-odds/{mid}/1/1x2/odds/?lang=en",
+                timeout=timeout,
+                headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www.betexplorer.com" + href},
+            )
+            return gid, parse_betexplorer_odds(json.loads(txt))
         except Exception:
             return gid, {}
 
@@ -1782,6 +1955,7 @@ def _collect_free_sources(
         "bet365": 0,
         "norsk_tipping": 0,
         "titan007": 0,
+        "betexplorer": 0,
         "oddsmath": 0,
     }
     errors: List[str] = []
@@ -1811,10 +1985,11 @@ def _collect_free_sources(
     smarkets_map: Dict[str, Dict[str, Any]] = {}
     titan_map: Dict[str, Dict[str, Dict[str, Any]]] = {}
 
-    with ThreadPoolExecutor(6) as outer:
+    with ThreadPoolExecutor(7) as outer:
         fut_norsk = outer.submit(fetch_norsk_tipping)
         fut_smarkets = outer.submit(fetch_smarkets_for_games, targets)
         fut_titan = outer.submit(fetch_titan007_for_games, targets)
+        fut_be = outer.submit(fetch_betexplorer_for_games, leagues_present, targets)
 
         with ThreadPoolExecutor(8) as lpool:
             for src, lg, evs, err in lpool.map(run_league_job, jobs):
@@ -1849,8 +2024,17 @@ def _collect_free_sources(
             errors.append(err_tt)
         source_hits["titan007"] = len(titan_map)
 
-    # Automatic OddsMath fallback/complement for any game with < 15 books from Titan007
-    sparse_games = [g for g in targets if len(titan_map.get(g["id"]) or {}) < 15]
+        be_map, err_be = fut_be.result()
+        if err_be:
+            errors.append(err_be)
+        for gid, books in be_map.items():
+            dst = titan_map.setdefault(gid, {})
+            for bk, binfo in books.items():
+                dst.setdefault(bk, binfo)
+            source_hits["betexplorer"] += 1
+
+    # Automatic OddsMath complement for any game with < 22 aggregator books (adds SBOBET/Marathon/Betfair/Suprabets/FEZbet)
+    sparse_games = [g for g in targets if len(titan_map.get(g["id"]) or {}) < 22]
     if sparse_games:
         om_map, err_om = fetch_oddsmath_for_games(sparse_games)
         if err_om:
