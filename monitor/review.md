@@ -2,7 +2,7 @@
 
 [返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)
 
-更新于 12/19 15:22 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
+更新于 12/19 15:32 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
 
 已跟踪 43 场，已锁定待结算 5 场。
 
@@ -58,7 +58,7 @@
 | 12/19 23:30 | FC Augsburg vs SC Paderborn 07 | 放弃  | 待赛果 |  |
 | 12/19 23:30 | Bayer Leverkusen vs Eintracht Frankfurt | 放弃  | 待赛果 |  |
 | 12/19 23:00 | Sassuolo vs Parma | 放弃  | 待赛果 |  |
-| 12/19 22:00 | Sevilla vs Racing Santander | 观望  | 待赛果 |  |
+| 12/19 22:00 | Sevilla vs Racing Santander | 放弃  | 待赛果 |  |
 | 12/19 21:30 | Brentford vs Newcastle United | 放弃  | 待赛果 |  |
 | 12/19 04:45 | Lecce vs Internazionale | 放弃  | 1–5 |  |
 | 12/19 04:30 | Bayern Munich vs Werder Bremen | 放弃  | 2–0 |  |
