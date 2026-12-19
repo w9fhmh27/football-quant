@@ -2,7 +2,7 @@
 
 [返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)
 
-更新于 12/19 14:42 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
+更新于 12/19 14:52 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
 
 已跟踪 43 场，已锁定待结算 5 场。
 
@@ -43,7 +43,7 @@
 | 12/20 23:00 | Nottingham Forest vs Everton | 放弃  | 待赛果 |  |
 | 12/20 22:00 | Rayo Vallecano vs Málaga | 放弃  | 待赛果 |  |
 | 12/20 20:30 | Fiorentina vs Bologna | 放弃  | 待赛果 |  |
-| 12/20 05:00 | Barcelona vs Real Sociedad | 观望  | 待赛果 |  |
+| 12/20 05:00 | Barcelona vs Real Sociedad | 放弃  | 待赛果 |  |
 | 12/20 04:45 | AS Roma vs Juventus | 放弃  | 待赛果 |  |
 | 12/20 02:30 | Liverpool vs Tottenham Hotspur | 放弃  | 待赛果 |  |
 | 12/20 02:30 | Osasuna vs Villarreal | 客胜 2.4 | 待赛果 |  |
