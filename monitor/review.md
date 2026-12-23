@@ -2,7 +2,7 @@
 
 [返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)
 
-更新于 12/24 04:32 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
+更新于 12/24 04:42 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
 
 已跟踪 61 场，已锁定待结算 0 场。
 
@@ -26,11 +26,11 @@
 
 | 开球 | 比赛 | 模拟选择 | 比分 | 净额 |
 |---|---|---|---|---:|
-| 12/31 04:30 | Coventry City vs Brentford | 观望  | 待赛果 |  |
-| 12/31 04:30 | Newcastle United vs Nottingham Forest | 观望  | 待赛果 |  |
-| 12/31 04:30 | Manchester United vs Sunderland | 观望  | 待赛果 |  |
-| 12/31 04:30 | Fulham vs Arsenal | 观望  | 待赛果 |  |
-| 12/31 04:30 | Crystal Palace vs AFC Bournemouth | 观望  | 待赛果 |  |
+| 12/31 04:30 | Coventry City vs Brentford | 放弃  | 待赛果 |  |
+| 12/31 04:30 | Newcastle United vs Nottingham Forest | 放弃  | 待赛果 |  |
+| 12/31 04:30 | Manchester United vs Sunderland | 放弃  | 待赛果 |  |
+| 12/31 04:30 | Fulham vs Arsenal | 放弃  | 待赛果 |  |
+| 12/31 04:30 | Crystal Palace vs AFC Bournemouth | 放弃  | 待赛果 |  |
 | 12/30 05:15 | Everton vs Manchester City | 放弃  | 待赛果 |  |
 | 12/30 04:30 | Tottenham Hotspur vs Brighton & Hove Albion | 放弃  | 待赛果 |  |
 | 12/30 04:30 | Hull City vs Leeds United | 放弃  | 待赛果 |  |
