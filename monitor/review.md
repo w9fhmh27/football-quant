@@ -2,7 +2,7 @@
 
 [返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)
 
-更新于 12/27 01:02 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
+更新于 12/27 01:12 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
 
 已跟踪 76 场，已锁定待结算 0 场。
 
@@ -26,7 +26,7 @@
 
 | 开球 | 比赛 | 模拟选择 | 比分 | 净额 |
 |---|---|---|---|---:|
-| 01/03 01:00 | Brest vs Marseille | 观望  | 待赛果 |  |
+| 01/03 01:00 | Brest vs Marseille | 放弃  | 待赛果 |  |
 | 01/03 00:15 | Levante vs Valencia | 放弃  | 待赛果 |  |
 | 01/03 00:00 | Sunderland vs Hull City | 观望  | 待赛果 |  |
 | 01/03 00:00 | Nottingham Forest vs Fulham | 观望  | 待赛果 |  |
@@ -52,8 +52,8 @@
 | 12/28 04:00 | Crystal Palace vs Arsenal | 放弃  | 待赛果 |  |
 | 12/28 01:30 | Manchester United vs Nottingham Forest | 放弃  | 待赛果 |  |
 | 12/27 23:00 | Coventry City vs Chelsea | 放弃  | 待赛果 |  |
-| 12/27 05:00 | Newcastle United vs Manchester City | 观望  | 待赛果 |  |
-| 12/27 02:30 | Hull City vs Liverpool | 观望  | 待赛果 |  |
+| 12/27 05:00 | Newcastle United vs Manchester City | 放弃  | 待赛果 |  |
+| 12/27 02:30 | Hull City vs Liverpool | 放弃  | 待赛果 |  |
 | 12/27 00:00 | Tottenham Hotspur vs AFC Bournemouth | 放弃  | 待赛果 |  |
 | 12/27 00:00 | Fulham vs Brighton & Hove Albion | 放弃  | 待赛果 |  |
 | 12/27 00:00 | Ipswich Town vs Brentford | 放弃  | 待赛果 |  |
