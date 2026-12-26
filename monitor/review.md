@@ -2,9 +2,9 @@
 
 [返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)
 
-更新于 12/27 04:52 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
+更新于 12/27 05:02 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
 
-已跟踪 80 场，已锁定待结算 0 场。
+已跟踪 85 场，已锁定待结算 0 场。
 
 已结算预测 49 场，最高概率方向命中率 61.2%。模型 Brier 0.5250，同期去水市场 0.5285，越低越好。
 
@@ -20,13 +20,18 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | v1.0 | 6 | 0 | 6 | 6 | 66.7% | 0.4463 | 0.4683 | +4.30 | -8.09% |
 | v2.1 | 3 | 0 | 0 | 3 | 33.3% | 0.7862 | 0.7813 | +0.00 | — |
-| v2.3 | 71 | 0 | 0 | 40 | 62.5% | 0.5172 | 0.5185 | +0.00 | — |
+| v2.3 | 76 | 0 | 0 | 40 | 62.5% | 0.5172 | 0.5185 | +0.00 | — |
 
 每次模拟选择按 1 单位等额记账，命中净额为十进制赔率减一，未中记负一。仅采用 ESPN 确认的常规时间完赛结果。取消、确认改期或失效记录不计入收益。
 
 | 开球 | 比赛 | 模拟选择 | 比分 | 净额 |
 |---|---|---|---|---:|
-| 01/03 04:45 | Monza vs AC Milan | 观望  | 待赛果 |  |
+| 01/03 05:00 | Troyes vs Stade Rennais | 观望  | 待赛果 |  |
+| 01/03 05:00 | Toulouse vs Angers | 观望  | 待赛果 |  |
+| 01/03 05:00 | AS Monaco vs Nice | 观望  | 待赛果 |  |
+| 01/03 05:00 | Lorient vs AJ Auxerre | 观望  | 待赛果 |  |
+| 01/03 05:00 | Espanyol vs Barcelona | 观望  | 待赛果 |  |
+| 01/03 04:45 | Monza vs AC Milan | 放弃  | 待赛果 |  |
 | 01/03 02:30 | AFC Bournemouth vs Aston Villa | 观望  | 待赛果 |  |
 | 01/03 02:30 | Real Sociedad vs Osasuna | 放弃  | 待赛果 |  |
 | 01/03 02:00 | AS Roma vs Frosinone | 放弃  | 待赛果 |  |
@@ -52,7 +57,7 @@
 | 12/31 04:30 | Crystal Palace vs AFC Bournemouth | 放弃  | 待赛果 |  |
 | 12/30 05:15 | Everton vs Manchester City | 放弃  | 待赛果 |  |
 | 12/30 04:30 | Tottenham Hotspur vs Brighton & Hove Albion | 放弃  | 待赛果 |  |
-| 12/30 04:30 | Hull City vs Leeds United | 观望  | 待赛果 |  |
+| 12/30 04:30 | Hull City vs Leeds United | 放弃  | 待赛果 |  |
 | 12/28 04:00 | Crystal Palace vs Arsenal | 放弃  | 待赛果 |  |
 | 12/28 01:30 | Manchester United vs Nottingham Forest | 放弃  | 待赛果 |  |
 | 12/27 23:00 | Coventry City vs Chelsea | 放弃  | 待赛果 |  |
@@ -101,11 +106,6 @@
 | 12/19 21:30 | Brentford vs Newcastle United | 放弃  | 1–4 |  |
 | 12/19 04:45 | Lecce vs Internazionale | 放弃  | 1–5 |  |
 | 12/19 04:30 | Bayern Munich vs Werder Bremen | 放弃  | 2–0 |  |
-| 12/19 02:30 | Frosinone vs Lazio | 放弃  | 2–6 |  |
-| 12/15 05:00 | Hull City vs Tottenham Hotspur | 主胜 4.3 | 2–0 | +3.300 |
-| 12/15 05:00 | Espanyol vs Celta Vigo | 放弃  | 1–1 |  |
-| 12/15 04:45 | Juventus vs Monza | 放弃  | 1–2 |  |
-| 12/15 02:30 | Atalanta vs Genoa | 放弃  | 3–0 |  |
 
 ## 竞彩模拟复盘
 
