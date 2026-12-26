@@ -2,7 +2,7 @@
 
 [返回决策页](README.md) · [全部记录](review.csv) · [原始赛果](results.json) · [赛前记录](forecasts.json)
 
-更新于 12/26 18:02 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
+更新于 12/26 18:12 日本时间。统计英超、西甲、意甲、德甲、法甲五大联赛。每场仅记一次。首次符合条件的模拟选择立即锁定，之后的变盘不会改写它。无选择的比赛保留最后一次有效的赛前预测。
 
 已跟踪 64 场，已锁定待结算 0 场。
 
@@ -40,7 +40,7 @@
 | 12/28 04:00 | Crystal Palace vs Arsenal | 观望  | 待赛果 |  |
 | 12/28 01:30 | Manchester United vs Nottingham Forest | 放弃  | 待赛果 |  |
 | 12/27 23:00 | Coventry City vs Chelsea | 放弃  | 待赛果 |  |
-| 12/27 05:00 | Newcastle United vs Manchester City | 放弃  | 待赛果 |  |
+| 12/27 05:00 | Newcastle United vs Manchester City | 观望  | 待赛果 |  |
 | 12/27 02:30 | Hull City vs Liverpool | 放弃  | 待赛果 |  |
 | 12/27 00:00 | Tottenham Hotspur vs AFC Bournemouth | 放弃  | 待赛果 |  |
 | 12/27 00:00 | Fulham vs Brighton & Hove Albion | 放弃  | 待赛果 |  |
